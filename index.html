@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Live agent board</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1d2330; --mute:#6b7280; --line:#e5e7eb;
+    --oncall:#1f8a4c; --ring:#2f6fd6; --wrap:#8a5cd6; --avail:#14a3a3; --calling:#d68a1f; --idle:#d64545; --brk:#a3a3a3; --off:#5b6270; --none:#9aa1ad; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.4 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:16px 20px 8px; display:flex; flex-wrap:wrap; gap:8px 16px; align-items:baseline; }
+  h1 { font-size:20px; margin:0; }
+  .asat { color:var(--mute); }
+  .dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; background:var(--off); vertical-align:middle; }
+  .dot.on { background:var(--oncall); animation:pulse 2s infinite; }
+  @keyframes pulse { 50% { opacity:.35; } }
+  .banner { margin:0 20px 8px; padding:8px 12px; border-radius:8px; background:#fdecec; color:#8a1f1f; display:none; }
+  .wrap { padding:0 20px 24px; }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:8px 0 14px; }
+  .tile { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+  .tile .v { font-size:22px; font-weight:600; }
+  .tile .l { color:var(--mute); font-size:12px; }
+  .filters { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; align-items:center; }
+  .chip { border:1px solid var(--line); background:var(--card); border-radius:999px; padding:5px 11px; cursor:pointer; font-size:13px; color:var(--ink); }
+  .chip.sel { background:var(--ink); color:#fff; border-color:var(--ink); }
+  select { border:1px solid var(--line); border-radius:8px; padding:5px 8px; background:var(--card); font-size:13px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; }
+  .card { background:var(--card); border:1px solid var(--line); border-left:5px solid var(--none); border-radius:10px; padding:10px 12px; }
+  .card.stale { opacity:.6; }
+  .card .n { font-weight:600; }
+  .card .b { color:var(--mute); font-size:12px; }
+  .card .s { margin-top:6px; font-weight:600; }
+  .card .t { color:var(--mute); font-size:12px; }
+  .card .k { display:grid; grid-template-columns:repeat(4,1fr); gap:4px; margin-top:8px; font-size:12px; }
+  .card .k div b { display:block; font-size:15px; }
+  h2 { font-size:15px; margin:20px 0 8px; }
+  .tbl { overflow-x:auto; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  th, td { padding:7px 10px; border-bottom:1px solid var(--line); text-align:right; white-space:nowrap; }
+  th { cursor:pointer; color:var(--mute); font-weight:600; background:#fafbfc; position:sticky; top:0; }
+  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align:left; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:999px; color:#fff; font-size:12px; }
+  footer { color:var(--mute); font-size:12px; padding:0 20px 24px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Live agent board</h1>
+  <span class="asat"><span id="dot" class="dot"></span><span id="asat">Loading…</span></span>
+</header>
+<div id="banner" class="banner"></div>
+<div class="wrap">
+  <div class="tiles" id="tiles"></div>
+  <div class="filters" id="filters"></div>
+  <div class="cards" id="cards"></div>
+  <h2>Today by agent</h2>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<footer>Calls, answered calls, talk time and phone status come from Euphoria TMS. Debtors reached (RPC) and promises to pay (PTP) come from Alpha Collect. The page checks for new figures every 30 seconds.</footer>
+<script>
+(function () {
+  const MGMT = ['Admin User', 'Tumelo', 'Puseletso', 'Boitumelo', 'Sifiso'];
+  const LABEL = { oncall:'On a call', ring:'Dialling', avail:'Available', wrap:'Wrap-up', calling:'Dialling (line offline)', idle:'Idle', brk:'On break', off:'Offline', none:'Not started' };
+  const ORDER = ['oncall','ring','wrap','avail','calling','idle','brk','off','none'];
+  const WORKING = ['oncall','ring','wrap','avail','calling'];
+  const STALE = 75;
+  let DATA = null, fStatus = '', fBook = '', sortKey = 'calls', sortDir = -1;
+  const nowS = () => Math.floor(Date.now() / 1000);
+  const n = v => v == null || v === '' ? '—' : Math.round(v).toLocaleString('en-ZA');
+  const R = v => 'R' + Math.round(v || 0).toLocaleString('en-ZA');
+  const clock = s => s ? new Date(s * 1000).toLocaleTimeString('en-GB', { timeZone:'Africa/Johannesburg', hour:'2-digit', minute:'2-digit' }) : '—';
+  function dur(sec) { if (sec == null || isNaN(sec)) return '—'; sec = Math.max(0, Math.floor(sec)); const h = Math.floor(sec/3600), m = Math.floor(sec%3600/60), s = sec%60;
+    return h ? h + 'h ' + String(m).padStart(2,'0') + 'm' : m ? m + 'm ' + String(s).padStart(2,'0') + 's' : s + 's'; }
+  const talk = s => s == null ? '—' : (s >= 3600 ? Math.floor(s/3600) + 'h ' + String(Math.floor(s%3600/60)).padStart(2,'0') + 'm' : Math.floor(s/60) + 'm');
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+
+  function status(r, now) { const g = r.euph_at || r.generated_at;
+    if (g && now - g > STALE) { const s = status0(r, g); return { k:s.k, t:s.t + ' · as at ' + clock(g), stale:true }; }
+    return status0(r, now); }
+  function status0(r, now) {
+    const st = String(r.alpha_status || '').toUpperCase(); const fresh = r.last_seen && (r.generated_at - r.last_seen) <= 180; const lc = r.last_call;
+    if (r.euph_at) { const g = r.euph_at, ecs = String(r.euph_call_state || '').toLowerCase(), ls = String(r.line_state || '').toLowerCase();
+      if (ecs && r.euph_call_secs != null) { const since = g - r.euph_call_secs;
+        if (/ring|down|dial/.test(ecs)) return { k:'ring', t:'dialling for ' + dur(now - since) };
+        return { k:'oncall', t:'on call for ' + dur(now - since) }; }
+      if (/in use|busy|up/.test(ls)) return { k:'oncall', t: lc ? 'last dial ' + dur(now - lc) + ' ago' : 'line in use' };
+      if (fresh && st === 'WRAP_UP') return { k:'wrap', t: lc ? 'last dial ' + dur(now - lc) + ' ago' : '' };
+      if (fresh && /BREAK|PAUSE|LUNCH|TEA/.test(st)) return { k:'brk', t:'since ' + clock(r.last_seen) };
+      const online = r.line_online === 1;
+      if (lc && g - lc <= 600) return online ? { k:'avail', t:'last dial ' + dur(now - lc) + ' ago' } : { k:'calling', t:'last dial ' + dur(now - lc) + ' ago' };
+      if (lc && g - lc <= 3600) return { k:'idle', t:'no dial for ' + dur(now - lc) };
+      if (lc) return { k: online ? 'idle' : 'off', t:'last dial at ' + clock(lc) };
+      return online ? { k:'avail', t:'line on, no dials yet' } : { k:'none', t:'no dials today' }; }
+    if (fresh && st === 'ON_CALL') return { k:'oncall', t:'on call' };
+    if (fresh && st === 'WRAP_UP') return { k:'wrap', t:'' };
+    if (fresh && /BREAK|PAUSE|LUNCH|TEA/.test(st)) return { k:'brk', t:'since ' + clock(r.last_seen) };
+    if (lc && r.generated_at - lc <= 600) return { k:'avail', t:'last call ' + dur(now - lc) + ' ago' };
+    if (lc) return { k:'idle', t:'last call at ' + clock(lc) };
+    return { k:'none', t:'no calls today' }; }
+
+  function agents() { return (DATA ? DATA.rows : []).filter(r => !MGMT.includes(r.agent)); }
+
+  function render() {
+    if (!DATA) return;
+    const now = nowS(); const all = agents().map(r => Object.assign({}, r, { _s: status(r, now) }));
+    const g = Math.max(...all.map(r => r.euph_at || r.generated_at || 0));
+    const age = now - g, stale = age > STALE;
+    document.getElementById('asat').textContent = 'Updated ' + clock(g) + (stale ? ' (' + dur(age) + ' ago)' : '');
+    document.getElementById('dot').className = 'dot' + (stale ? '' : ' on');
+    const ban = document.getElementById('banner');
+    ban.style.display = stale ? 'block' : 'none';
+    ban.textContent = stale ? 'Not updated since ' + clock(g) + ': statuses below are as they were then, not now.' : '';
+    const books = [...new Set(all.map(r => r.book).filter(Boolean))].sort();
+    const rs = all.filter(r => (!fBook || r.book === fBook) && (!fStatus || (fStatus === 'working' ? WORKING.includes(r._s.k) : r._s.k === fStatus)));
+    const sum = k => rs.reduce((s, r) => s + (+r[k] || 0), 0);
+    const calls = sum('calls'), rpc = sum('rpc');
+    const working = rs.filter(r => WORKING.includes(r._s.k)).length, oncall = rs.filter(r => r._s.k === 'oncall').length;
+    document.getElementById('tiles').innerHTML = [
+      [n(calls), 'Calls today (' + n(sum('answered')) + ' answered)'],
+      [n(sum('calls_last_hour')), 'Calls in the last hour'],
+      [talk(sum('talk_sec')), 'Talk time today'],
+      [calls ? (rpc / (sum('alpha_calls') || calls) * 100).toFixed(1) + '%' : '—', 'Reached debtor (' + n(rpc) + ' RPC)'],
+      [n(sum('ptps')) + ' · ' + R(sum('ptp_value')), 'Promises to pay'],
+      [oncall + ' / ' + working, 'On a call / working now']
+    ].map(([v, l]) => '<div class="tile"><div class="v">' + v + '</div><div class="l">' + esc(l) + '</div></div>').join('');
+    const counts = {}; all.filter(r => !fBook || r.book === fBook).forEach(r => counts[r._s.k] = (counts[r._s.k] || 0) + 1);
+    const chips = [['', 'All'], ['working', 'Working']].concat(ORDER.filter(k => counts[k]).map(k => [k, LABEL[k] + ' (' + counts[k] + ')']));
+    document.getElementById('filters').innerHTML = chips.map(([k, l]) => '<button class="chip' + (fStatus === k ? ' sel' : '') + '" data-s="' + k + '">' + esc(l) + '</button>').join('')
+      + ' <select id="book"><option value="">All books</option>' + books.map(b => '<option' + (b === fBook ? ' selected' : '') + '>' + esc(b) + '</option>').join('') + '</select>';
+    document.querySelectorAll('.chip').forEach(b => b.onclick = () => { fStatus = b.dataset.s; render(); });
+    document.getElementById('book').onchange = e => { fBook = e.target.value; render(); };
+    const cs = [...rs].sort((a, b) => ORDER.indexOf(a._s.k) - ORDER.indexOf(b._s.k) || (b.calls || 0) - (a.calls || 0));
+    document.getElementById('cards').innerHTML = cs.map(r => '<div class="card' + (r._s.stale ? ' stale' : '') + '" style="border-left-color:var(--' + r._s.k + ')">'
+      + '<div class="n">' + esc(r.agent) + '</div><div class="b">' + esc(r.book || '') + (r.ext ? ' · ext ' + esc(r.ext) : '') + '</div>'
+      + '<div class="s" style="color:var(--' + r._s.k + ')">' + LABEL[r._s.k] + '</div><div class="t">' + esc(r._s.t) + '</div>'
+      + '<div class="k"><div><b>' + n(r.calls) + '</b>calls</div><div><b>' + talk(r.talk_sec) + '</b>talk</div><div><b>' + n(r.rpc) + '</b>RPC</div><div><b>' + n(r.ptps) + '</b>PTP</div></div></div>').join('')
+      || '<div class="b">No agents match this filter.</div>';
+    const cols = [['agent', 'Agent'], ['_st', 'Status'], ['calls', 'Calls'], ['answered', 'Answered'], ['talk_sec', 'Talk'], ['calls_last_hour', 'Last hour'],
+      ['rpc', 'RPC'], ['ptps', 'PTPs'], ['ptp_value', 'PTP value'], ['idle_min', 'Idle min'], ['first_call', 'First'], ['last_call', 'Last']];
+    const val = (r, k) => k === '_st' ? ORDER.indexOf(r._s.k) : r[k];
+    const ts = [...rs].sort((a, b) => { const x = val(a, sortKey), y = val(b, sortKey); return (typeof x === 'string' ? String(x).localeCompare(y) : ((x || 0) - (y || 0))) * sortDir; });
+    const cell = (r, k) => k === 'agent' ? esc(r.agent) : k === '_st' ? '<span class="pill" style="background:var(--' + r._s.k + ')">' + LABEL[r._s.k] + '</span>'
+      : k === 'talk_sec' ? talk(r.talk_sec) : k === 'ptp_value' ? R(r.ptp_value) : (k === 'first_call' || k === 'last_call') ? clock(r[k]) : n(r[k]);
+    document.getElementById('tbl').innerHTML = '<thead><tr>' + cols.map(([k, l]) => '<th data-k="' + k + '">' + l + (sortKey === k ? (sortDir < 0 ? ' ▾' : ' ▴') : '') + '</th>').join('') + '</tr></thead><tbody>'
+      + ts.map(r => '<tr>' + cols.map(([k]) => '<td>' + cell(r, k) + '</td>').join('') + '</tr>').join('') + '</tbody>';
+    document.querySelectorAll('th').forEach(th => th.onclick = () => { const k = th.dataset.k; sortDir = sortKey === k ? -sortDir : (k === 'agent' ? 1 : -1); sortKey = k; render(); });
+  }
+
+  async function load() {
+    try { const r = await fetch('data.json?t=' + Date.now(), { cache:'no-store' }); if (r.ok) { DATA = await r.json(); render(); } }
+    catch (e) { document.getElementById('asat').textContent = 'Could not load the latest figures; retrying…'; }
+  }
+  load(); setInterval(load, 30000); setInterval(render, 5000);
+})();
+</script>
+</body>
+</html>

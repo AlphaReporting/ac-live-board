@@ -222,7 +222,7 @@ window.LB = (function () {
   // when the latest read is more than 3 minutes old, show statuses as they were then instead of counting on
   function status(r, now) {
     const g = r.euph_at || r.generated_at;
-    if (g && now - g > 75) { const s = status0(r, g); return { k: s.k, t: s.t + ' · as at ' + clock(g), stale: true }; }
+    if (g && now - g > 180) { const s = status0(r, g); return { k: s.k, t: s.t + ' · as at ' + clock(g), stale: true }; }
     const s0 = status0(r, now);
     if (r.euph_at && String(r.alpha_status || '').toUpperCase() === 'ON_CALL' && r.last_seen && (r.generated_at - r.last_seen) <= 180 && s0.k !== 'oncall' && s0.k !== 'ring') s0.t += ' · Alpha says on a call, Euphoria has no call';
     return s0;
@@ -345,9 +345,9 @@ dash.draw('lb-age', {
   unmount(el, t) { clearInterval(t); }
 });
 dash.draw('lb-dot', { mount(el) { const tick = () => { const d = dash.data('live_agents'); const g = d.status === 'ok' && d.data.length ? (d3.max(d.data, r => +r.euph_at || 0) || d3.max(d.data, r => +r.generated_at)) : 0;
-      const age = LB.nowS() - g; el.className = 'lb-dot ' + (g && age < 75 ? 'on' : 'off'); }; tick(); return setInterval(tick, 5000); }, update() {}, unmount(el, t) { clearInterval(t); } });
+      const age = LB.nowS() - g; el.className = 'lb-dot ' + (g && age < 180 ? 'on' : 'off'); }; tick(); return setInterval(tick, 5000); }, update() {}, unmount(el, t) { clearInterval(t); } });
 dash.draw('lb-stale', { mount(el) { const tick = () => { const d = dash.data('live_agents'); const g = d.status === 'ok' && d.data.length ? (d3.max(d.data, r => +r.euph_at || 0) || d3.max(d.data, r => +r.generated_at)) : 0;
-      const age = LB.nowS() - g; const stale = g && age > 75; el.hidden = !stale; el.textContent = stale ? 'Not updated since ' + LB.clock(g) + ': statuses below are as they were then, not now.' : ''; };
+      const age = LB.nowS() - g; const stale = g && age > 180; el.hidden = !stale; el.textContent = stale ? 'Not updated since ' + LB.clock(g) + ': statuses below are as they were then, not now.' : ''; };
     tick(); return setInterval(tick, 10000); }, update() {}, unmount(el, t) { clearInterval(t); } });
 
 // filters

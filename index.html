@@ -27,7 +27,7 @@ window.dash=(function(){
    try{if(typeof s==='function')s(el);else if(!mounted.has(el))mounted.set(el,s.mount(el));else s.update&&s.update(el,mounted.get(el))}catch(e){console.error(e)}});
   cbs.forEach(f=>{try{f()}catch(e){}})}
  async function load(){try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
-   src.live_agents={status:'ok',data:j.rows||j};render()}catch(e){if(src.live_agents.status!=='ok'){src.live_agents={status:'error',data:null};render()}}}
+   const rows=j.rows||j; rows.forEach(r=>{r.alpha_gap=(r.calls==null||r.alpha_calls==null)?null:Math.max(0,(+r.alpha_calls)-(+r.calls))}); src.live_agents={status:'ok',data:rows};render()}catch(e){if(src.live_agents.status!=='ok'){src.live_agents={status:'error',data:null};render()}}}
  let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(render,250)});
  document.addEventListener('DOMContentLoaded',()=>{render();load();setInterval(load,30000)});
  return{data,calc:(n,s)=>{calcs[n]=s},draw:(n,s)=>{draws[n]=s},params:()=>params,
@@ -173,7 +173,7 @@ window.dash=(function(){
     <h2>Today in detail</h2>
     <p class="sub">Click a column heading to sort.</p>
     <div class="tw"><table class="lb-table" data-source="live_agents" data-row-key="agent">
-      <thead><tr><th data-k="agent">Agent</th><th data-k="status">Status now</th><th class="r" data-k="calls">Calls (Euphoria)</th><th class="r" data-k="calls_last_hour">Last hour</th><th class="r" data-k="rpc">Reached debtor</th><th class="r" data-k="rpc_rate">RPC %</th><th class="r" data-k="ptps">PTPs</th><th class="r" data-k="ptp_value">PTP value</th><th class="r" data-k="idle_min">Idle min</th><th class="r" data-k="answered">Answered</th><th class="r" data-k="talk_sec">Talk time</th><th class="r" data-k="alpha_calls">Logged in Alpha</th><th data-k="line">Phone line</th><th data-k="first_call">First call</th><th data-k="last_call">Last call</th><th data-k="last_outcome">Last outcome</th></tr></thead>
+      <thead><tr><th data-k="agent">Agent</th><th data-k="status">Status now</th><th class="r" data-k="calls">Calls (Euphoria)</th><th class="r" data-k="calls_last_hour">Last hour</th><th class="r" data-k="rpc">Reached debtor</th><th class="r" data-k="rpc_rate">RPC %</th><th class="r" data-k="ptps">PTPs</th><th class="r" data-k="ptp_value">PTP value</th><th class="r" data-k="idle_min">Idle min</th><th class="r" data-k="answered">Answered</th><th class="r" data-k="talk_sec">Talk time</th><th class="r" data-k="alpha_calls">Logged in Alpha</th><th class="r" data-k="alpha_gap">Logged in Alpha, not dialled in Euphoria</th><th data-k="line">Phone line</th><th data-k="first_call">First call</th><th data-k="last_call">Last call</th><th data-k="last_outcome">Last outcome</th></tr></thead>
       <tbody data-draw="lb-table"></tbody>
     </table></div>
   </div>
@@ -193,6 +193,7 @@ window.dash=(function(){
       <li>Debtors reached, promises to pay and last outcome come from what agents logged in Alpha. "Logged in Alpha" shows how many calls each agent recorded there, for comparison.</li>
       <li>Status: a call Euphoria shows in progress first (On a call once connected or on a queue call, Dialling while it rings, timed from when it started); then the phone line (In use, Ringing); then Alpha's Wrap-up or break; then time since the last Euphoria dial: Available up to 10 minutes, Idle after that, Offline after an hour on an offline line. Dialling (line offline) means Euphoria logged dials from an extension its live view shows as offline.</li>
       <li>Idle minutes count gaps of more than 10 minutes between dials, after a 60-minute lunch and two 15-minute tea breaks. Statuses are judged as at the latest read and timers tick between reads; if the latest read is more than 3 minutes old, statuses are shown as they were at that read, marked with its time.</li>
+      <li>Calls are cross-checked: each call logged in Alpha is matched to a dial on the agent's Euphoria extension. "Logged in Alpha, not dialled in Euphoria" counts Alpha records without a matching Euphoria dial (for example an outcome logged again on the same number, or a call made outside Euphoria); 10 or more is flagged.</li>
       <li>Management users (Admin User, Tumelo, Puseletso, Boitumelo, Sifiso) and Euphoria extensions without an Alpha agent are left out.</li>
     </ul>
   </details>
@@ -222,7 +223,9 @@ window.LB = (function () {
   function status(r, now) {
     const g = r.euph_at || r.generated_at;
     if (g && now - g > 75) { const s = status0(r, g); return { k: s.k, t: s.t + ' · as at ' + clock(g), stale: true }; }
-    return status0(r, now);
+    const s0 = status0(r, now);
+    if (r.euph_at && String(r.alpha_status || '').toUpperCase() === 'ON_CALL' && r.last_seen && (r.generated_at - r.last_seen) <= 180 && s0.k !== 'oncall' && s0.k !== 'ring') s0.t += ' · Alpha says on a call, Euphoria has no call';
+    return s0;
   }
   function status0(r, now) {
     const st = String(r.alpha_status || '').toUpperCase();
@@ -323,6 +326,7 @@ dash.calc('lflags', {
       if (+r.mismatch >= 2) add(r, 'Notes contradict outcome', r.mismatch + ' calls', +r.mismatch >= 5 ? 'High' : 'Medium');
       if (+r.no_outcome >= 5) add(r, 'Calls without an outcome', r.no_outcome + ' calls', 'Medium');
       if (r.first_call) { const t = new Date(r.first_call * 1000).toLocaleTimeString('en-GB', { timeZone: 'Africa/Johannesburg', hour: '2-digit', minute: '2-digit' }); if (t > '08:15') add(r, 'Late start', 'first call ' + t, 'Medium'); }
+      if (+r.alpha_gap >= 10) add(r, 'Alpha calls with no Euphoria dial', r.alpha_gap + ' calls logged in Alpha that Euphoria has no dial for', +r.alpha_gap >= 20 ? 'High' : 'Medium');
       if (+r.big_ptps > 0) add(r, 'Large PTP to verify', r.big_ptps + ' promise(s) of R20,000 or more', 'Low');
     });
     const o = { High: 0, Medium: 1, Low: 2 };
@@ -465,7 +469,7 @@ dash.draw('lb-table', {
         const s = cell(''); const p = document.createElement('span'); p.className = 'lb-pill s-' + r._s.k; p.textContent = LB.LABEL[r._s.k]; const tm = document.createElement('div'); tm.className = 'sub'; tm.textContent = r._s.t; s.append(p, tm);
         cell(LB.fmtInt(r.calls), 'r'); cell(LB.fmtInt(r.calls_last_hour), 'r'); cell(LB.fmtInt(r.rpc), 'r'); cell(r.rpc_rate == null ? '—' : r.rpc_rate + '%', 'r');
         cell(LB.fmtInt(r.ptps), 'r'); cell(LB.fmtR(r.ptp_value), 'r'); cell(r.idle_min == null ? '—' : LB.fmtInt(r.idle_min), 'r' + (+r.idle_min >= 120 ? ' hot' : ''));
-        cell(LB.fmtInt(r.answered), 'r'); cell(LB.talk(r.talk_sec), 'r'); cell(LB.fmtInt(r.alpha_calls), 'r'); cell(r.ext ? r.ext + ' · ' + LB.line(r).replace('line ', '') : '—');
+        cell(LB.fmtInt(r.answered), 'r'); cell(LB.talk(r.talk_sec), 'r'); cell(LB.fmtInt(r.alpha_calls), 'r'); cell(r.alpha_gap == null ? '—' : LB.fmtInt(r.alpha_gap), 'r' + (+r.alpha_gap >= 10 ? ' hot' : '')); cell(r.ext ? r.ext + ' · ' + LB.line(r).replace('line ', '') : '—');
         cell(LB.clock(r.first_call)); cell(LB.clock(r.last_call)); cell(String(r.last_outcome || '—').replace(/_/g, ' ').toLowerCase());
         tb.appendChild(tr);
       });

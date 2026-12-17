@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Board updater bookmark</title>
+<style>body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;max-width:640px;margin:40px auto;padding:0 16px;color:#1f1e1d;line-height:1.5}
+a.bm{display:inline-block;background:#2f7d4f;color:#fff;text-decoration:none;font-weight:600;padding:12px 18px;border-radius:10px;font-size:16px;cursor:grab}
+ol li{margin:6px 0}kbd{background:#eee;border:1px solid #ccc;border-radius:4px;padding:0 5px}.muted{color:#6b6862;font-size:14px}</style></head>
+<body>
+<h1>Start board updater</h1>
+<p><b>Drag this green button up onto your bookmarks bar</b> (the row just under the address bar):</p>
+<p><a class="bm" id="bm" href="#">Start board updater</a></p>
+<ol>
+<li>If you can't see the bookmarks bar, press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> first.</li>
+<li>Click and hold the green button, drag it onto the bookmarks bar, and let go.</li>
+<li>That's it. You can close this page.</li>
+</ol>
+<p class="muted">When to use it: after Alpha or Euphoria signs you out and you sign back in, go to that tab and click <b>Start board updater</b> on the bookmarks bar. The updater box comes back in the bottom-right corner. Clicking the green button on this page does nothing.</p>
+<script>
+const code="javascript:(()=>{const s=document.createElement('script');s.src='https://alphareporting.github.io/ac-live-board/tools/'+(location.hostname.includes('replit')?'alpha':'euph')+'.js?t='+Date.now();document.head.appendChild(s)})()";
+const a=document.getElementById('bm'); a.setAttribute('href',code); a.addEventListener('click',e=>{e.preventDefault();alert('Drag this button onto your bookmarks bar instead of clicking it.')});
+</script>
+</body></html>

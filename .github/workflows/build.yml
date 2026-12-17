@@ -23,7 +23,7 @@ jobs:
           mkdir -p out _site
           python3 build/live_build.py feed/alpha.txt out feed/euph.txt
           cp -r index.html .nojekyll tools _site/
-          if [ -d daily ]; then cp -r daily _site/; fi
+          for d in daily weekly monthly; do if [ -d "$d" ]; then cp -r "$d" _site/; fi; done
           cp out/live_agents.json _site/data.json
       - uses: actions/upload-pages-artifact@v3
         with:

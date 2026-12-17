@@ -263,11 +263,13 @@ window.LB = (function () {
     if (lc) return { k: 'off', t: 'last call at ' + clock(lc) + ' (' + dur(now - lc) + ' ago)' };
     return { k: 'none', t: 'no calls today' };
   }
+  const onBook = (r, b) => !b || r.book === b || String(r.books || '').split(/,\s*/).some(x => x.replace(/\s+\d+$/, '') === b);
+  window.LBonBook = onBook;
   function rows() {
     const d = dash.data('live_agents');
     if (d.status !== 'ok') return null;
     const p = dash.params() || {};
-    return d.data.filter(r => !MGMT.includes(r.agent) && (!p.book || r.book === p.book));
+    return d.data.filter(r => !MGMT.includes(r.agent) && onBook(r, p.book));
   }
   function withStatus(rs) {
     const now = nowS(), p = dash.params() || {};
@@ -287,7 +289,7 @@ dash.calc('lsel', {
   title: 'Agents in the chosen book',
   description: "Today's figures for each agent, for the book chosen in the filter (all books if none). Management users are left out.",
   inputs: ['live_agents'],
-  fn: (live_agents) => { const p = dash.params() || {}; return live_agents.filter(r => !['Admin User', 'Tumelo', 'Puseletso', 'Boitumelo', 'Sifiso'].includes(r.agent) && (!p.book || r.book === p.book)); }
+  fn: (live_agents) => { const p = dash.params() || {}; return live_agents.filter(r => !['Admin User', 'Tumelo', 'Puseletso', 'Boitumelo', 'Sifiso'].includes(r.agent) && window.LBonBook(r, p.book)); }
 });
 dash.calc('lt', {
   title: "Today's totals",
@@ -353,7 +355,7 @@ dash.draw('lb-stale', { mount(el) { const tick = () => { const d = dash.data('li
 // filters
 dash.draw('lb-book', (sel) => {
   const d = dash.data('live_agents');
-  const books = d.status === 'ok' ? [...new Set(d.data.filter(r => !LB.MGMT.includes(r.agent)).map(r => r.book))].sort() : [];
+  const books = d.status === 'ok' ? [...new Set(d.data.filter(r => !LB.MGMT.includes(r.agent)).flatMap(r => [r.book].concat(String(r.books || '').split(/,\s*/).map(x => x.replace(/\s+\d+$/, '')))).filter(b => b && b !== '—'))].sort() : [];
   sel.replaceChildren(new Option('All books', ''), ...books.map(b => new Option(b, b)));
   sel.value = (dash.params() || {}).book || '';
   sel.onchange = () => dash.setParams({ book: sel.value });

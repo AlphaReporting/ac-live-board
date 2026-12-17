@@ -22,7 +22,7 @@ jobs:
         run: |
           mkdir -p out _site
           python3 build/live_build.py feed/alpha.txt out feed/euph.txt
-          cp index.html .nojekyll _site/
+          cp -r index.html .nojekyll tools _site/
           cp out/live_agents.json _site/data.json
       - uses: actions/upload-pages-artifact@v3
         with:

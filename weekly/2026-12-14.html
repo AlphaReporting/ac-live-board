@@ -1,0 +1,210 @@
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weekly agent performance</title><style>
+:root{--fg:#1f2328;--muted:#646b73;--line:#e3e6ea;--panel:#fff;--bg:#f6f7f9;--c0:#2F5D8A;--c1:#E08A3C;--bad:#b3261e;--warn:#b26a00;--sel:#fff6d6}
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:24px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:30px;margin:0}h2{font-size:17px;margin:0 0 6px}
+.sub{color:var(--muted);font-size:13px;margin:4px 0}.lede{font-size:15px;line-height:1.5;max-width:70em}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;margin:14px 0;min-width:0}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:3;border-bottom:1px solid var(--line)}
+.bar label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+.bar label.chk{flex-direction:row;align-items:center;gap:6px;font-size:14px;color:var(--fg);padding-bottom:8px}
+.bar select,.bar button{font:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--fg)}
+.bar button{cursor:pointer}
+.note{font-size:13px;color:var(--muted);margin:8px 0 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.tile{margin:0}.tile .k{font-size:12px;color:var(--muted)}.tile .v{font-family:Georgia,serif;font-size:28px;margin-top:4px;font-variant-numeric:tabular-nums}.tile .n{font-size:12px;color:var(--muted);margin-top:4px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:14px}.grid2 .card{margin:0}
+.key{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px;background:#fff;cursor:pointer}
+.chip i{width:12px;height:12px;border-radius:3px;display:inline-block}.chip.on{border-color:var(--fg);background:var(--sel)}.chip.off{opacity:.45}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:12.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #eceef1;vertical-align:top}
+th{color:var(--muted);font-weight:600;background:#f3f5f7;white-space:nowrap;cursor:pointer;position:sticky;top:0}
+td.r,th.r{text-align:right}tr.click{cursor:pointer}tr.click:hover td{background:#f4f7fb}tr.sel td{background:var(--sel)}
+td.hot{color:var(--bad);font-weight:600}.High{color:var(--bad);font-weight:600}.Medium{color:var(--warn);font-weight:600}.Low{color:var(--muted)}
+.chart{position:relative;width:100%}.chart svg{display:block;overflow:visible}.chart text{font-size:11px;fill:#555;font-family:inherit}
+.chart .b{cursor:pointer}.chart .b:hover{opacity:.8}.chart .dim{opacity:.25}
+.tip{position:fixed;pointer-events:none;background:#fff;border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.12);border-radius:6px;padding:6px 9px;font-size:12px;z-index:9;white-space:nowrap}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin:2px 0 6px}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.panel h2{display:flex;justify-content:space-between;align-items:center}.panel button{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 10px;cursor:pointer}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;font-size:13px;margin:8px 0}.facts b{display:block;font-size:18px;font-family:Georgia,serif;font-weight:400}
+.foot{font-size:12px;color:var(--muted);margin-top:18px;line-height:1.5}
+@media print{.bar{position:static}}
+</style></head><body><div class="wrap">
+<h1 id="h1"></h1><p class="sub" id="sub"></p><p class="lede" id="lede"></p>
+<div class="bar">
+  <label>Book<select id="f-book"></select></label>
+  <label>Agent<select id="f-agent"></select></label>
+  <label id="day-wrap" hidden>Day<select id="f-day"></select></label>
+  <label class="chk"><input type="checkbox" id="f-flag"> Needs attention only</label>
+  <button id="f-reset" type="button">Show everyone</button>
+</div>
+<p class="note" id="note"></p>
+<div class="card"><h2>Books worked</h2><p class="sub">Each agent is coloured by the book they worked most. Click a book to show only its agents.</p><div class="key" id="key"></div></div>
+<div class="tiles" id="tiles"></div>
+<div class="card panel" id="panel" hidden></div>
+<div class="grid2">
+  <div class="card"><h2>Calls by agent</h2><p class="sub">Coloured by book. Hover for detail, click an agent to open their panel.</p><div class="chart" id="c-calls"></div></div>
+  <div class="card"><h2>Promises to pay by agent</h2><p class="sub">Number of PTPs; hover for the value promised.</p><div class="chart" id="c-ptps"></div></div>
+</div>
+<div class="card"><h2 id="tbl-title">Agents</h2><p class="sub" id="tbl-sub"></p><div class="tw" id="t-agents"></div></div>
+<div class="card"><h2>Needs attention</h2><p class="sub">Follows the filters above. Click a row to open that agent.</p><div class="tw" id="t-flags"></div></div>
+<div class="grid2">
+  <div class="card"><h2 id="c3-title"></h2><p class="sub" id="c3-sub"></p><div class="legend"><span><i style="background:var(--c0)"></i>Calls</span><span><i style="background:var(--c1)"></i>Reached debtor</span></div><div class="chart" id="c-time"></div></div>
+  <div class="card"><h2 id="c4-title"></h2><p class="sub" id="c4-sub"></p><div class="chart" id="c-idle"></div></div>
+</div>
+<div class="card"><h2 id="t5-title"></h2><div class="tw" id="t-days"></div></div>
+<p class="foot" id="foot"></p>
+</div><div class="tip" id="tip" hidden></div>
+<script>
+const P = {"title":"Weekly agent performance","sub":"Week of 14\u201318 Dec 2026 \u00b7 4 working days \u00b7 Alpha Collect agents only \u00b7 every call logged in Alpha","lede":"13 agents logged <b>5,291<\/b> calls, reached the debtor <b>306<\/b> times (5.8%) and captured <b>64<\/b> promises worth <b>R1,408,039<\/b>. <b>Sanele Mlambo<\/b> captured the most promises, <b>Sanele Mlambo<\/b> had the best overall score and <b>Tinyiko Shibambu<\/b> made the most calls.","agents":[{"agent":"Tinyiko Shibambu","days":4,"calls":623,"calls_per_day":155.8,"rpc":17,"rpc_rate":2.7,"ptps":2,"ptp_value":3500.0,"ptp_per_100_rpc":11.8,"idle_per_day":30,"median_gap":1.4,"detailed_pct":1.1,"followup_pct":20.0,"mismatch":0,"no_outcome":2,"late_starts":1,"early_finishes":2,"avg_first":"07:30","book":"Sol Plaatjie","book_color":"#2F5D8A","books":"Sol Plaatjie 623","rank_ptps":10,"score":49},{"agent":"Lucky Makgatho","days":4,"calls":576,"calls_per_day":144.0,"rpc":16,"rpc_rate":2.8,"ptps":6,"ptp_value":19835.85,"ptp_per_100_rpc":37.5,"idle_per_day":7,"median_gap":1.9,"detailed_pct":3.1,"followup_pct":20.0,"mismatch":0,"no_outcome":9,"late_starts":2,"early_finishes":2,"avg_first":"07:32","book":"Sol Plaatjie","book_color":"#2F5D8A","books":"Sol Plaatjie 572, Madibeng 4","rank_ptps":4,"score":58},{"agent":"Azola Ludidi","days":4,"calls":514,"calls_per_day":128.5,"rpc":22,"rpc_rate":4.3,"ptps":2,"ptp_value":2400.0,"ptp_per_100_rpc":9.1,"idle_per_day":17,"median_gap":2.3,"detailed_pct":5.1,"followup_pct":60.0,"mismatch":1,"no_outcome":6,"late_starts":1,"early_finishes":2,"avg_first":"07:31","book":"Sol Plaatjie","book_color":"#2F5D8A","books":"Sol Plaatjie 511, SPARK 3","rank_ptps":11,"score":50},{"agent":"Sanele Mlambo","days":4,"calls":476,"calls_per_day":119.0,"rpc":32,"rpc_rate":6.7,"ptps":18,"ptp_value":44251.17,"ptp_per_100_rpc":56.2,"idle_per_day":35,"median_gap":1.8,"detailed_pct":4.4,"followup_pct":0.0,"mismatch":0,"no_outcome":1,"late_starts":1,"early_finishes":4,"avg_first":"07:24","book":"Polokwane","book_color":"#E08A3C","books":"Polokwane 476","rank_ptps":1,"score":67},{"agent":"Asanda","days":4,"calls":474,"calls_per_day":118.5,"rpc":38,"rpc_rate":8.0,"ptps":2,"ptp_value":6000.0,"ptp_per_100_rpc":5.3,"idle_per_day":53,"median_gap":2.1,"detailed_pct":9.1,"followup_pct":11.1,"mismatch":1,"no_outcome":6,"late_starts":0,"early_finishes":2,"avg_first":"07:39","book":"Sol Plaatjie","book_color":"#2F5D8A","books":"Sol Plaatjie 473, Madibeng 1","rank_ptps":9,"score":49},{"agent":"Prudence","days":4,"calls":402,"calls_per_day":100.5,"rpc":15,"rpc_rate":3.7,"ptps":7,"ptp_value":58476.97,"ptp_per_100_rpc":46.7,"idle_per_day":87,"median_gap":2.4,"detailed_pct":6.5,"followup_pct":25.0,"mismatch":2,"no_outcome":21,"late_starts":0,"early_finishes":2,"avg_first":"07:40","book":"Polokwane","book_color":"#E08A3C","books":"Polokwane 402","rank_ptps":3,"score":48},{"agent":"Bongumenzi Mtshali","days":4,"calls":376,"calls_per_day":94.0,"rpc":27,"rpc_rate":7.2,"ptps":5,"ptp_value":271378.4,"ptp_per_100_rpc":18.5,"idle_per_day":108,"median_gap":2.0,"detailed_pct":9.6,"followup_pct":72.7,"mismatch":1,"no_outcome":5,"late_starts":1,"early_finishes":2,"avg_first":"07:35","book":"Sol Plaatjie","book_color":"#2F5D8A","books":"Sol Plaatjie 376","rank_ptps":5,"score":46},{"agent":"Nokuthula","days":4,"calls":374,"calls_per_day":93.5,"rpc":13,"rpc_rate":3.5,"ptps":4,"ptp_value":871609.15,"ptp_per_100_rpc":30.8,"idle_per_day":100,"median_gap":3.0,"detailed_pct":3.5,"followup_pct":66.7,"mismatch":0,"no_outcome":13,"late_starts":0,"early_finishes":2,"avg_first":"07:33","book":"Polokwane","book_color":"#E08A3C","books":"Polokwane 374","rank_ptps":8,"score":41},{"agent":"Melody Legodi","days":4,"calls":345,"calls_per_day":86.2,"rpc":17,"rpc_rate":4.9,"ptps":5,"ptp_value":12220.0,"ptp_per_100_rpc":29.4,"idle_per_day":146,"median_gap":1.8,"detailed_pct":70.4,"followup_pct":0.0,"mismatch":0,"no_outcome":22,"late_starts":0,"early_finishes":3,"avg_first":"07:32","book":"Polokwane","book_color":"#E08A3C","books":"Polokwane 345","rank_ptps":6,"score":38},{"agent":"Sharon","days":4,"calls":322,"calls_per_day":80.5,"rpc":26,"rpc_rate":8.1,"ptps":5,"ptp_value":7655.69,"ptp_per_100_rpc":19.2,"idle_per_day":78,"median_gap":3.1,"detailed_pct":0.9,"followup_pct":4.8,"mismatch":0,"no_outcome":22,"late_starts":2,"early_finishes":2,"avg_first":"07:32","book":"SPARK","book_color":"#C9A227","books":"SPARK 275, SPARK 26, SPARK 19, Sol Plaatjie 2","rank_ptps":7,"score":40},{"agent":"Mehleketo Letlhake","days":4,"calls":285,"calls_per_day":71.2,"rpc":42,"rpc_rate":14.7,"ptps":0,"ptp_value":0.0,"ptp_per_100_rpc":0.0,"idle_per_day":142,"median_gap":3.8,"detailed_pct":18.9,"followup_pct":78.6,"mismatch":0,"no_outcome":7,"late_starts":0,"early_finishes":2,"avg_first":"07:30","book":"Madibeng","book_color":"#7B5EA7","books":"Madibeng 283, Sol Plaatjie 2","rank_ptps":13,"score":38},{"agent":"Baatseba","days":4,"calls":268,"calls_per_day":67.0,"rpc":13,"rpc_rate":4.9,"ptps":7,"ptp_value":110000.0,"ptp_per_100_rpc":53.8,"idle_per_day":127,"median_gap":3.7,"detailed_pct":5.6,"followup_pct":16.7,"mismatch":0,"no_outcome":3,"late_starts":2,"early_finishes":2,"avg_first":"07:37","book":"Sol Plaatjie","book_color":"#2F5D8A","books":"Sol Plaatjie 268","rank_ptps":2,"score":40},{"agent":"Tebogo","days":3,"calls":256,"calls_per_day":85.3,"rpc":28,"rpc_rate":10.9,"ptps":1,"ptp_value":712.0,"ptp_per_100_rpc":3.6,"idle_per_day":117,"median_gap":2.8,"detailed_pct":100.0,"followup_pct":0.0,"mismatch":0,"no_outcome":0,"late_starts":0,"early_finishes":1,"avg_first":"07:32","book":"SASSA KZN","book_color":"#C0392B","books":"SASSA KZN 211, Steve Tshwete 32, Kannaland 13","rank_ptps":12,"score":42}],"agent_day":[{"agent":"Asanda","day":"Mon 14","date":"2026-12-14","calls":125,"rpc":10,"ptps":0,"ptp_value":0.0,"idle_min":65,"first":"08:15","last":"15:34"},{"agent":"Asanda","day":"Tue 15","date":"2026-12-15","calls":141,"rpc":13,"ptps":1,"ptp_value":5000.0,"idle_min":38,"first":"07:49","last":"15:44"},{"agent":"Asanda","day":"Thu 17","date":"2026-12-17","calls":107,"rpc":12,"ptps":1,"ptp_value":1000.0,"idle_min":72,"first":"07:39","last":"14:56"},{"agent":"Asanda","day":"Fri 18","date":"2026-12-18","calls":101,"rpc":3,"ptps":0,"ptp_value":0.0,"idle_min":37,"first":"07:39","last":"14:02"},{"agent":"Azola Ludidi","day":"Mon 14","date":"2026-12-14","calls":121,"rpc":3,"ptps":0,"ptp_value":0.0,"idle_min":39,"first":"08:16","last":"15:49"},{"agent":"Azola Ludidi","day":"Tue 15","date":"2026-12-15","calls":119,"rpc":10,"ptps":2,"ptp_value":2400.0,"idle_min":28,"first":"07:31","last":"15:43"},{"agent":"Azola Ludidi","day":"Thu 17","date":"2026-12-17","calls":142,"rpc":4,"ptps":0,"ptp_value":0.0,"idle_min":0,"first":"07:37","last":"14:57"},{"agent":"Azola Ludidi","day":"Fri 18","date":"2026-12-18","calls":132,"rpc":5,"ptps":0,"ptp_value":0.0,"idle_min":0,"first":"07:34","last":"13:58"},{"agent":"Baatseba","day":"Mon 14","date":"2026-12-14","calls":66,"rpc":4,"ptps":2,"ptp_value":4500.0,"idle_min":97,"first":"09:11","last":"15:47"},{"agent":"Baatseba","day":"Tue 15","date":"2026-12-15","calls":103,"rpc":5,"ptps":3,"ptp_value":2500.0,"idle_min":114,"first":"07:41","last":"15:38"},{"agent":"Baatseba","day":"Thu 17","date":"2026-12-17","calls":58,"rpc":2,"ptps":1,"ptp_value":100000.0,"idle_min":197,"first":"07:37","last":"14:56"},{"agent":"Baatseba","day":"Fri 18","date":"2026-12-18","calls":41,"rpc":2,"ptps":1,"ptp_value":3000.0,"idle_min":100,"first":"09:00","last":"13:52"},{"agent":"Bongumenzi Mtshali","day":"Mon 14","date":"2026-12-14","calls":98,"rpc":7,"ptps":1,"ptp_value":10000.0,"idle_min":138,"first":"09:22","last":"15:52"},{"agent":"Bongumenzi Mtshali","day":"Tue 15","date":"2026-12-15","calls":106,"rpc":14,"ptps":4,"ptp_value":261378.4,"idle_min":98,"first":"07:35","last":"15:43"},{"agent":"Bongumenzi Mtshali","day":"Thu 17","date":"2026-12-17","calls":86,"rpc":5,"ptps":0,"ptp_value":0.0,"idle_min":103,"first":"08:07","last":"14:54"},{"agent":"Bongumenzi Mtshali","day":"Fri 18","date":"2026-12-18","calls":86,"rpc":1,"ptps":0,"ptp_value":0.0,"idle_min":92,"first":"07:42","last":"13:59"},{"agent":"Lucky Makgatho","day":"Mon 14","date":"2026-12-14","calls":133,"rpc":4,"ptps":3,"ptp_value":15968.2,"idle_min":9,"first":"09:11","last":"15:49"},{"agent":"Lucky Makgatho","day":"Tue 15","date":"2026-12-15","calls":136,"rpc":3,"ptps":1,"ptp_value":1000.0,"idle_min":19,"first":"07:56","last":"15:42"},{"agent":"Lucky Makgatho","day":"Thu 17","date":"2026-12-17","calls":170,"rpc":4,"ptps":2,"ptp_value":2867.65,"idle_min":0,"first":"08:25","last":"14:57"},{"agent":"Lucky Makgatho","day":"Fri 18","date":"2026-12-18","calls":137,"rpc":5,"ptps":0,"ptp_value":0.0,"idle_min":0,"first":"07:32","last":"13:57"},{"agent":"Mehleketo Letlhake","day":"Mon 14","date":"2026-12-14","calls":65,"rpc":8,"ptps":0,"ptp_value":0.0,"idle_min":218,"first":"07:30","last":"15:49"},{"agent":"Mehleketo Letlhake","day":"Tue 15","date":"2026-12-15","calls":72,"rpc":14,"ptps":0,"ptp_value":0.0,"idle_min":178,"first":"07:30","last":"15:41"},{"agent":"Mehleketo Letlhake","day":"Thu 17","date":"2026-12-17","calls":77,"rpc":10,"ptps":0,"ptp_value":0.0,"idle_min":123,"first":"07:32","last":"14:55"},{"agent":"Mehleketo Letlhake","day":"Fri 18","date":"2026-12-18","calls":71,"rpc":10,"ptps":0,"ptp_value":0.0,"idle_min":51,"first":"07:31","last":"13:58"},{"agent":"Melody Legodi","day":"Mon 14","date":"2026-12-14","calls":91,"rpc":4,"ptps":1,"ptp_value":5500.0,"idle_min":151,"first":"08:13","last":"15:30"},{"agent":"Melody Legodi","day":"Tue 15","date":"2026-12-15","calls":102,"rpc":3,"ptps":3,"ptp_value":5520.0,"idle_min":127,"first":"07:32","last":"15:22"},{"agent":"Melody Legodi","day":"Thu 17","date":"2026-12-17","calls":86,"rpc":2,"ptps":0,"ptp_value":0.0,"idle_min":158,"first":"07:51","last":"15:15"},{"agent":"Melody Legodi","day":"Fri 18","date":"2026-12-18","calls":66,"rpc":8,"ptps":1,"ptp_value":1200.0,"idle_min":150,"first":"07:41","last":"14:01"},{"agent":"Nokuthula","day":"Mon 14","date":"2026-12-14","calls":101,"rpc":5,"ptps":1,"ptp_value":1500.0,"idle_min":122,"first":"08:12","last":"15:51"},{"agent":"Nokuthula","day":"Tue 15","date":"2026-12-15","calls":132,"rpc":3,"ptps":0,"ptp_value":0.0,"idle_min":62,"first":"07:33","last":"15:55"},{"agent":"Nokuthula","day":"Thu 17","date":"2026-12-17","calls":89,"rpc":0,"ptps":0,"ptp_value":0.0,"idle_min":83,"first":"07:46","last":"15:15"},{"agent":"Nokuthula","day":"Fri 18","date":"2026-12-18","calls":52,"rpc":5,"ptps":3,"ptp_value":870109.15,"idle_min":135,"first":"07:42","last":"13:56"},{"agent":"Prudence","day":"Mon 14","date":"2026-12-14","calls":92,"rpc":5,"ptps":2,"ptp_value":21177.0,"idle_min":121,"first":"08:11","last":"15:50"},{"agent":"Prudence","day":"Tue 15","date":"2026-12-15","calls":134,"rpc":3,"ptps":1,"ptp_value":799.98,"idle_min":43,"first":"07:40","last":"15:53"},{"agent":"Prudence","day":"Thu 17","date":"2026-12-17","calls":104,"rpc":3,"ptps":0,"ptp_value":0.0,"idle_min":78,"first":"07:48","last":"15:15"},{"agent":"Prudence","day":"Fri 18","date":"2026-12-18","calls":72,"rpc":4,"ptps":4,"ptp_value":36499.99,"idle_min":107,"first":"07:41","last":"13:55"},{"agent":"Sanele Mlambo","day":"Mon 14","date":"2026-12-14","calls":100,"rpc":3,"ptps":1,"ptp_value":8523.77,"idle_min":68,"first":"09:10","last":"15:26"},{"agent":"Sanele Mlambo","day":"Tue 15","date":"2026-12-15","calls":149,"rpc":11,"ptps":8,"ptp_value":21227.4,"idle_min":0,"first":"07:37","last":"14:51"},{"agent":"Sanele Mlambo","day":"Thu 17","date":"2026-12-17","calls":125,"rpc":13,"ptps":6,"ptp_value":7000.0,"idle_min":25,"first":"07:24","last":"14:46"},{"agent":"Sanele Mlambo","day":"Fri 18","date":"2026-12-18","calls":102,"rpc":5,"ptps":3,"ptp_value":7500.0,"idle_min":47,"first":"07:29","last":"13:37"},{"agent":"Sharon","day":"Mon 14","date":"2026-12-14","calls":77,"rpc":7,"ptps":2,"ptp_value":5555.69,"idle_min":73,"first":"09:23","last":"15:52"},{"agent":"Sharon","day":"Tue 15","date":"2026-12-15","calls":103,"rpc":9,"ptps":2,"ptp_value":1600.0,"idle_min":85,"first":"07:32","last":"15:37"},{"agent":"Sharon","day":"Thu 17","date":"2026-12-17","calls":70,"rpc":5,"ptps":0,"ptp_value":0.0,"idle_min":92,"first":"08:23","last":"14:53"},{"agent":"Sharon","day":"Fri 18","date":"2026-12-18","calls":72,"rpc":5,"ptps":1,"ptp_value":500.0,"idle_min":60,"first":"07:40","last":"13:54"},{"agent":"Tebogo","day":"Mon 14","date":"2026-12-14","calls":98,"rpc":14,"ptps":1,"ptp_value":712.0,"idle_min":115,"first":"07:57","last":"15:50"},{"agent":"Tebogo","day":"Tue 15","date":"2026-12-15","calls":113,"rpc":10,"ptps":0,"ptp_value":0.0,"idle_min":88,"first":"07:32","last":"15:52"},{"agent":"Tebogo","day":"Fri 18","date":"2026-12-18","calls":45,"rpc":4,"ptps":0,"ptp_value":0.0,"idle_min":147,"first":"07:38","last":"13:52"},{"agent":"Tinyiko Shibambu","day":"Mon 14","date":"2026-12-14","calls":166,"rpc":4,"ptps":0,"ptp_value":0.0,"idle_min":54,"first":"08:14","last":"15:51"},{"agent":"Tinyiko Shibambu","day":"Tue 15","date":"2026-12-15","calls":227,"rpc":8,"ptps":1,"ptp_value":1000.0,"idle_min":0,"first":"07:30","last":"15:40"},{"agent":"Tinyiko Shibambu","day":"Thu 17","date":"2026-12-17","calls":98,"rpc":3,"ptps":0,"ptp_value":0.0,"idle_min":66,"first":"09:32","last":"14:58"},{"agent":"Tinyiko Shibambu","day":"Fri 18","date":"2026-12-18","calls":132,"rpc":2,"ptps":1,"ptp_value":2500.0,"idle_min":2,"first":"08:13","last":"13:59"}],"days":[{"day":"Mon 14","date":"2026-12-14","agents":13,"calls":1333,"rpc":78,"ptps":14,"ptp_value":73436.66},{"day":"Tue 15","date":"2026-12-15","agents":13,"calls":1637,"rpc":106,"ptps":26,"ptp_value":302425.78},{"day":"Thu 17","date":"2026-12-17","agents":12,"calls":1212,"rpc":63,"ptps":10,"ptp_value":110867.65},{"day":"Fri 18","date":"2026-12-18","agents":13,"calls":1109,"rpc":59,"ptps":14,"ptp_value":921309.14}],"flags":[{"agent":"Asanda","issue":"Debtor talks not converting","detail":"38 debtors reached, 2 PTPs","severity":"High"},{"agent":"Azola Ludidi","issue":"Debtor talks not converting","detail":"22 debtors reached, 2 PTPs","severity":"High"},{"agent":"Mehleketo Letlhake","issue":"Debtor talks not converting","detail":"42 debtors reached, 0 PTPs","severity":"High"},{"agent":"Tebogo","issue":"Debtor talks not converting","detail":"28 debtors reached, 1 PTPs","severity":"High"},{"agent":"Asanda","issue":"Follow-ups missing","detail":"11.1% of debtor talks without a PTP got a follow-up date","severity":"Medium"},{"agent":"Baatseba","issue":"Idle time","detail":"127 idle minutes a day on average","severity":"Medium"},{"agent":"Baatseba","issue":"Low calls","detail":"67.0 calls a day","severity":"Medium"},{"agent":"Baatseba","issue":"Follow-ups missing","detail":"16.7% of debtor talks without a PTP got a follow-up date","severity":"Medium"},{"agent":"Lucky Makgatho","issue":"Follow-ups missing","detail":"20.0% of debtor talks without a PTP got a follow-up date","severity":"Medium"},{"agent":"Mehleketo Letlhake","issue":"Idle time","detail":"142 idle minutes a day on average","severity":"Medium"},{"agent":"Mehleketo Letlhake","issue":"Low calls","detail":"71.2 calls a day","severity":"Medium"},{"agent":"Melody Legodi","issue":"Idle time","detail":"146 idle minutes a day on average","severity":"Medium"},{"agent":"Melody Legodi","issue":"Follow-ups missing","detail":"0.0% of debtor talks without a PTP got a follow-up date","severity":"Medium"},{"agent":"Prudence","issue":"Follow-ups missing","detail":"25.0% of debtor talks without a PTP got a follow-up date","severity":"Medium"},{"agent":"Sanele Mlambo","issue":"Follow-ups missing","detail":"0.0% of debtor talks without a PTP got a follow-up date","severity":"Medium"},{"agent":"Sharon","issue":"Follow-ups missing","detail":"4.8% of debtor talks without a PTP got a follow-up date","severity":"Medium"},{"agent":"Tebogo","issue":"Follow-ups missing","detail":"0.0% of debtor talks without a PTP got a follow-up date","severity":"Medium"},{"agent":"Tinyiko Shibambu","issue":"Follow-ups missing","detail":"20.0% of debtor talks without a PTP got a follow-up date","severity":"Medium"},{"agent":"Tebogo","issue":"Days missing","detail":"worked 3 of 4 days","severity":"Low"}],"books":[{"book":"Sol Plaatjie","color":"#2F5D8A","agents":6,"calls":2831},{"book":"Polokwane","color":"#E08A3C","agents":4,"calls":1597},{"book":"SPARK","color":"#C9A227","agents":1,"calls":322},{"book":"Madibeng","color":"#7B5EA7","agents":1,"calls":285},{"book":"SASSA KZN","color":"#C0392B","agents":1,"calls":256}],"foot":"Idle time counts gaps over 10 minutes between calls after a 60-minute lunch and two 15-minute tea breaks. \"Detailed\" notes have 40+ characters and say more than the outcome. \"Notes vs outcome\" counts calls whose note contradicts the outcome selected. A late start is a first call after 08:15. Source: Alpha Collect call register; management users excluded.","kind":"weekly","hot":[["calls_per_day",true],["rpc_rate",true],["ptp_per_100_rpc",true],["idle_per_day",false],["detailed_pct",true],["followup_pct",true],["score",true]],"panel":[["calls","Calls",""],["calls_per_day","Calls/day",""],["rpc_rate","Reached debtor","%"],["ptps","PTPs",""],["ptp_value","PTP value","R"],["ptp_per_100_rpc","PTP per 100 RPC",""],["idle_per_day","Idle min/day",""],["detailed_pct","Detailed notes","%"],["followup_pct","Follow-up","%"],["score","Score /100",""]]};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmt = n => n === null || n === undefined || n === '' ? '—' : typeof n === 'number' ? n.toLocaleString('en-GB') : n;
+const R = v => v === null || v === undefined ? '—' : 'R' + Math.round(v).toLocaleString('en-GB');
+const Rs = v => v >= 1e6 ? 'R' + (v / 1e6).toFixed(1) + 'm' : v >= 1e3 ? 'R' + Math.round(v / 1e3) + 'k' : 'R' + Math.round(v || 0);
+const pc = v => v === null || v === undefined ? '—' : v + '%';
+P.cols = [{k:"agent",t:"Agent"},{k:"books",t:"Books (calls)"},{k:"days",t:"Days",r:1},{k:"calls",t:"Calls",r:1},{k:"calls_per_day",t:"Calls/day",r:1,hot:1},{k:"rpc",t:"Reached debtor",r:1},{k:"rpc_rate",t:"RPC %",r:1,hot:1,f:pc},{k:"ptps",t:"PTPs",r:1},{k:"ptp_value",t:"PTP value",r:1,f:R},{k:"ptp_per_100_rpc",t:"PTP per 100 RPC",r:1,hot:1},{k:"idle_per_day",t:"Idle min/day",r:1,hot:1},{k:"detailed_pct",t:"Detailed notes",r:1,hot:1,f:pc},{k:"followup_pct",t:"Follow-up",r:1,hot:1,f:pc},{k:"mismatch",t:"Notes vs outcome",r:1},{k:"late_starts",t:"Late starts",r:1},{k:"score",t:"Score",r:1,hot:1}];
+const W = P.kind === 'weekly';
+const st = { book: '', agent: '', day: '', flag: false, sort: ['calls', -1] };
+const FLAGGED = new Set(P.flags.map(f => f.agent));
+const BOOKS_OF = a => { const s = new Set([a.book]); String(a.books || '').split(',').forEach(x => { const m = x.trim().match(/^(.*?)\s+\d[\d,]*$/); if (m) s.add(m[1]); }); s.delete('—'); s.delete(''); return s; };
+P.agents.forEach(a => a._books = BOOKS_OF(a));
+const COLOR = new Map(P.agents.map(a => [a.agent, a.book_color || '#9AA5B1']));
+// weakest third across the whole team (same rule as the PDF)
+const HOT = {};
+P.hot.forEach(([k, lowBad]) => { const v = P.agents.map(a => a[k]).filter(x => x !== null && x !== undefined).sort((a, b) => lowBad ? a - b : b - a); const n = Math.floor(v.length / 3); HOT[k] = n ? (x => x !== null && x !== undefined && (lowBad ? x <= v[n - 1] : x >= v[n - 1])) : (() => false); });
+
+function agentsF() {
+  return P.agents.filter(a => (!st.book || a._books.has(st.book)) && (!st.flag || FLAGGED.has(a.agent)));
+}
+function dayRow(a) { // weekly: this agent's numbers for the chosen day
+  const d = P.agent_day.find(x => x.agent === a.agent && x.date === st.day);
+  return d ? { ...a, calls: d.calls, rpc: d.rpc, ptps: d.ptps, ptp_value: d.ptp_value, idle_per_day: d.idle_min, rpc_rate: d.calls ? Math.round(1000 * d.rpc / d.calls) / 10 : null,
+    ptp_per_100_rpc: d.rpc ? Math.round(1000 * d.ptps / d.rpc) / 10 : null, calls_per_day: d.calls, days: 1, first: d.first, last: d.last } : null;
+}
+function rows() { let r = agentsF(); if (W && st.day) r = r.map(dayRow).filter(Boolean); return r; }
+
+const tip = $('tip');
+function showTip(ev, html) { tip.innerHTML = html; tip.hidden = false; const w = tip.offsetWidth; let x = ev.clientX + 14; if (x + w > innerWidth - 8) x = ev.clientX - w - 14; tip.style.left = x + 'px'; tip.style.top = (ev.clientY + 14) + 'px'; }
+function hideTip() { tip.hidden = true; }
+const NS = 'http://www.w3.org/2000/svg';
+const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+
+function hbars(box, data, val, label, color, tipf, onclick) {
+  box.replaceChildren(); if (!data.length) { box.innerHTML = '<p class="sub">No agents for this selection.</p>'; return; }
+  const Wd = box.clientWidth || 500, lw = Math.min(150, Wd * .35), bh = 22, H = data.length * bh + 6, max = Math.max(1, ...data.map(val));
+  const svg = el('svg', { width: Wd, height: H, viewBox: `0 0 ${Wd} ${H}` }, box);
+  data.forEach((d, i) => {
+    const y = i * bh + 3, w = Math.max(1, (Wd - lw - 70) * val(d) / max);
+    const t = el('text', { x: lw - 6, y: y + 14, 'text-anchor': 'end' }, svg); t.textContent = label(d).length > 22 ? label(d).slice(0, 21) + '…' : label(d);
+    const r = el('rect', { x: lw, y, width: w, height: bh - 6, rx: 3, fill: color(d), class: 'b' + (st.agent && st.agent !== d.agent ? ' dim' : '') }, svg);
+    const v = el('text', { x: lw + w + 5, y: y + 14 }, svg); v.textContent = fmt(val(d));
+    r.addEventListener('mousemove', ev => showTip(ev, tipf(d))); r.addEventListener('mouseleave', hideTip); r.addEventListener('click', () => { hideTip(); onclick(d); });
+  });
+}
+function vbars(box, data, series, label, tipf, onclick, selKey) {
+  box.replaceChildren(); if (!data.length) { box.innerHTML = '<p class="sub">Nothing to show.</p>'; return; }
+  const Wd = box.clientWidth || 500, H = 220, m = { l: 36, r: 6, t: 10, b: 26 }, iw = Wd - m.l - m.r, ih = H - m.t - m.b;
+  const max = Math.max(1, ...data.map(d => Math.max(...series.map(s => d[s.k] || 0))));
+  const svg = el('svg', { width: Wd, height: H, viewBox: `0 0 ${Wd} ${H}` }, box);
+  [0, .5, 1].forEach(f => { const y = m.t + ih * (1 - f); el('line', { x1: m.l, x2: Wd - m.r, y1: y, y2: y, stroke: '#eee' }, svg); const t = el('text', { x: m.l - 4, y: y + 4, 'text-anchor': 'end' }, svg); t.textContent = fmt(Math.round(max * f)); });
+  const bw = iw / data.length, sw = Math.max(2, (bw * .75) / series.length);
+  data.forEach((d, i) => {
+    const x0 = m.l + i * bw + bw * .125;
+    series.forEach((s, j) => { const h = ih * (d[s.k] || 0) / max; const r = el('rect', { x: x0 + j * sw, y: m.t + ih - h, width: sw - 1, height: Math.max(0, h), fill: s.c, class: 'b' + (selKey && st[selKey] && st[selKey] !== d.key ? ' dim' : '') }, svg);
+      r.addEventListener('mousemove', ev => showTip(ev, tipf(d))); r.addEventListener('mouseleave', hideTip); if (onclick) r.addEventListener('click', () => { hideTip(); onclick(d); }); });
+    if (data.length <= 16 || i % Math.ceil(data.length / 16) === 0) { const t = el('text', { x: m.l + i * bw + bw / 2, y: H - 8, 'text-anchor': 'middle' }, svg); t.textContent = label(d); }
+  });
+}
+
+function table(box, cols, data, opts = {}) {
+  const s = opts.sort; let d = [...data];
+  if (s) d.sort((a, b) => { const x = a[s[0]], y = b[s[0]]; return (typeof x === 'string' || typeof y === 'string' ? String(x ?? '').localeCompare(String(y ?? '')) : ((x ?? -1e9) - (y ?? -1e9))) * s[1]; });
+  let h = '<table><thead><tr>' + cols.map(c => `<th class="${c.r ? 'r' : ''}" data-k="${c.k}">${esc(c.t)}${s && s[0] === c.k ? (s[1] < 0 ? ' ▾' : ' ▴') : ''}</th>`).join('') + '</tr></thead><tbody>';
+  if (!d.length) h += `<tr><td colspan="${cols.length}" class="sub">${opts.empty || 'Nothing for this selection.'}</td></tr>`;
+  d.forEach((r, i) => { h += `<tr class="${opts.click ? 'click' : ''}${opts.selected && opts.selected(r) ? ' sel' : ''}" data-i="${i}">` + cols.map((c, j) => {
+    const v = c.f ? c.f(r[c.k], r) : fmt(r[c.k]); const hot = c.hot && HOT[c.k] && HOT[c.k](r[c.k]);
+    const cls = [c.r ? 'r' : '', hot ? 'hot' : '', c.cls ? c.cls(r) : ''].join(' ').trim();
+    const style = j === 0 && opts.color ? ` style="border-left:4px solid ${opts.color(r)}"` : '';
+    return `<td class="${cls}"${style}>${c.raw ? v : esc(v)}</td>`; }).join('') + '</tr>'; });
+  box.innerHTML = h + '</tbody></table>';
+  if (opts.onsort) box.querySelectorAll('th').forEach(th => th.onclick = () => opts.onsort(th.dataset.k));
+  if (opts.click) box.querySelectorAll('tbody tr[data-i]').forEach(tr => tr.onclick = () => opts.click(d[+tr.dataset.i]));
+}
+
+function fill(sel, opts, val) { sel.innerHTML = opts.map(([v, t]) => `<option value="${esc(v)}"${v === val ? ' selected' : ''}>${esc(t)}</option>`).join(''); }
+const pick = a => { st.agent = st.agent === a ? '' : a; render(); if (st.agent) $('panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
+
+function render() {
+  const list = rows();
+  // filters
+  fill($('f-book'), [['', 'All books']].concat(P.books.filter(b => b.book !== '—').map(b => [b.book, b.book + ' (' + b.agents + ')'])), st.book);
+  fill($('f-agent'), [['', 'All agents']].concat(agentsF().map(a => a.agent).sort().map(a => [a, a])), st.agent);
+  if (W) { $('day-wrap').hidden = false; fill($('f-day'), [['', 'Whole week']].concat(P.days.map(d => [d.date, d.day])), st.day); }
+  $('f-flag').checked = st.flag;
+  const ag = st.agent ? list.filter(a => a.agent === st.agent) : list;
+  $('note').textContent = 'Showing ' + (st.agent ? st.agent : list.length + ' of ' + P.agents.length + ' agents') + (st.book ? ' · ' + st.book : '') + (W ? ' · ' + (st.day ? P.days.find(d => d.date === st.day).day : 'whole week') : '') + (st.flag ? ' · needs attention only' : '') + '.';
+  // key
+  $('key').innerHTML = P.books.map(b => `<span class="chip${st.book === b.book ? ' on' : st.book ? ' off' : ''}" data-b="${esc(b.book)}"><i style="background:${b.color}"></i>${esc(b.book)} · ${b.agents} agent${b.agents === 1 ? '' : 's'}, ${fmt(b.calls)} calls</span>`).join('');
+  $('key').querySelectorAll('.chip').forEach(c => c.onclick = () => { const b = c.dataset.b; st.book = st.book === b || b === '—' ? '' : b; st.agent = ''; render(); });
+  // tiles
+  const sum = k => ag.reduce((t, r) => t + (r[k] || 0), 0), calls = sum('calls'), rpc = sum('rpc'), ptps = sum('ptps');
+  const idleK = W ? 'idle_per_day' : 'idle_min', idles = ag.map(r => r[idleK]).filter(x => x !== null && x !== undefined);
+  const nf = P.flags.filter(f => ag.some(a => a.agent === f.agent));
+  $('tiles').innerHTML = [['Calls logged', fmt(calls), ag.length + ' agent' + (ag.length === 1 ? '' : 's')], ['Calls reaching the debtor', calls ? (Math.round(1000 * rpc / calls) / 10) + '%' : '—', fmt(rpc) + ' right-party contacts'],
+    ['Promises to pay', fmt(ptps), 'worth ' + Rs(sum('ptp_value'))], [W && !st.day ? 'Idle min per agent per day' : 'Idle min per agent', idles.length ? Math.round(idles.reduce((a, b) => a + b, 0) / idles.length) : '—', 'after lunch and two tea breaks'],
+    ['High-priority flags', nf.filter(f => f.severity === 'High').length, nf.length + ' flags in all']]
+    .map(([k, v, n], i) => `<div class="card tile"><div class="k">${k}</div><div class="v${i === 4 && v > 0 ? ' High' : ''}">${v}</div><div class="n">${n}</div></div>`).join('');
+  // charts
+  const byCalls = [...list].sort((a, b) => b.calls - a.calls);
+  const tipA = a => `<b>${esc(a.agent)}</b> · ${esc(a.book)}<br>${fmt(a.calls)} calls · ${fmt(a.rpc)} reached (${pc(a.rpc_rate)})<br>${fmt(a.ptps)} PTPs worth ${R(a.ptp_value)}`;
+  hbars($('c-calls'), byCalls, a => a.calls, a => a.agent, a => a.book_color, tipA, a => pick(a.agent));
+  hbars($('c-ptps'), [...list].sort((a, b) => b.ptps - a.ptps || b.ptp_value - a.ptp_value), a => a.ptps, a => a.agent, a => a.book_color, tipA, a => pick(a.agent));
+  // agent table
+  $('tbl-title').textContent = W ? (st.day ? 'Agents on ' + P.days.find(d => d.date === st.day).day : 'Each agent this week') : 'Agents today';
+  $('tbl-sub').textContent = 'Coloured by book. Red marks the weakest third of the team on that measure' + (W && st.day ? ' (whole-week figures)' : '') + '. Click a heading to sort, click an agent to open their panel.' + (W ? ' Score out of 100: calls a day 25, share reaching the debtor 20, promises per 100 debtor talks 25, idle time 15, notes and follow-ups 15.' : '');
+  table($('t-agents'), P.cols, list, { sort: st.sort, color: a => a.book_color, click: a => pick(a.agent), selected: a => a.agent === st.agent,
+    onsort: k => { st.sort = [k, st.sort[0] === k ? -st.sort[1] : (k === 'agent' || k === 'books' ? 1 : -1)]; render(); } });
+  // flags
+  table($('t-flags'), [{ k: 'severity', t: 'Priority', cls: r => r.severity }, { k: 'agent', t: 'Agent' }, { k: 'issue', t: 'Issue' }, { k: 'detail', t: 'Detail' }],
+    P.flags.filter(f => ag.some(a => a.agent === f.agent)).sort((a, b) => ({ High: 0, Medium: 1, Low: 2 }[a.severity] ?? 3) - ({ High: 0, Medium: 1, Low: 2 }[b.severity] ?? 3)),
+    { color: f => COLOR.get(f.agent), click: f => pick(f.agent), selected: f => f.agent === st.agent, empty: 'Nothing flagged for this selection.' });
+  // time chart + idle chart + days table
+  if (W) {
+    const src = st.agent ? P.agent_day.filter(x => x.agent === st.agent) : P.days.map(d => { const xs = P.agent_day.filter(x => x.date === d.date && list.some(a => a.agent === x.agent)); return { date: d.date, day: d.day, agents: xs.length, calls: xs.reduce((t, x) => t + x.calls, 0), rpc: xs.reduce((t, x) => t + x.rpc, 0), ptps: xs.reduce((t, x) => t + x.ptps, 0), ptp_value: xs.reduce((t, x) => t + x.ptp_value, 0) }; });
+    const dd = P.days.map(d => ({ ...(src.find(x => x.date === d.date) || { calls: 0, rpc: 0, ptps: 0, ptp_value: 0 }), key: d.date, day: d.day }));
+    $('c3-title').textContent = 'Day by day' + (st.agent ? ' – ' + st.agent : ''); $('c3-sub').textContent = 'Click a day to show only that day.';
+    vbars($('c-time'), dd, [{ k: 'calls', c: 'var(--c0)' }, { k: 'rpc', c: 'var(--c1)' }], d => d.day, d => `<b>${esc(d.day)}</b><br>${fmt(d.calls)} calls · ${fmt(d.rpc)} reached<br>${fmt(d.ptps)} PTPs worth ${R(d.ptp_value)}`, d => { st.day = st.day === d.key ? '' : d.key; render(); }, 'day');
+    $('t5-title').textContent = st.agent ? st.agent + ' each day' : 'Team day by day';
+    table($('t-days'), st.agent ? [{ k: 'day', t: 'Day' }, { k: 'calls', t: 'Calls', r: 1 }, { k: 'rpc', t: 'Reached debtor', r: 1 }, { k: 'ptps', t: 'PTPs', r: 1 }, { k: 'ptp_value', t: 'PTP value', r: 1, f: R }, { k: 'idle_min', t: 'Idle min', r: 1 }, { k: 'first', t: 'First call' }, { k: 'last', t: 'Last call' }]
+      : [{ k: 'day', t: 'Day' }, { k: 'agents', t: 'Agents', r: 1 }, { k: 'calls', t: 'Calls', r: 1 }, { k: 'rpc', t: 'Reached debtor', r: 1 }, { k: 'ptps', t: 'PTPs', r: 1 }, { k: 'ptp_value', t: 'PTP value', r: 1, f: R }], [...src].reverse());
+  } else {
+    $('c3-title').textContent = 'Calls through the day (team)'; $('c3-sub').textContent = 'All agents, by hour the call started. Hover for detail.';
+    vbars($('c-time'), P.hours.map(h => ({ ...h, key: h.hour })), [{ k: 'calls', c: 'var(--c0)' }, { k: 'rpc', c: 'var(--c1)' }], d => d.hour.slice(0, 2), d => `<b>${esc(d.hour)}</b><br>${fmt(d.calls)} calls · ${fmt(d.rpc)} reached · ${fmt(d.ptps)} PTPs`);
+    $('t5-title').textContent = 'Day by day (team)';
+    table($('t-days'), [{ k: 'day_label', t: 'Day' }, { k: 'agents', t: 'Agents', r: 1 }, { k: 'calls', t: 'Calls', r: 1 }, { k: 'rpc', t: 'Reached debtor', r: 1 }, { k: 'rpc_rate', t: 'RPC %', r: 1, f: pc }, { k: 'ptps', t: 'PTPs', r: 1 }, { k: 'ptp_value', t: 'PTP value', r: 1, f: R }, { k: 'idle_avg', t: 'Idle min per agent', r: 1 }], [...P.history].reverse());
+  }
+  $('c4-title').textContent = W && !st.day ? 'Idle minutes per agent per day' : 'Idle minutes per agent'; $('c4-sub').textContent = 'Gaps over 10 minutes after lunch and two tea breaks. Flagged above 120 minutes.';
+  hbars($('c-idle'), [...list].filter(a => a[idleK] !== null && a[idleK] !== undefined).sort((a, b) => b[idleK] - a[idleK]), a => a[idleK], a => a.agent, a => a[idleK] >= 120 ? 'var(--bad)' : '#9AA5B1', a => `<b>${esc(a.agent)}</b><br>${fmt(a[idleK])} idle minutes${a.median_gap !== undefined ? '<br>median gap ' + fmt(a.median_gap) + ' min' : ''}`, a => pick(a.agent));
+  // agent panel
+  const pnl = $('panel'), a = st.agent && P.agents.find(x => x.agent === st.agent);
+  if (!a) { pnl.hidden = true; } else {
+    const d = W && st.day ? dayRow(a) || a : a, fl = P.flags.filter(f => f.agent === a.agent);
+    pnl.hidden = false; pnl.style.borderLeft = '5px solid ' + a.book_color;
+    pnl.innerHTML = `<h2><span>${esc(a.agent)} <span class="sub">· ${esc(a.books || a.book)}</span></span><button type="button" id="p-close">Close</button></h2>
+      <div class="facts">${P.panel.map(([k, t, f]) => `<div>${t}<b class="${HOT[k] && HOT[k](d[k]) ? 'High' : ''}">${f === 'R' ? R(d[k]) : f === '%' ? pc(d[k]) : fmt(d[k])}</b></div>`).join('')}</div>
+      ${fl.length ? '<p class="sub">Flags:</p><ul>' + fl.map(f => `<li><span class="${f.severity}">${esc(f.severity)}</span> · ${esc(f.issue)}: ${esc(f.detail)}</li>`).join('') + '</ul>' : '<p class="sub">No flags for this agent.</p>'}`;
+    $('p-close').onclick = () => { st.agent = ''; render(); };
+  }
+}
+$('f-book').onchange = e => { st.book = e.target.value; st.agent = ''; render(); };
+$('f-agent').onchange = e => { st.agent = e.target.value; render(); };
+$('f-day').onchange = e => { st.day = e.target.value; render(); };
+$('f-flag').onchange = e => { st.flag = e.target.checked; st.agent = ''; render(); };
+$('f-reset').onclick = () => { st.book = st.agent = st.day = ''; st.flag = false; render(); };
+$('h1').textContent = P.title; $('sub').textContent = P.sub; $('lede').innerHTML = P.lede; $('foot').textContent = P.foot;
+let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(render, 150); });
+render();
+</script></body></html>

@@ -1,9 +1,9 @@
-E|1797599231|947|22027|947|1797571762
+E|1797599324|947|22027|947|1797571762
 X|1022|Baetseba|0|Offline
 X|1023|Mehleketo Letlhake|0|Offline
 X|1128|Lucky|0|Offline
 X|1129|Azola|0|Offline
-X|130|Sanele|1|Idle
+X|130|Sanele|0|Offline
 X|1009|Bongumezi|0|Offline
 X|1010|Sharon|0|Offline
 X|1012|Nokuthula Ndlovu|0|Offline

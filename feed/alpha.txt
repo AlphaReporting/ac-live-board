@@ -1,14 +1,14 @@
-M|1797572545|27|27|1|10
-A|37|Asanda|AVAILABLE|Sol Plaatjie Mixed Matter|1797572530||1|0|0|0|0||1797572348|1797572348|NO_ANSWER|1|0|0|0|0|0|0|Sol Plaatjie Municipality:1|7:1||
-A|68|Azola Ludidi|AVAILABLE|Sol Plaatjie Mixed Matter|1797572540|1797572537|5|0|0|0|0|1.8|1797572062|1797572537||5|1|0|0|0|0|0|Sol Plaatjie Municipality:5|7:5||
+M|1797572601|32|32|1|6
+A|37|Asanda|AVAILABLE|Sol Plaatjie Mixed Matter|1797572590|1797572551|2|0|0|0|0|3.4|1797572348|1797572551||2|1|0|0|0|0|0|Sol Plaatjie Municipality:2|7:2||
+A|68|Azola Ludidi|AVAILABLE|Sol Plaatjie Mixed Matter|1797572600||5|0|0|0|0|1.8|1797572062|1797572537||5|1|0|0|0|0|0|Sol Plaatjie Municipality:5|7:5||
 A|42|Baatseba|AVAILABLE|Sol Plaatjie Mixed Matter|1797512401||0|0|0|0||||||0|0|0|0|0|0|0||||
-A|36|Bongumenzi Mtshali|BREAK|Sol Plaatjie Mixed Matter|1797572533||0|0|0|0||||||0|0|0|0|0|0|0||||
-A|71|Lucky Makgatho|AVAILABLE|Sol Plaatjie Mixed Matter|1797572527||4|0|0|0|0|3.2|1797571972|1797572476||4|1|0|0|0|0|0|Sol Plaatjie Municipality:4|7:4||
+A|36|Bongumenzi Mtshali|BREAK|Sol Plaatjie Mixed Matter|1797572593|1797572570|1|0|0|0|0||1797572570|1797572570||1|1|0|0|0|0|0|Sol Plaatjie Municipality:1|7:1||
+A|71|Lucky Makgatho|AVAILABLE|Sol Plaatjie Mixed Matter|1797572587|1797572572|5|0|0|0|0|2.4|1797571972|1797572572||5|1|0|0|0|0|0|Sol Plaatjie Municipality:5|7:5||
 A|69|Mehleketo Letlhake|AVAILABLE|Sol Plaatje Mixed Matter Campaign|1795681664||3|0|0|0|0|2.4|1797571889|1797572172|WRONG_NUMBER|3|0|0|0|0|0|0|MADIBENG MUNI:3|7:3||
-A|39|Melody Legodi|BREAK|PLK Not Worked 14+ Days - Tier 4-5 (15 Dec)|1797572516||2|0|0|0|0|1.1|1797572463|1797572527||2|1|0|0|0|0|1|Polokwane Municipality:2|7:2||
-A|48|Nokuthula|AVAILABLE|PLK Not Worked 14+ Days - Tier 4-5 (15 Dec)|1797572528|1797572532|1|0|0|0|0||1797572532|1797572532||1|1|0|0|0|0|0|Polokwane Municipality:1|7:1||
-A|47|Prudence|BREAK|PLK Not Worked 14+ Days - Tier 4-5 (15 Dec)|1797572521|1797572506|1|0|0|0|0||1797572506|1797572506||1|1|0|0|0|0|0|Polokwane Municipality:1|7:1||
-A|50|Sanele Mlambo|AVAILABLE|PLK Not Worked 14+ Days - Tier 4-5 (15 Dec)|1797572536|1797572531|7|2|2|6000|0|1.9|1797571741|1797572531||7|1|0|0|0|0|1|Polokwane Municipality:7|7:7|7:2|7:2
-A|35|Sharon|OFFLINE|Review|1789540420||1|0|0|0|0||1797572430|1797572430|NO_ANSWER|1|0|0|0|0|0|0|SPARK VOLUNTARY TERMINATION:1|7:1||
+A|39|Melody Legodi|BREAK|PLK Not Worked 14+ Days - Tier 4-5 (15 Dec)|1797572576|1797572596|3|0|0|0|0|1.1|1797572463|1797572596||3|1|0|0|0|0|2|Polokwane Municipality:3|7:3||
+A|48|Nokuthula|AVAILABLE|PLK Not Worked 14+ Days - Tier 4-5 (15 Dec)|1797572588|1797572532|1|0|0|0|0||1797572532|1797572532||1|1|0|0|0|0|0|Polokwane Municipality:1|7:1||
+A|47|Prudence|BREAK|PLK Not Worked 14+ Days - Tier 4-5 (15 Dec)|1797572580|1797572506|1|0|0|0|0||1797572506|1797572506||1|1|0|0|0|0|0|Polokwane Municipality:1|7:1||
+A|50|Sanele Mlambo|AVAILABLE|PLK Not Worked 14+ Days - Tier 4-5 (15 Dec)|1797572595||7|2|2|6000|0|1.9|1797571741|1797572531|NO_ANSWER|7|0|0|0|0|0|1|Polokwane Municipality:7|7:7|7:2|7:2
+A|35|Sharon|OFFLINE|Review|1789540420|1797572568|2|0|0|0|0|2.3|1797572430|1797572568||2|1|0|0|0|0|0|SPARK VOLUNTARY TERMINATION:2|7:2||
 A|40|Tebogo|AVAILABLE|Kou-Kamma PTP Reminder|1796908887|1797572525|2|0|0|0|0|3.5|1797572312|1797572525||2|1|0|0|0|0|1|Steve Tshwete Municipality:2|7:2||
 A|38|Tinyiko Shibambu|ON_CALL|Sol Plaatjie Mixed Matter|1797507273||0|0|0|0||||||0|0|0|0|0|0|0||||

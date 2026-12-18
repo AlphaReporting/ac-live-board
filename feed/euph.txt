@@ -1,12 +1,14 @@
-E|1797572186|9|85|9|1797571762
-X|1023|Mehleketo Letlhake|1|In Use
+E|1797572285|9|85|9|1797571762
+X|1023|Mehleketo Letlhake|1|Idle
 X|1128|Lucky|1|Idle
 X|1129|Azola|1|Idle
-X|130|Sanele|1|Idle
+X|130|Sanele|1|In Use
 X|1012|Nokuthula Ndlovu|1|Idle
+X|1013|Prudence Makongoza|1|Idle
 X|1019|Melody|1|Idle
 X|1021|Teboho|1|Idle
 X|1024|Asanda|1|Idle
+C|130|Sanele|Calling|55
 H|130|Sanele|4|1|20|1797571762|1797572117|0|1.9|4|7:4|7:1
 H|1023|Mehleketo Letlhake|3|3|60|1797571901|1797572023|0|1|3|7:3|7:3
 H|1128|Lucky|1|0|0|1797571997|1797571997|0||1|7:1|

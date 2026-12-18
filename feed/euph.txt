@@ -1,4 +1,4 @@
-E|1797599051|947|22027|947|1797571762
+E|1797599141|947|22027|947|1797571762
 X|1022|Baetseba|0|Offline
 X|1023|Mehleketo Letlhake|0|Offline
 X|1128|Lucky|0|Offline
@@ -9,7 +9,7 @@ X|1010|Sharon|0|Offline
 X|1012|Nokuthula Ndlovu|0|Offline
 X|1013|Prudence Makongoza|0|Offline
 X|1019|Melody|0|Offline
-X|1020|Tinyiko|1|Idle
+X|1020|Tinyiko|0|Offline
 X|1021|Teboho|0|Offline
 X|1024|Asanda|0|Offline
 H|130|Sanele|95|46|1058|1797571762|1797593848|50|2|0|7:15;8:26;9:9;10:17;11:14;12:7;13:7|7:6;8:11;9:8;10:8;11:7;12:5;13:1

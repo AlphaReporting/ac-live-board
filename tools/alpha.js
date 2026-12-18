@@ -204,7 +204,22 @@
   const isAlpha = /replit\.app$/.test(location.hostname);
   const PATH = isAlpha ? 'feed/alpha.txt' : 'feed/euph.txt';
   const gf = window._origFetch || window.fetch.bind(window);
-  if (window.ACAUTO) { clearInterval(window.ACAUTO.t); try { window.ACAUTO.box.remove(); } catch (e) {} }
+  // Run page timers from a background worker: Chrome slows main-page timers in background tabs to about once a minute,
+  // which made each Euphoria read take ~4 minutes. Worker timers are not slowed.
+  (function () {
+    if (window._acWT) return;
+    try {
+      const src = "const t={};onmessage=e=>{const d=e.data;if(d.c==='s'){t[d.id]=setTimeout(()=>{delete t[d.id];postMessage(d.id)},d.ms)}else{clearTimeout(t[d.id]);delete t[d.id]}}";
+      const w = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
+      const cb = {}; let n = 1e9;
+      w.onmessage = e => { const f = cb[e.data]; delete cb[e.data]; if (f) f(); };
+      const oST = window.setTimeout.bind(window), oCT = window.clearTimeout.bind(window);
+      window.setTimeout = function (fn, ms, ...a) { if (typeof fn !== 'function') return oST(fn, ms, ...a); const id = ++n; cb[id] = () => fn(...a); w.postMessage({ c: 's', id, ms: +ms || 0 }); return id; };
+      window.clearTimeout = function (id) { if (typeof id === 'number' && id > 1e9) { delete cb[id]; w.postMessage({ c: 'c', id }); } else oCT(id); };
+      window._acWT = w;
+    } catch (e) { window._acWT = 'unavailable: ' + e; }
+  })();
+  if (window.ACAUTO) { clearInterval(window.ACAUTO.t); if (window.ACAUTO.loop) window.ACAUTO.loop.stop = true; try { window.ACAUTO.box.remove(); } catch (e) {} }
   const st = { last: null, err: null, busy: false, sent: 0 };
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const sast = () => { const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Johannesburg', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', weekday: 'short', hour12: false }).formatToParts(new Date()); const g = t => p.find(x => x.type === t).value; return { day: g('year') + '-' + g('month') + '-' + g('day'), hm: g('hour') + ':' + g('minute'), wd: g('weekday') }; };
@@ -257,6 +272,8 @@
     st.busy = false; draw();
   }
   draw(); tick();
-  window.ACAUTO = { t: setInterval(tick, 60000), box, st, tick };
+  const loop = { stop: false };
+  (function sched() { setTimeout(async () => { if (loop.stop) return; await tick(); sched(); }, 60000); })();
+  window.ACAUTO = { t: null, loop, box, st, tick };
   return 'updater running: ' + PATH;
 })();

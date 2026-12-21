@@ -1,6 +1,6 @@
-M|1797829834|0|0|1|6
+M|1797829903|0|0|1|3
 A|37|Asanda|AVAILABLE|SOL High Propensity to Pay (18 Dec)|1797819121||0|0|0|0||||||0|0|0|0|0|0|0||||
-A|68|Azola Ludidi|AVAILABLE|SOL High Propensity to Pay (18 Dec)|1797829816||0|0|0|0||||||0|0|0|0|0|0|0||||
+A|68|Azola Ludidi|AVAILABLE|SOL High Propensity to Pay (18 Dec)|1797829876||0|0|0|0||||||0|0|0|0|0|0|0||||
 A|42|Baatseba|AVAILABLE|SOL High Propensity to Pay (18 Dec)|1797598788||0|0|0|0||||||0|0|0|0|0|0|0||||
 A|36|Bongumenzi Mtshali|AVAILABLE|SOL High Propensity to Pay (18 Dec)|1797578800||0|0|0|0||||||0|0|0|0|0|0|0||||
 A|71|Lucky Makgatho|AVAILABLE|SOL High Propensity to Pay (18 Dec)|1797595177||0|0|0|0||||||0|0|0|0|0|0|0||||

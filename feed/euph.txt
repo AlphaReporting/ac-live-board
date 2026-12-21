@@ -1,24 +1,23 @@
-E|1797836411|36|1038|36|1797831220
-X|1022|Baetseba|1|Idle
+E|1797836477|39|1049|39|1797831220
+X|1022|Baetseba|1|On Hold
 X|1023|Mehleketo Letlhake|1|Idle
-X|1128|Lucky|1|In Use
-X|1129|Azola|1|In Use
+X|1128|Lucky|1|Idle
+X|1129|Azola|1|Idle
 X|129|Sihle|1|Idle
-X|1009|Bongumezi|1|Idle
+X|1009|Bongumezi|1|In Use
 X|1010|Sharon|1|In Use
 X|1013|Prudence Makongoza|1|In Use
 X|1020|Tinyiko|1|Idle
-X|1024|Asanda|1|Idle
-C|1020|Tinyiko|Calling|31
-C|1009|Bongumezi|Ringing|11
-C|1010|Sharon|Queue call|251
-C|1128|Lucky|Queue call|200
-C|1013|Prudence Makongoza|Queue call|95
+X|1024|Asanda|0|Offline
+C|1009|Bongumezi|Calling|36
+C|1010|Sharon|Queue call|318
+C|1013|Prudence Makongoza|Queue call|162
+C|1022|Baetseba|Queue call|64
 H|129|Sihle|1|1|170|1797835934|1797835934|0||1|8:1|8:1
-H|1009|Bongumezi|7|7|109|1797831962|1797836357|0|3.4|4|7:3;8:4|7:3;8:4
+H|1009|Bongumezi|8|8|111|1797831962|1797836409|0|3.3|5|7:3;8:4;9:1|7:3;8:4;9:1
 H|1013|Prudence Makongoza|3|2|4|1797831419|1797833414|0|16.6|1|7:2;8:1|7:1;8:1
-H|1020|Tinyiko|4|3|241|1797832974|1797836350|0|24.9|4|8:4|8:3
+H|1020|Tinyiko|5|4|245|1797832974|1797836401|0|12.9|5|8:4;9:1|8:3;9:1
 H|1022|Baetseba|2|1|9|1797833739|1797833851|0|1.9|2|8:2|8:1
 H|1023|Mehleketo Letlhake|6|4|283|1797831220|1797836325|0|8|3|7:3;8:3|7:3;8:1
 H|1024|Asanda|1|1|3|1797835467|1797835467|0||1|8:1|8:1
-H|1129|Azola|12|11|219|1797831517|1797836392|0|4.9|8|7:4;8:8|7:4;8:7
+H|1129|Azola|13|12|224|1797831517|1797836435|0|3.2|9|7:4;8:8;9:1|7:4;8:7;9:1

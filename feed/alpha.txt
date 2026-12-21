@@ -1,14 +1,14 @@
-M|1797832650|14|14|1|10
+M|1797832721|16|16|1|7
 A|37|Asanda|AVAILABLE|SOL High Propensity to Pay (18 Dec)|1797832165||0|0|0|0||||||0|0|0|0|0|0|0||||
-A|68|Azola Ludidi|AVAILABLE|SOL High Propensity to Pay (18 Dec)|1797832645|1797832648|5|0|0|0|0|0.8|1797831507|1797832626||5|1|0|0|0|0|0|Sol Plaatjie Municipality:5|7:5||
-A|42|Baatseba|AVAILABLE|SOL High Propensity to Pay (18 Dec)|1797832601||0|0|0|0||||||0|0|0|0|0|0|0||||
+A|68|Azola Ludidi|AVAILABLE|SOL High Propensity to Pay (18 Dec)|1797832705||7|0|0|0|0|0.6|1797831507|1797832682|VOICEMAIL|7|0|0|0|0|0|0|Sol Plaatjie Municipality:7|7:7||
+A|42|Baatseba|AVAILABLE|SOL High Propensity to Pay (18 Dec)|1797832714||0|0|0|0||||||0|0|0|0|0|0|0||||
 A|36|Bongumenzi Mtshali|AVAILABLE|SOL High Propensity to Pay (18 Dec)|1797578800||3|0|0|0|0|2.7|1797831946|1797832270|VOICEMAIL|3|0|0|0|0|0|0|Sol Plaatjie Municipality:3|7:3||
-A|71|Lucky Makgatho|AVAILABLE|SOL High Propensity to Pay (18 Dec)|1797832621||0|0|0|0||||||0|0|0|0|0|0|0||||
+A|71|Lucky Makgatho|AVAILABLE|SOL High Propensity to Pay (18 Dec)|1797832711||0|0|0|0||||||0|0|0|0|0|0|0||||
 A|69|Mehleketo Letlhake|AVAILABLE|Sol Plaatje Mixed Matter Campaign|1795681664||4|2|0|0|0|5.5|1797831129|1797832009|RPC_NO_PROMISE|4|0|0|0|2|1|2|MADIBENG MUNI:4|7:4|7:2|
 A|39|Melody Legodi|AVAILABLE|PLK Not Worked 14+ Days - Tier 4-5 (15 Dec)|1797604054||0|0|0|0||||||0|0|0|0|0|0|0||||
 A|48|Nokuthula|AVAILABLE|PLK Not Worked 14+ Days - Tier 4-5 (15 Dec)|1797595859||0|0|0|0||||||0|0|0|0|0|0|0||||
-A|47|Prudence|AVAILABLE|PLK Not Worked 14+ Days - Tier 4-5 (15 Dec)|1797832629||2|0|0|0|0|7|1797831392|1797831812|NO_ANSWER|2|0|0|0|0|0|0|Polokwane Municipality:2|7:2||
+A|47|Prudence|AVAILABLE|PLK Not Worked 14+ Days - Tier 4-5 (15 Dec)|1797832719||2|0|0|0|0|7|1797831392|1797831812|NO_ANSWER|2|0|0|0|0|0|0|Polokwane Municipality:2|7:2||
 A|50|Sanele Mlambo|AVAILABLE|PLK Not Worked 14+ Days - Tier 4-5 (15 Dec)|1797601435||0|0|0|0||||||0|0|0|0|0|0|0||||
 A|35|Sharon|OFFLINE|Review|1789540420||0|0|0|0||||||0|0|0|0|0|0|0||||
 A|40|Tebogo|AVAILABLE|Kou-Kamma PTP Reminder|1796908887||0|0|0|0||||||0|0|0|0|0|0|0||||
-A|38|Tinyiko Shibambu|ON_CALL|SOL High Propensity to Pay (18 Dec)|1797832646||0|0|0|0||||||0|0|0|0|0|0|0||||
+A|38|Tinyiko Shibambu|ON_CALL|SOL High Propensity to Pay (18 Dec)|1797832707||0|0|0|0||||||0|0|0|0|0|0|0||||

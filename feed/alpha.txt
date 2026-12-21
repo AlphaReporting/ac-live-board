@@ -1,4 +1,4 @@
-M|1797829636|0|0|1|5
+M|1797829703|0|0|1|3
 A|37|Asanda|AVAILABLE|SOL High Propensity to Pay (18 Dec)|1797819121||0|0|0|0||||||0|0|0|0|0|0|0||||
 A|68|Azola Ludidi|AVAILABLE|SOL High Propensity to Pay (18 Dec)|1797669736||0|0|0|0||||||0|0|0|0|0|0|0||||
 A|42|Baatseba|AVAILABLE|SOL High Propensity to Pay (18 Dec)|1797598788||0|0|0|0||||||0|0|0|0|0|0|0||||

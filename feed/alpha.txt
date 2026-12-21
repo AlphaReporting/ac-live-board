@@ -1,14 +1,14 @@
-M|1797838072|71|71|1|4
+M|1797838141|73|73|2|8
 A|37|Asanda|AVAILABLE|SOL High Propensity to Pay (18 Dec)|1797836366|1797835456|3|0|0|0|0|9|1797834374|1797835456||2|3|0|0|0|0|0|Sol Plaatjie Municipality:3|8:3||
-A|68|Azola Ludidi|BREAK|SOL High Propensity to Pay (18 Dec)|1797838045|1797837160|22|1|0|0|0|1.7|1797831507|1797837953|VOICEMAIL|7|4|0|0|1|1|1|Sol Plaatjie Municipality:22|7:7;8:10;9:5|8:1|
-A|42|Baatseba|AVAILABLE|SOL High Propensity to Pay (18 Dec)|1797838054|1797837928|6|0|0|0|0|2.7|1797833710|1797837928||4|4|0|0|0|0|0|Sol Plaatjie Municipality:4;MADIBENG MUNI:2|8:3;9:3||
+A|68|Azola Ludidi|BREAK|SOL High Propensity to Pay (18 Dec)|1797838136|1797837160|22|1|0|0|0|1.7|1797831507|1797837953|VOICEMAIL|7|4|0|0|1|1|1|Sol Plaatjie Municipality:22|7:7;8:10;9:5|8:1|
+A|42|Baatseba|AVAILABLE|SOL High Propensity to Pay (18 Dec)|1797838114|1797838074|7|0|0|0|0|2.6|1797833710|1797838074||5|5|0|0|0|0|0|Sol Plaatjie Municipality:5;MADIBENG MUNI:2|8:3;9:4||
 A|36|Bongumenzi Mtshali|AVAILABLE|SOL High Propensity to Pay (18 Dec)|1797578800|1797837988|8|1|0|0|0|3.6|1797831946|1797837988||5|1|0|0|1|1|1|Sol Plaatjie Municipality:8|7:3;8:3;9:2|8:1|
-A|71|Lucky Makgatho|AVAILABLE|SOL High Propensity to Pay (18 Dec)|1797838052|1797837403|2|0|0|0|0|19.7|1797836218|1797837403||2|2|0|0|0|0|0|Sol Plaatjie Municipality:2|8:1;9:1||
-A|69|Mehleketo Letlhake|AVAILABLE|Sol Plaatje Mixed Matter Campaign|1795681664|1797836320|9|2|0|0|0|7.2|1797831129|1797836320||4|4|0|0|2|1|2|MADIBENG MUNI:5;Sol Plaatjie Municipality:4|7:4;8:5|7:2|
+A|71|Lucky Makgatho|AVAILABLE|SOL High Propensity to Pay (18 Dec)|1797838141|1797837403|2|0|0|0|0|19.7|1797836218|1797837403||2|2|0|0|0|0|0|Sol Plaatjie Municipality:2|8:1;9:1||
+A|69|Mehleketo Letlhake|AVAILABLE|Sol Plaatje Mixed Matter Campaign|1795681664|1797838095|10|2|0|0|5|7.9|1797831129|1797838095||5|5|0|0|2|1|2|MADIBENG MUNI:6;Sol Plaatjie Municipality:4|7:4;8:5;9:1|7:2|
 A|39|Melody Legodi|AVAILABLE|PLK Not Worked 14+ Days - Tier 4-5 (15 Dec)|1797604054||0|0|0|0||||||0|0|0|0|0|0|0||||
 A|48|Nokuthula|AVAILABLE|PLK Not Worked 14+ Days - Tier 4-5 (15 Dec)|1797595859||0|0|0|0||||||0|0|0|0|0|0|0||||
-A|47|Prudence|AVAILABLE|PLK Not Worked 14+ Days - Tier 4-5 (15 Dec)|1797838059|1797836341|7|0|0|0|0|10.9|1797831392|1797836380||4|4|0|0|0|0|0|Polokwane Municipality:7|7:2;8:5||
+A|47|Prudence|AVAILABLE|PLK Not Worked 14+ Days - Tier 4-5 (15 Dec)|1797838119|1797836341|7|0|0|0|0|10.9|1797831392|1797836380||4|4|0|0|0|0|0|Polokwane Municipality:7|7:2;8:5||
 A|50|Sanele Mlambo|AVAILABLE|PLK Not Worked 14+ Days - Tier 4-5 (15 Dec)|1797601435||0|0|0|0||||||0|0|0|0|0|0|0||||
 A|35|Sharon|OFFLINE|Review|1789540420|1797834772|1|0|0|0|0||1797834772|1797834772||1|1|0|0|0|0|0|Sol Plaatjie Municipality:1|8:1||
 A|40|Tebogo|AVAILABLE|Kou-Kamma PTP Reminder|1796908887||0|0|0|0||||||0|0|0|0|0|0|0||||
-A|38|Tinyiko Shibambu|AVAILABLE|SOL High Propensity to Pay (18 Dec)|1797838043|1797836722|13|2|1|1500|0|2.6|1797832956|1797837873|VOICEMAIL|11|3|0|0|1|0|2|Sol Plaatjie Municipality:13|8:5;9:8|8:1;9:1|9:1
+A|38|Tinyiko Shibambu|AVAILABLE|SOL High Propensity to Pay (18 Dec)|1797838133|1797836722|13|2|1|1500|0|2.6|1797832956|1797837873|VOICEMAIL|11|3|0|0|1|0|2|Sol Plaatjie Municipality:13|8:5;9:8|8:1;9:1|9:1

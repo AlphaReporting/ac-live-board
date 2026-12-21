@@ -1,7 +1,5 @@
-E|1797832734|12|296|12|1797831220
-X|1022|Baetseba|1|Idle
+E|1797832823|12|296|12|1797831220
 X|1023|Mehleketo Letlhake|1|Idle
-X|1128|Lucky|1|Idle
 X|1129|Azola|1|Idle
 X|1009|Bongumezi|1|Idle
 X|1010|Sharon|1|Idle

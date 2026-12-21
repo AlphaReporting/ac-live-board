@@ -1,12 +1,14 @@
-E|1797831958|5|120|5|1797831220
+E|1797832023|6|127|6|1797831220
 X|1022|Baetseba|1|Idle
-X|1023|Mehleketo Letlhake|1|Idle
+X|1023|Mehleketo Letlhake|1|In Use
 X|1129|Azola|1|Idle
-X|1009|Bongumezi|1|Ringing
+X|1009|Bongumezi|1|Idle
 X|1010|Sharon|1|Idle
 X|1013|Prudence Makongoza|1|Idle
 X|1020|Tinyiko|1|Idle
 X|1024|Asanda|1|Idle
+C|1023|Mehleketo Letlhake|Calling|13
+H|1009|Bongumezi|1|1|7|1797831962|1797831962|0||1|7:1|7:1
 H|1013|Prudence Makongoza|2|1|4|1797831419|1797831840|0|7|2|7:2|7:1
 H|1023|Mehleketo Letlhake|2|2|113|1797831220|1797831546|0|5.4|2|7:2|7:2
 H|1129|Azola|1|1|3|1797831517|1797831517|0||1|7:1|7:1

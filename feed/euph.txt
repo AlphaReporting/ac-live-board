@@ -1,19 +1,16 @@
-E|1797834577|21|389|21|1797831220
+E|1797834646|25|722|25|1797831220
 X|1022|Baetseba|1|Idle
-X|1023|Mehleketo Letlhake|1|Ringing
-X|1129|Azola|1|In Use
+X|1023|Mehleketo Letlhake|1|Idle
+X|1129|Azola|1|Idle
 X|1009|Bongumezi|1|In Use
 X|1010|Sharon|1|Idle
 X|1013|Prudence Makongoza|1|Idle
-X|1020|Tinyiko|1|In Use
+X|1020|Tinyiko|1|Idle
 X|1024|Asanda|1|Idle
-C|1129|Azola|Calling|139
-C|1020|Tinyiko|Calling|130
-C|1023|Mehleketo Letlhake|Calling|29
-C|1009|Bongumezi|Queue call|405
+C|1009|Bongumezi|Queue call|476
 H|1009|Bongumezi|3|3|54|1797831962|1797832280|0|2.7|3|7:3|7:3
 H|1013|Prudence Makongoza|3|2|4|1797831419|1797833414|0|16.6|3|7:2;8:1|7:1;8:1
-H|1020|Tinyiko|1|1|60|1797832974|1797832974|0||1|8:1|8:1
+H|1020|Tinyiko|2|2|227|1797832974|1797834466|0|24.9|2|8:2|8:2
 H|1022|Baetseba|2|1|9|1797833739|1797833851|0|1.9|2|8:2|8:1
-H|1023|Mehleketo Letlhake|3|3|217|1797831220|1797832026|0|6.7|3|7:3|7:3
-H|1129|Azola|9|9|45|1797831517|1797834363|0|3.2|9|7:4;8:5|7:4;8:5
+H|1023|Mehleketo Letlhake|5|3|217|1797831220|1797834592|0|6.7|5|7:3;8:2|7:3
+H|1129|Azola|10|10|211|1797831517|1797834451|0|1.5|10|7:4;8:6|7:4;8:6

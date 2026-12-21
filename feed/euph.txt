@@ -1,5 +1,4 @@
-E|1797830048|0|0|0|
-X|1023|Mehleketo Letlhake|1|Idle
+E|1797830137|0|0|0|
 X|1129|Azola|1|Idle
 X|126|Puseletso|1|Idle
 X|1013|Prudence Makongoza|1|Idle

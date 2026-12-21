@@ -126,8 +126,10 @@ document.getElementById('tiles').innerHTML=[
 (()=>{const days=Object.keys(D.novbyday).map(Number).sort((a,b)=>a-b);const W=460,H=200,L=44,B=28,T=12,Rr=8;
  const mx=Math.max(...days.map(d=>D.novbyday[d]))*1.1||1;const x=d=>L+(d-1)*(W-L-Rr)/30,y=v=>T+(H-T-B)*(1-v/mx);let s=svg(W,H);
  for(let k=0;k<=mx/1e6;k+=0.5){s+=`<line class="axis" x1="${L}" x2="${W-Rr}" y1="${y(k*1e6)}" y2="${y(k*1e6)}"/><text x="${L-5}" y="${y(k*1e6)+4}" text-anchor="end">R${k}m</text>`}
- days.forEach(d=>{const v=D.novbyday[d];if(v>0)s+=`<rect x="${x(d)-6}" y="${y(v)}" width="12" height="${y(0)-y(v)}" fill="var(--act)" rx="2"><title>Day ${d}: ${Rm(v)}</title></rect>`});
- [1,5,10,15,18].forEach(d=>s+=`<text x="${x(d)}" y="${H-B+15}" text-anchor="middle">${d}</text>`);
+ const td=D.daily.today;
+ s+=`<line x1="${x(td)+9}" x2="${x(td)+9}" y1="${T}" y2="${y(0)}" stroke="var(--now)" stroke-dasharray="3 3"/><text x="${x(td)+12}" y="${T+10}" style="fill:var(--now)">read to day ${td}</text>`;
+ days.forEach(d=>{const v=D.novbyday[d];if(v>0){const h=Math.max(3,y(0)-y(v));s+=`<rect x="${x(d)-6}" y="${y(0)-h}" width="12" height="${h}" fill="var(--act)" rx="2"><title>Day ${d}: ${Rm(v)}</title></rect>`;if(d===td)s+=`<text x="${x(d)}" y="${y(0)-h-4}" text-anchor="middle" style="font-weight:600">${v>=1e6?Rm(v):'R'+Math.round(v/1000)+'k'}</text>`}});
+ [1,8,15,22,29].forEach(d=>s+=`<text x="${x(d)}" y="${H-B+15}" text-anchor="middle">${d}</text>`);
  document.getElementById('byday').innerHTML=s+'</svg>';})();
 // backtest
 (()=>{let b='<tr><th>Read to day</th><th>Scale by pace (old)</th><th>Forecast-anchored (used)</th></tr>';

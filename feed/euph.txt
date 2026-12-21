@@ -1,17 +1,18 @@
-E|1797836824|44|1123|44|1797831220
+E|1797836894|45|1128|45|1797831220
 X|1022|Baetseba|1|Idle
 X|1023|Mehleketo Letlhake|1|Idle
 X|1128|Lucky|1|Idle
 X|1129|Azola|1|Idle
-X|129|Sihle|1|Idle
+X|129|Sihle|1|In Use
 X|1009|Bongumezi|1|In Use
 X|1010|Sharon|1|Idle
 X|1013|Prudence Makongoza|1|Idle
 X|1020|Tinyiko|1|In Use
 X|1024|Asanda|0|Offline
-C|1009|Bongumezi|Queue call|410
-C|1020|Tinyiko|Queue call|107
-H|129|Sihle|3|1|170|1797835934|1797836788|0|7.1|3|8:1;9:2|8:1
+C|129|Sihle|Ringing|6
+C|1009|Bongumezi|Queue call|480
+C|1020|Tinyiko|Queue call|177
+H|129|Sihle|4|2|175|1797835934|1797836875|0|3.4|4|8:1;9:3|8:1;9:1
 H|1009|Bongumezi|9|9|115|1797831962|1797836466|0|2.6|6|7:3;8:4;9:2|7:3;8:4;9:2
 H|1013|Prudence Makongoza|3|2|4|1797831419|1797833414|0|16.6|1|7:2;8:1|7:1;8:1
 H|1020|Tinyiko|6|5|311|1797832974|1797836549|0|2.5|5|8:4;9:2|8:3;9:2

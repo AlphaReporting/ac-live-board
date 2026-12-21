@@ -1,14 +1,14 @@
-M|1797831173|1|1|1|4
-A|37|Asanda|AVAILABLE|SOL High Propensity to Pay (18 Dec)|1797831146||0|0|0|0||||||0|0|0|0|0|0|0||||
-A|68|Azola Ludidi|AVAILABLE|SOL High Propensity to Pay (18 Dec)|1797831166||0|0|0|0||||||0|0|0|0|0|0|0||||
+M|1797831239|2|2|1|3
+A|37|Asanda|AVAILABLE|SOL High Propensity to Pay (18 Dec)|1797831225||0|0|0|0||||||0|0|0|0|0|0|0||||
+A|68|Azola Ludidi|AVAILABLE|SOL High Propensity to Pay (18 Dec)|1797831226||0|0|0|0||||||0|0|0|0|0|0|0||||
 A|42|Baatseba|AVAILABLE|SOL High Propensity to Pay (18 Dec)|1797598788||0|0|0|0||||||0|0|0|0|0|0|0||||
 A|36|Bongumenzi Mtshali|AVAILABLE|SOL High Propensity to Pay (18 Dec)|1797578800||0|0|0|0||||||0|0|0|0|0|0|0||||
-A|71|Lucky Makgatho|AVAILABLE|SOL High Propensity to Pay (18 Dec)|1797831151||0|0|0|0||||||0|0|0|0|0|0|0||||
-A|69|Mehleketo Letlhake|AVAILABLE|Sol Plaatje Mixed Matter Campaign|1795681664|1797831129|1|0|0|0|0||1797831129|1797831129||1|1|0|0|0|0|0|MADIBENG MUNI:1|7:1||
+A|71|Lucky Makgatho|AVAILABLE|SOL High Propensity to Pay (18 Dec)|1797831212||0|0|0|0||||||0|0|0|0|0|0|0||||
+A|69|Mehleketo Letlhake|AVAILABLE|Sol Plaatje Mixed Matter Campaign|1795681664|1797831205|2|0|0|0|0|1.3|1797831129|1797831205||2|1|0|0|0|0|0|MADIBENG MUNI:2|7:2||
 A|39|Melody Legodi|AVAILABLE|PLK Not Worked 14+ Days - Tier 4-5 (15 Dec)|1797604054||0|0|0|0||||||0|0|0|0|0|0|0||||
 A|48|Nokuthula|AVAILABLE|PLK Not Worked 14+ Days - Tier 4-5 (15 Dec)|1797595859||0|0|0|0||||||0|0|0|0|0|0|0||||
-A|47|Prudence|AVAILABLE|PLK Not Worked 14+ Days - Tier 4-5 (15 Dec)|1797831159||0|0|0|0||||||0|0|0|0|0|0|0||||
+A|47|Prudence|AVAILABLE|PLK Not Worked 14+ Days - Tier 4-5 (15 Dec)|1797831219||0|0|0|0||||||0|0|0|0|0|0|0||||
 A|50|Sanele Mlambo|AVAILABLE|PLK Not Worked 14+ Days - Tier 4-5 (15 Dec)|1797601435||0|0|0|0||||||0|0|0|0|0|0|0||||
 A|35|Sharon|OFFLINE|Review|1789540420||0|0|0|0||||||0|0|0|0|0|0|0||||
 A|40|Tebogo|AVAILABLE|Kou-Kamma PTP Reminder|1796908887||0|0|0|0||||||0|0|0|0|0|0|0||||
-A|38|Tinyiko Shibambu|ON_CALL|SOL High Propensity to Pay (18 Dec)|1797831172||0|0|0|0||||||0|0|0|0|0|0|0||||
+A|38|Tinyiko Shibambu|ON_CALL|SOL High Propensity to Pay (18 Dec)|1797831236||0|0|0|0||||||0|0|0|0|0|0|0||||

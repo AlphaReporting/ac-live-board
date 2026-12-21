@@ -1,21 +1,22 @@
-E|1797839456|80|3099|80|1797831220
+E|1797839522|82|3217|82|1797831220
 X|1022|Baetseba|1|Idle
-X|1023|Mehleketo Letlhake|1|Idle
-X|1128|Lucky|1|Ringing
+X|1023|Mehleketo Letlhake|1|In Use
+X|1128|Lucky|1|In Use
 X|1129|Azola|1|Idle
 X|129|Sihle|1|In Use
 X|1009|Bongumezi|1|Idle
 X|1010|Sharon|1|Idle
 X|1013|Prudence Makongoza|1|Idle
-X|1020|Tinyiko|1|In Use
+X|1020|Tinyiko|1|Idle
 X|1024|Asanda|1|Idle
-C|1020|Tinyiko|Calling|122
-C|129|Sihle|Calling|27
-C|1010|Sharon|Queue call|32
+C|129|Sihle|Calling|97
+C|1023|Mehleketo Letlhake|Calling|44
+C|1128|Lucky|Queue call|102
 H|129|Sihle|15|11|986|1797835934|1797839129|0|3.4|15|8:1;9:14|8:1;9:10
 H|1009|Bongumezi|14|12|553|1797831962|1797838681|0|3.3|9|7:3;8:4;9:7|7:3;8:4;9:5
+H|1010|Sharon|1|1|3|1797839457|1797839457|0||1|9:1|9:1
 H|1013|Prudence Makongoza|3|2|4|1797831419|1797833414|0|16.6|0|7:2;8:1|7:1;8:1
-H|1020|Tinyiko|17|16|781|1797832974|1797839218|0|3.3|15|8:4;9:13|8:3;9:13
+H|1020|Tinyiko|18|17|896|1797832974|1797839346|0|2.5|16|8:4;9:14|8:3;9:14
 H|1022|Baetseba|5|3|97|1797833739|1797838404|0|3.8|3|8:2;9:3|8:1;9:2
 H|1023|Mehleketo Letlhake|9|6|444|1797831220|1797839033|25|11|4|7:3;8:3;9:3|7:3;8:1;9:2
 H|1024|Asanda|1|1|3|1797835467|1797835467|0||0|8:1|8:1

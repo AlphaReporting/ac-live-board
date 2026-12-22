@@ -1,6 +1,6 @@
-E|1797934495|236|9054|236|1797917466
-X|1022|Baetseba|1|Idle
-X|1023|Mehleketo Letlhake|1|In Use
+E|1797934511|236|9054|236|1797917466
+X|1022|Baetseba|0|Offline
+X|1023|Mehleketo Letlhake|1|Idle
 X|1128|Lucky|1|Idle
 X|1129|Azola|1|Idle
 X|1010|Sharon|0|Offline
@@ -8,8 +8,8 @@ X|1013|Prudence Makongoza|0|Offline
 X|1016|Nthabiseng|0|Offline
 X|1020|Tinyiko|1|Idle
 X|1021|Teboho|1|In Use
-C|1021|Teboho|Calling|173
-C|1023|Mehleketo Letlhake|Calling|22
+C|1021|Teboho|Calling|189
+C|1023|Mehleketo Letlhake|Calling|38
 H|1010|Sharon|54|41|1703|1797919119|1797933275|0|3.2|11|7:1;8:11;9:16;10:11;11:15|8:7;9:12;10:9;11:13
 H|1013|Prudence Makongoza|14|9|504|1797918123|1797928348|55|7.8|0|7:5;8:4;9:4;10:1|7:3;8:4;9:1;10:1
 H|1016|Nthabiseng|2|1|278|1797932522|1797932543|0|0.4|2|11:2|11:1

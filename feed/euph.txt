@@ -1,17 +1,16 @@
-E|1797924118|104|3033|104|1797917466
+E|1797924185|105|3154|105|1797917466
 X|1022|Baetseba|1|Idle
 X|1023|Mehleketo Letlhake|1|Idle
 X|1128|Lucky|1|In Use
 X|1129|Azola|1|Idle
-X|1010|Sharon|1|In Use
-X|1013|Prudence Makongoza|1|Idle
+X|1010|Sharon|1|Idle
+X|1013|Prudence Makongoza|0|Offline
 X|1020|Tinyiko|1|In Use
 X|1021|Teboho|1|In Use
-C|1128|Lucky|Calling|162
-C|1021|Teboho|Calling|149
-C|1010|Sharon|Calling|148
-C|1020|Tinyiko|Queue call|247
-H|1010|Sharon|16|10|264|1797919119|1797923812|0|4|12|7:1;8:11;9:4|8:7;9:3
+C|1128|Lucky|Calling|233
+C|1021|Teboho|Calling|220
+C|1020|Tinyiko|Queue call|318
+H|1010|Sharon|17|11|385|1797919119|1797923997|0|3.6|13|7:1;8:11;9:5|8:7;9:4
 H|1013|Prudence Makongoza|11|7|276|1797918123|1797923041|0|4.3|3|7:5;8:4;9:2|7:3;8:4
 H|1020|Tinyiko|14|13|546|1797919866|1797922834|0|2.8|11|8:13;9:1|8:12;9:1
 H|1021|Teboho|12|8|713|1797918069|1797923826|0|7.1|6|7:3;8:7;9:2|7:1;8:6;9:1

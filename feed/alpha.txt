@@ -1,14 +1,14 @@
-M|1797919290|25|25|1|5
+M|1797919357|26|26|1|5
 A|37|Asanda|AVAILABLE|SOL High Propensity to Pay (18 Dec)|1797860666||0|0|0|0||||||0|0|0|0|0|0|0||||
-A|68|Azola Ludidi|BREAK|SOL High Propensity to Pay (18 Dec)|1797919282|1797917526|5|0|0|0|0|5.2|1797917526|1797919045|VOICEMAIL|5|1|0|0|0|0|0|Sol Plaatjie Municipality:5|7:5||
-A|42|Baatseba|AVAILABLE|SOL High Propensity to Pay (18 Dec)|1797919285||0|0|0|0||||||0|0|0|0|0|0|0||||
+A|68|Azola Ludidi|BREAK|SOL High Propensity to Pay (18 Dec)|1797919342|1797917526|6|0|0|0|0|4.9|1797917526|1797919337||6|2|0|0|0|0|0|Sol Plaatjie Municipality:6|7:5;8:1||
+A|42|Baatseba|AVAILABLE|SOL High Propensity to Pay (18 Dec)|1797919344||0|0|0|0||||||0|0|0|0|0|0|0||||
 A|36|Bongumenzi Mtshali|AVAILABLE|SOL High Propensity to Pay (18 Dec)|1797578800||0|0|0|0||||||0|0|0|0|0|0|0||||
-A|71|Lucky Makgatho|AVAILABLE|SOL High Propensity to Pay (18 Dec)|1797861571||0|0|0|0||||||0|0|0|0|0|0|0||||
+A|71|Lucky Makgatho|AVAILABLE|SOL High Propensity to Pay (18 Dec)|1797919345||0|0|0|0||||||0|0|0|0|0|0|0||||
 A|69|Mehleketo Letlhake|AVAILABLE|Sol Plaatje Mixed Matter Campaign|1795681664||7|0|0|0|0|2.6|1797917429|1797918529|INVALID_NUMBER|7|1|0|0|0|0|0|MADIBENG MUNI:7|7:7||
 A|39|Melody Legodi|AVAILABLE|PLK Not Worked 14+ Days - Tier 4-5 (15 Dec)|1797604054||0|0|0|0||||||0|0|0|0|0|0|0||||
 A|48|Nokuthula|AVAILABLE|PLK Not Worked 14+ Days - Tier 4-5 (15 Dec)|1797595859||0|0|0|0||||||0|0|0|0|0|0|0||||
-A|47|Prudence|AVAILABLE|PLK Not Worked 14+ Days - Tier 4-5 (15 Dec)|1797919272|1797919029|7|1|1|1500|0|1.7|1797918095|1797919029||7|2|0|0|0|0|2|Polokwane Municipality:7|7:7|7:1|7:1
+A|47|Prudence|AVAILABLE|PLK Not Worked 14+ Days - Tier 4-5 (15 Dec)|1797919357|1797919029|7|1|1|1500|0|1.7|1797918095|1797919029||7|2|0|0|0|0|2|Polokwane Municipality:7|7:7|7:1|7:1
 A|50|Sanele Mlambo|AVAILABLE|PLK Not Worked 14+ Days - Tier 4-5 (15 Dec)|1797601435||0|0|0|0||||||0|0|0|0|0|0|0||||
 A|35|Sharon|OFFLINE|Review|1789540420|1797919285|2|0|0|0|0|2.9|1797919112|1797919285||2|1|0|0|0|0|0|SPARK VOLUNTARY TERMINATION:2|7:1;8:1||
-A|40|Tebogo|AVAILABLE|SASSA KZN Festive Follow Up (21 Dec)|1797919269||4|0|0|0|0|3.8|1797917998|1797919129||4|1|0|0|0|0|3|SASSA KZN:4|7:4||
-A|38|Tinyiko Shibambu|AVAILABLE|SOL High Propensity to Pay (18 Dec)|1797919272||0|0|0|0||||||0|0|0|0|0|0|0||||
+A|40|Tebogo|AVAILABLE|SASSA KZN Festive Follow Up (21 Dec)|1797919329||4|1|0|0|0|3.8|1797917998|1797919129|RPC_NO_PROMISE|4|0|0|0|1|0|4|SASSA KZN:4|7:4|7:1|
+A|38|Tinyiko Shibambu|AVAILABLE|SOL High Propensity to Pay (18 Dec)|1797919342||0|0|0|0||||||0|0|0|0|0|0|0||||

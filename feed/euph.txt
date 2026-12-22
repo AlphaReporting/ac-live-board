@@ -1,13 +1,13 @@
-E|1797921266|55|1304|55|1797917466
+E|1797921345|55|1304|55|1797917466
 X|1022|Baetseba|1|Idle
-X|1023|Mehleketo Letlhake|1|In Use
+X|1023|Mehleketo Letlhake|1|Idle
 X|1128|Lucky|1|Idle
 X|1129|Azola|1|Idle
 X|1010|Sharon|1|Idle
 X|1013|Prudence Makongoza|1|Idle
 X|1020|Tinyiko|1|Idle
 X|1021|Teboho|1|Idle
-C|1023|Mehleketo Letlhake|Queue call|47
+C|1020|Tinyiko|Calling|68
 H|1010|Sharon|7|4|66|1797919119|1797920958|0|3|7|7:1;8:6|8:4
 H|1013|Prudence Makongoza|9|7|276|1797918123|1797921249|0|4.3|9|7:5;8:4|7:3;8:4
 H|1020|Tinyiko|4|4|234|1797919866|1797921152|0|4.3|4|8:4|8:4

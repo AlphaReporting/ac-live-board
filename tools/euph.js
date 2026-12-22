@@ -179,7 +179,12 @@
     if (st.busy || !localStorage.getItem(KEY) || !inHours()) { draw(); return; }
     st.busy = true;
     try { const t = await read(); if (!t || t.length < 50) throw new Error('nothing read – is the tab still logged in?'); await put(t); st.sent++; st.last = new Date().toLocaleTimeString('en-GB', { timeZone: 'Africa/Johannesburg' }); st.err = null; }
-    catch (e) { st.err = String(e.message || e).slice(0, 120); }
+    catch (e) { st.err = String(e.message || e).slice(0, 120);
+      // Self-heal: an Euphoria inner page that wandered off to another address blocks reading; reload it.
+      if (/Blocked a frame|cross-origin|named property 'document'/i.test(st.err)) {
+        document.querySelectorAll('iframe').forEach(f => { try { void f.contentWindow.document.body; } catch (x) { try { f.src = f.src; } catch (y) {} } });
+      }
+    }
     st.busy = false; draw();
   }
   draw(); tick();

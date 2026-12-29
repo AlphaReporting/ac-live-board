@@ -52,9 +52,9 @@ input[type=search]{width:100%;padding:9px 12px;border:1px solid var(--line);bord
 
 <section id="start"><div class="card"><h2>Start a session</h2>
 <p>Open Command Prompt, connect the VPN, and paste this single line. It updates the runner, asks for your username and password, then runs for up to 330 minutes (5½ hours).</p>
-<div class="cmd" data-c>cd /d %USERPROFILE%\solar-reader && git add data && git -c user.name=reader -c user.email=reader@users.noreply.github.com commit -m progress ; git pull --rebase && set /p SOLAR_USER=Solar username: && set /p SOLAR_PASS=Solar password: && set MAX_MINUTES=330 && node runner.mjs</div>
+<div class="cmd" data-c>cd /d %USERPROFILE%\solar-reader && git add data & git -c user.name=reader -c user.email=reader@users.noreply.github.com commit -m progress & git pull --rebase && set /p SOLAR_USER=Solar username: && set /p SOLAR_PASS=Solar password: && set MAX_MINUTES=330 && node runner.mjs</div>
 <h3>Short test run (10 minutes)</h3>
-<div class="cmd" data-c>cd /d %USERPROFILE%\solar-reader && git add data && git -c user.name=reader -c user.email=reader@users.noreply.github.com commit -m progress ; git pull --rebase && set /p SOLAR_USER=Solar username: && set /p SOLAR_PASS=Solar password: && set MAX_MINUTES=10 && node runner.mjs</div>
+<div class="cmd" data-c>cd /d %USERPROFILE%\solar-reader && git add data & git -c user.name=reader -c user.email=reader@users.noreply.github.com commit -m progress & git pull --rebase && set /p SOLAR_USER=Solar username: && set /p SOLAR_PASS=Solar password: && set MAX_MINUTES=10 && node runner.mjs</div>
 <p class="mute">The first words it prints should be <code>runner v4</code>. If you do not see that, the update did not download: run <code>git pull --rebase</code> and look for errors.</p><p class="mute">Good signs: <code>app opened:</code>, then quiet for a long time. It ends with <code>remaining &lt;number&gt;</code>.</p></div>
 <div class="card"><h2>Send progress to Claude</h2>
 <p>Safe to run while the runner is still going (open a second Command Prompt window).</p>

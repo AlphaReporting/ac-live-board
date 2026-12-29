@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live agent board – how it runs, start-up and troubleshooting</title>
+<style>
+  :root { --ink:#1f2328; --quiet:#5b6470; --line:#d8dde3; --tint:#f4f6f8; --accent:#1f6feb; --accent-bg:#eaf2ff; --bad:#b3261e; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#e6e8eb; --quiet:#a3abb5; --line:#363c44; --tint:#1b1f24; --accent:#58a6ff; --accent-bg:#14243b; } body { background:#0f1216; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.55 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); }
+  main { max-width: 860px; margin: 0 auto; padding: 28px 18px 60px; }
+  h1 { font-size: 26px; line-height:1.25; margin: 0 0 6px; }
+  .asof { color: var(--quiet); font-size: 13px; margin-bottom: 18px; }
+  h2 { font-size: 19px; margin: 34px 0 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+  p { margin: 8px 0; }
+  a { color: var(--accent); }
+  .tablewrap { overflow-x: auto; margin: 12px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  th { background: var(--tint); font-weight: 600; }
+  ol, ul { padding-left: 22px; } li { margin: 4px 0; }
+  code { background: var(--tint); padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+  .flow { display:flex; flex-direction:column; align-items:center; gap:0; margin: 16px 0; }
+  .pc { width:100%; border:1px solid var(--line); background:var(--tint); border-radius:10px; padding:12px; }
+  .pc h3 { margin:0 0 10px; font-size:14px; }
+  .tabs { display:flex; flex-wrap:wrap; gap:12px; }
+  .box { flex:1 1 260px; min-width:0; border:1px solid var(--line); border-radius:8px; padding:10px 14px; background: Canvas; }
+  .box b { display:block; font-size:14px; }
+  .box span { display:block; font-size:13px; color:var(--quiet); }
+  .step { width:min(100%, 440px); }
+  .step.main { border:2px solid var(--accent); background:var(--accent-bg); }
+  .step.main span { color: var(--ink); }
+  .arrow { color:var(--quiet); font-size:13px; text-align:center; padding:4px 0; }
+  .arrow::before { content:"↓"; display:block; font-size:20px; line-height:1; }
+  .note { border-left: 3px solid var(--accent); background: var(--tint); padding: 8px 12px; border-radius: 0 6px 6px 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>Live agent board – how it runs, start-up and troubleshooting</h1>
+<div class="asof">As at 29 December 2026 · Thabo, Alpha Collections</div>
+
+<h2>At a glance</h2>
+<p>The board updates itself every minute on weekdays from 07:00 to 17:30, but only while your Chrome is open with Alpha and Euphoria signed in and the two updater tabs running. If Chrome closes or a tab moves away, the board freezes at its last update.</p>
+<div class="tablewrap"><table>
+<tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Public board (no sign-in, works on phones)</td><td><a href="https://alphareporting.github.io/ac-live-board/">alphareporting.github.io/ac-live-board</a></td></tr>
+<tr><td>Setup page (bookmark and key help)</td><td><a href="https://alphareporting.github.io/ac-live-board/tools/setup.html">tools/setup.html</a></td></tr>
+<tr><td>GitHub repository</td><td>AlphaReporting/ac-live-board (public)</td></tr>
+<tr><td>Data sources</td><td>Alpha Collect (agents, outcomes, PTPs) and Euphoria TMS (calls, talk time, phone status)</td></tr>
+<tr><td>Update hours</td><td>Weekdays 07:00 to 17:30 South African time, every 60 seconds</td></tr>
+<tr><td>Normal delay on the board</td><td>About 1 to 2 minutes behind the live systems</td></tr>
+<tr><td>GitHub key</td><td>Stored in Chrome on each site; expires 16 Jan 2027</td></tr>
+<tr><td>Chrome bookmark</td><td>"Start board updater" on the bookmarks bar</td></tr>
+<tr><td>Managers' link</td><td>Sent by WhatsApp to Khwezi and the managers at 07:30 on working days, once the board is up</td></tr>
+</table></div>
+
+<h2>How it works</h2>
+<p>Nothing runs on a server of its own: the two Chrome tabs read the live systems and push small feed files to GitHub, and GitHub rebuilds and publishes the board within about a minute.</p>
+<div class="flow" role="img" aria-label="Your Chrome feeds GitHub every minute and GitHub publishes the board">
+  <div class="pc">
+    <h3>Your PC: Chrome, signed in (07:00–17:30 weekdays)</h3>
+    <div class="tabs">
+      <div class="box"><b>Alpha Collect tab</b><span>Reads agents, outcomes and PTPs</span><span>Updater sends feed/alpha.txt every 60 s</span></div>
+      <div class="box"><b>Euphoria TMS tab (3 monitor pages open)</b><span>Reads calls, talk time and phone status</span><span>Updater sends feed/euph.txt every 60 s</span></div>
+    </div>
+  </div>
+  <div class="arrow">uses the GitHub key</div>
+  <div class="box step"><b>GitHub repository (ac-live-board)</b><span>Stores the two feed files</span><span>Each new feed starts a build</span></div>
+  <div class="arrow"></div>
+  <div class="box step"><b>GitHub Actions build (about 1 minute)</b><span>Merges both feeds into data.json</span><span>Retries the publish by itself if it fails</span></div>
+  <div class="arrow"></div>
+  <div class="box step main"><b>Public board on GitHub Pages</b><span>alphareporting.github.io/ac-live-board</span><span>No sign-in; the page refreshes itself</span></div>
+  <div class="arrow"></div>
+  <div class="box step"><b>Managers' phones and browsers</b><span>Link sent by WhatsApp at 07:30 on working days</span><span>Shows data about 1–2 minutes behind live</span></div>
+</div>
+<p>If either tab stops, its half of the board freezes while the other half keeps updating; if Chrome closes, the whole board freezes.</p>
+
+<h2>Daily start-up steps</h2>
+<p>Start the board by 07:30 each working day so the managers' link goes out on time. It takes about two minutes.</p>
+<ol>
+  <li>Turn on the PC and open Chrome. Keep it on the computer that has the Claude extension and the "Start board updater" bookmark.</li>
+  <li>Open Alpha Collect (document-collections.replit.app) and sign in if asked.</li>
+  <li>Open Euphoria TMS (tms.euphoria.co.za) and sign in if asked.</li>
+  <li>In Euphoria, open these three pages from the left menu, in this order:
+    <ol><li>Realtime Monitor → Current Calls</li><li>Realtime Monitor → Realtime Extensions</li><li>Call History → Outbound Call History</li></ol></li>
+  <li>In the Euphoria tab, click "Start board updater" on the bookmarks bar.</li>
+  <li>In the Alpha tab, click "Start board updater" again.</li>
+  <li>Check the small status box in the bottom-right corner of each tab. It should say "Last sent HH:MM" within a minute. Red text means a problem (see the troubleshooting table).</li>
+  <li>Open the public board on your phone and check the "As at" time is within the last 2 to 3 minutes.</li>
+</ol>
+<p>You can also ask Claude to do steps 2 to 8 for you, as long as the Claude extension in Chrome is connected (click the orange Claude icon in Chrome to wake it). Claude never types passwords: if a site asks you to sign in, you do that part.</p>
+<p class="note">During the day, leave both tabs open on those pages. Clicking to another page in either tab, closing Chrome, or letting the PC sleep stops the updates.</p>
+
+<h2>The daily timetable and automatic sends</h2>
+<p>On working days the updaters run from 07:00 to 17:30. Scheduled tasks in Claude send the WhatsApp messages; none of them send email. Weekends and South African public holidays are skipped.</p>
+<div class="tablewrap"><table>
+<tr><th>Time (SAST)</th><th>What happens</th><th>Depends on</th></tr>
+<tr><td>07:00</td><td>Updaters start sending, if the tabs are open</td><td>Chrome open, both tabs signed in</td></tr>
+<tr><td>07:30</td><td>Live board link to Khwezi and the 7 managers (Jan, Lindiwe, Tumelo, Boitumelo, Puseletso, Lethabo, Bongumenzi). If the board is not up, it waits and checks every 3 minutes, nudges you at 07:45, and sends anyway at 08:30</td><td>Board updated today, under 15 minutes old</td></tr>
+<tr><td>Every 60 seconds</td><td>Alpha and Euphoria tabs each send a feed to GitHub; GitHub rebuilds the board in about a minute</td><td>Tabs open on the right pages</td></tr>
+<tr><td>14:40</td><td>Daily report by WhatsApp to Khwezi, the managers and Bongumenzi</td><td>Alpha signed in</td></tr>
+<tr><td>15:30, last working day of the week</td><td>Weekly report by WhatsApp to the same people</td><td>Alpha signed in</td></tr>
+<tr><td>Month end</td><td>Monthly report (template still awaiting approval)</td><td>Template approval</td></tr>
+<tr><td>17:30</td><td>Updaters pause until the next working day</td><td>—</td></tr>
+</table></div>
+
+<h2>Problems that can happen and how to fix them</h2>
+<p>Most stoppages come from Chrome closing or a tab leaving its page; the fix is nearly always to reopen the tabs and click "Start board updater". First check the "As at" time on the board and the status box in each tab.</p>
+<div class="tablewrap"><table>
+<tr><th>What you see</th><th>Likely cause</th><th>Fix</th></tr>
+<tr><td>Board "As at" time is hours old; status boxes gone</td><td>Chrome was closed or restarted, or the PC slept or restarted</td><td>Do the daily start-up steps again</td></tr>
+<tr><td>Calls, talk time and phone status frozen, but PTPs still change</td><td>Only the Euphoria updater stopped (tab left its pages, or a page glitched)</td><td>In Euphoria, reopen the three pages and click "Start board updater". The updater now reloads a glitched page by itself; if red text stays, reload the tab and restart it</td></tr>
+<tr><td>PTPs and outcomes frozen, calls still move</td><td>Only the Alpha updater stopped</td><td>Go to the Alpha tab, sign in if needed, click "Start board updater"</td></tr>
+<tr><td>Red text "nothing read – is the tab still logged in?"</td><td>The site signed you out</td><td>Sign in again on that tab, then click "Start board updater"</td></tr>
+<tr><td>Red text mentioning "Blocked a frame"</td><td>An Euphoria inner page went to another address</td><td>Wait one minute (it self-heals); if it stays, reopen the three Euphoria pages and restart</td></tr>
+<tr><td>Red text about the key, or "Paste the GitHub key to start"</td><td>Key missing, wrong, or expired (expires 16 Jan 2027)</td><td>Paste a valid key that starts with <code>github_pat_</code> into the box; make a new one on GitHub before 16 Jan 2027</td></tr>
+<tr><td>Board updates only every few minutes</td><td>Chrome is putting the background tabs to sleep</td><td>Keep the two sites in Chrome Settings → Performance → "Always keep these sites active" (already set for both)</td></tr>
+<tr><td>Claude says "Browser extension is not connected"</td><td>Chrome closed, or the Claude extension asleep or signed out</td><td>Open Chrome and click the orange Claude icon; sign in with the same Claude account</td></tr>
+<tr><td>Bookmark "Start board updater" does nothing</td><td>Clicked on the wrong site or a page still loading</td><td>Click it on the Alpha or Euphoria tab once the page has loaded</td></tr>
+<tr><td>Managers' 07:30 link did not go</td><td>Board was not up by 08:30, or it was a weekend or holiday</td><td>Start the board, then ask Claude to send the link</td></tr>
+<tr><td>Emails from GitHub about failed runs</td><td>A publish step failed now and then</td><td>Fixed: a failed publish now retries by itself. An occasional email can be ignored if the board is fresh</td></tr>
+<tr><td>Board page will not open on a phone</td><td>Network or GitHub outage</td><td>Try again in a few minutes; check githubstatus.com</td></tr>
+</table></div>
+
+<h2>Looking after the GitHub key and security</h2>
+<p>The GitHub key lets the updaters write the feed files to the repository, so treat it like a password. It is a fine-grained key limited to the ac-live-board repository and expires on 16 Jan 2027.</p>
+<ul>
+  <li>Paste the key only into the updater's key box on Alpha or Euphoria. It is saved in that site's storage in your Chrome only.</li>
+  <li>Never send the key or any password by email, WhatsApp or chat. If one was sent that way, delete the message and make a new key.</li>
+  <li>Before 16 Jan 2027, create a new fine-grained key on GitHub with write access to Contents of AlphaReporting/ac-live-board only, then paste it into the key box on both sites.</li>
+  <li>Claude never types passwords or presses sign-in buttons on Alpha or Euphoria; you sign in yourself.</li>
+  <li>The board is public to anyone with the link and shows agent names and figures, but no account numbers, client details or passwords. Share the link only with management.</li>
+</ul>
+</main>
+</body>
+</html>

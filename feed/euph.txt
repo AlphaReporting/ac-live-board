@@ -1,5 +1,5 @@
-E|1798543514|142|4329|142|1798522299
-X|1022|Baetseba|0|Offline
+E|1798543603|142|4329|142|1798522299
+X|1022|Baetseba|1|Idle
 X|1023|Mehleketo Letlhake|1|Idle
 X|1128|Lucky|1|Idle
 X|1129|Azola|0|Offline

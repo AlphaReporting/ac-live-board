@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solar Runner – Control Panel</title>
+<meta name="claude:search" content="A private runbook dashboard for the Solar payment reader (the GitHub runner) used on the Sol Plaatje book. Shows how the runner works, copy-and-paste Command Prompt commands to start it and send progress, and a symptom-to-fix table for common problems. Tabs: How it works, Start, Fix it, Files.">
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#16202c;--mute:#5b6878;--line:#dde3ea;--acc:#0b5cab;--ok:#13795b;--warn:#b45309;--bad:#b42318;--code:#0f1b2a;--codeink:#d7e6f7}
+@media(prefers-color-scheme:dark){:root{--bg:#0e141b;--card:#161f29;--ink:#e6edf5;--mute:#9aa8b8;--line:#263341;--acc:#5aa7f0;--ok:#4cc9a0;--warn:#f0b35a;--bad:#ff8a7d;--code:#0a1017;--codeink:#cfe2f7}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
+header{padding:22px 20px 8px;max-width:980px;margin:auto}h1{margin:0;font-size:22px}header p{margin:4px 0 0;color:var(--mute)}
+nav{max-width:980px;margin:12px auto 0;padding:0 20px;display:flex;gap:6px;flex-wrap:wrap}
+nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:8px;font:inherit;cursor:pointer}
+nav button[aria-selected=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+main{max-width:980px;margin:14px auto 40px;padding:0 20px}section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+h2{font-size:17px;margin:0 0 8px}h3{font-size:15px;margin:14px 0 4px}p{margin:6px 0}.mute{color:var(--mute)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:8px 0}
+.step{flex:1 1 150px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg)}
+.step b{display:block;color:var(--acc);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.cmd{position:relative;background:var(--code);color:var(--codeink);border-radius:10px;padding:12px 78px 12px 14px;font:13px/1.5 Consolas,Menlo,monospace;white-space:pre-wrap;word-break:break-all;margin:8px 0}
+.cmd button{position:absolute;right:8px;top:8px;border:0;background:#2b4766;color:#fff;border-radius:6px;padding:5px 10px;font:12px system-ui;cursor:pointer}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 8px;border-top:1px solid var(--line);vertical-align:top}th{font-size:12px;text-transform:uppercase;color:var(--mute);border-top:0}
+code{font:13px Consolas,Menlo,monospace;background:var(--bg);padding:1px 5px;border-radius:5px}
+.tag{display:inline-block;font-size:12px;border-radius:99px;padding:1px 9px;border:1px solid}.t-ok{color:var(--ok)}.t-w{color:var(--warn)}.t-b{color:var(--bad)}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.kpi div{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg)}.kpi b{display:block;font-size:20px}
+input[type=search]{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;margin-bottom:8px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><h1>Solar Runner – Control Panel</h1><p>Private runbook for the payment reader that runs on your Windows computer. Contains no passwords.</p></header>
+<nav role="tablist" id="tabs"></nav>
+<main>
+
+<section id="how"><div class="card"><h2>What the runner does</h2>
+<p>It signs in to Solar like you would, opens BO080 and reads each account's receipts for the Sol Plaatje payers, one account after another. It saves what it finds to files on your computer. When you push those files to GitHub, Claude ingests them and updates the tracker.</p>
+<div class="flow">
+<div class="step"><b>1 Portal</b>Signs in at the Solar portal with the username and password you type.</div>
+<div class="step"><b>2 Open Solar</b>My Applications → SOLAR mSCOA Production → clicks <i>Yes</i> on the confirmation.</div>
+<div class="step"><b>3 BO080</b>Opens B: Consolidated Billing → BO: Enquiries → BO080 and loads the reader.</div>
+<div class="step"><b>4 Read</b>Reads about 4 accounts a minute (about 250 an hour), saving every 20 seconds.</div>
+<div class="step"><b>5 Recover</b>If Solar kicks the page back, it reloads, signs in again and carries on. Failed accounts are retried up to 3 times.</div>
+</div></div>
+<div class="card"><h2>Status as at 29 Dec 2026, 14:13</h2>
+<div class="kpi"><div><b>2,002</b>accounts in the queue</div><div><b>~250/h</b>measured pace</div><div><b>~8 h</b>to finish the queue</div><div><b>330 min</b>longest single session</div></div>
+<p class="mute">The first 10-minute test read 43 accounts. The queue is 2,002 because 16 accounts that errored were put back. The queue shrinks as it runs. Check <code>data\queue.json</code> for the live number.</p></div>
+<div class="card"><h2>What you must always do</h2>
+<p>① Be connected to the VPN. ② Keep the computer awake and the window open. ③ Type the password yourself when asked (it stays in memory only; it is never saved). ④ Push progress when you want Claude to update the tracker.</p></div></section>
+
+<section id="start"><div class="card"><h2>Start a session</h2>
+<p>Open Command Prompt, connect the VPN, and paste this single line. It updates the runner, asks for your username and password, then runs for up to 330 minutes (5½ hours).</p>
+<div class="cmd" data-c>cd /d %USERPROFILE%\solar-reader && git pull && set /p SOLAR_USER=Solar username: && set /p SOLAR_PASS=Solar password: && set MAX_MINUTES=330 && node runner.mjs</div>
+<h3>Short test run (10 minutes)</h3>
+<div class="cmd" data-c>cd /d %USERPROFILE%\solar-reader && git pull && set /p SOLAR_USER=Solar username: && set /p SOLAR_PASS=Solar password: && set MAX_MINUTES=10 && node runner.mjs</div>
+<p class="mute">Good signs: <code>app opened:</code>, then quiet for a long time. It ends with <code>remaining &lt;number&gt;</code>.</p></div>
+<div class="card"><h2>Send progress to Claude</h2>
+<p>Safe to run while the runner is still going (open a second Command Prompt window).</p>
+<div class="cmd" data-c>cd /d %USERPROFILE%\solar-reader && git add data && git -c user.name=reader -c user.email=reader@users.noreply.github.com commit -m progress && git pull --rebase && git push</div>
+<p>Then tell Claude "pushed". Claude ingests the receipts and republishes the tracker.</p></div>
+<div class="card"><h2>Stop, or pick up again</h2>
+<p><b>Stop:</b> press <code>Ctrl + C</code> in the window. Nothing is lost: progress is saved every 20 seconds.</p>
+<p><b>Pick up:</b> run the start line again. It continues from the saved queue.</p>
+<p><b>Send debug screenshots</b> (when something fails):</p>
+<div class="cmd" data-c>cd /d %USERPROFILE%\solar-reader && git add data && git -c user.name=reader -c user.email=reader@users.noreply.github.com commit -m debug && git pull --rebase && git push</div></div></section>
+
+<section id="fix"><div class="card"><h2>Fix it</h2>
+<input type="search" id="q" placeholder="Search a symptom, e.g. VPN, password, noform">
+<table id="ft"><thead><tr><th>You see</th><th>What it means</th><th>What to do</th></tr></thead><tbody>
+<tr><td><code>Portal still shows the login after submit</code></td><td>The portal rejected the sign-in. Usually a mistyped password (you can't see it as you type), or the portal was slow.</td><td>Run the start line again and type the password slowly. If it repeats, sign in once by hand at the portal and Sign Out, then retry. Don't keep retrying many times: the account can lock. If still stuck, push the debug files and tell Claude.</td></tr>
+<tr><td><code>VPN_DOWN: Solar unreachable, retrying in 60s</code></td><td>Solar isn't answering. Either the VPN dropped or Solar is just slow.</td><td>Check the VPN shows Connected; click Connect if not. The runner waits up to 60 minutes and retries by itself.</td></tr>
+<tr><td><code>halt bad:ERR_noform reloading</code></td><td>Solar threw the page back to its start page.</td><td><span class="tag t-ok">Automatic</span> It reloads, signs in again and continues. Only act if it repeats for 20 rounds.</td></tr>
+<tr><td><code>Direct Solar page still asks for SSO login</code></td><td>The portal step didn't open the Solar application.</td><td>Push the debug files and tell Claude. Look at <code>data\debug\after_app_click.png</code>: it shows what the portal showed.</td></tr>
+<tr><td><code>app menu step: …</code></td><td>The "My Applications" menu or the "Yes" box didn't appear.</td><td>Push the debug files. The portal layout may have changed; Claude adjusts the selectors.</td></tr>
+<tr><td><code>open failed: …</code></td><td>One sign-in attempt failed. The runner waits 60 s and tries again (up to 20 times).</td><td>Usually nothing. If it keeps failing, see the rows above.</td></tr>
+<tr><td>Window closed, computer slept or restarted</td><td>The session stopped. Progress up to the last 20 seconds is saved.</td><td>Start again with the start line. Set power options so the computer doesn't sleep.</td></tr>
+<tr><td><code>'https:' is not recognized as an internal or external command</code></td><td>A URL was pasted as a command.</td><td>Harmless. Ignore.</td></tr>
+<tr><td><code>npm</code> or <code>playwright</code> not found, or <code>Executable doesn't exist</code></td><td>The browser helper isn't installed on this machine.</td><td>Run: <code>cd /d %USERPROFILE%\solar-reader &amp;&amp; npm i playwright &amp;&amp; npx playwright install chromium</code></td></tr>
+<tr><td><code>git push</code> says rejected or "non-fast-forward"</td><td>GitHub has newer files than your copy.</td><td>Run <code>git pull --rebase</code> and then <code>git push</code> again.</td></tr>
+<tr><td>GitHub asks you to sign in</td><td>This machine isn't signed in to GitHub.</td><td>Complete the browser sign-in with the AlphaReporting account.</td></tr>
+<tr><td>An account keeps failing</td><td>After 3 tries the runner gives up on it and writes it to <code>data\failed.txt</code>.</td><td>Check those accounts in Solar by hand, or ask Claude. To give them another go, delete <code>data\retries.json</code> and add them back to the queue.</td></tr>
+<tr><td>Password changed or exposed (screenshot, chat)</td><td>Nothing saves it, but screenshots can show it.</td><td>Change it in Solar when convenient. Never put it in a file or a chat.</td></tr>
+</tbody></table></div></section>
+
+<section id="files"><div class="card"><h2>Where things are</h2>
+<table><thead><tr><th>File (in <code>%USERPROFILE%\solar-reader</code>)</th><th>What it holds</th></tr></thead><tbody>
+<tr><td><code>runner.mjs</code></td><td>The runner: sign-in, navigation, reading loop and retries.</td></tr>
+<tr><td><code>reader8.js</code></td><td>The in-page reader that fills in BO080 and collects the receipts.</td></tr>
+<tr><td><code>data\queue.json</code></td><td>Accounts still to read (and retries at the end). Rewritten every 20 seconds.</td></tr>
+<tr><td><code>data\results.ndjson</code></td><td>Receipts read so far, one line per 20-second batch. This is what Claude ingests.</td></tr>
+<tr><td><code>data\done.txt</code></td><td>Accounts finished without error.</td></tr>
+<tr><td><code>data\retries.json</code>, <code>data\failed.txt</code></td><td>How many times each failing account was tried; accounts that gave up after 3.</td></tr>
+<tr><td><code>data\debug\*.png / *.txt</code></td><td>Screenshots and page text saved at the moment a step failed.</td></tr>
+</tbody></table>
+<p class="mute">Repo: github.com/AlphaReporting/solar-reader (private). This page is private to you, unlike the management tracker.</p></div>
+<div class="card"><h2>Not handled by the runner</h2>
+<p>The B/F (balance brought forward) reads for the 60 priority accounts, and the paused meter re-read, still need Claude's Chrome connection or an extension of this runner. Ask Claude when you want them added.</p></div></section>
+
+</main>
+<script>
+const tabs=[['how','How it works'],['start','Start & send'],['fix','Fix it'],['files','Files']];
+const nav=document.getElementById('tabs');
+function show(id){tabs.forEach(([k])=>{document.getElementById(k).classList.toggle('on',k===id);});[...nav.children].forEach(b=>b.setAttribute('aria-selected',b.dataset.k===id));try{history.replaceState(null,'','#'+id)}catch(e){}}
+tabs.forEach(([k,l])=>{const b=document.createElement('button');b.textContent=l;b.dataset.k=k;b.setAttribute('role','tab');b.onclick=()=>show(k);nav.appendChild(b)});
+document.querySelectorAll('[data-c]').forEach(d=>{const t=d.textContent.trim();d.textContent=t;const b=document.createElement('button');b.textContent='Copy';b.onclick=async()=>{try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents(d.firstChild);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Select + Ctrl+C'}setTimeout(()=>b.textContent='Copy',2000)};d.appendChild(b)});
+document.getElementById('q').addEventListener('input',e=>{const v=e.target.value.toLowerCase();document.querySelectorAll('#ft tbody tr').forEach(r=>r.style.display=r.textContent.toLowerCase().includes(v)?'':'none')});
+const h=(location.hash||'').slice(1);show(tabs.some(([k])=>k===h)?h:'how');
+</script>
+</body>
+</html>

@@ -1,16 +1,16 @@
-E|1798542458|134|4096|134|1798522299
+E|1798542576|134|4096|134|1798522299
 X|1022|Baetseba|1|Idle
 X|1023|Mehleketo Letlhake|1|Idle
 X|1128|Lucky|1|Idle
 X|1129|Azola|1|In Use
-X|129|Sihle|1|Idle
+X|129|Sihle|1|In Use
 X|1001|Tumelo Choma|1|Idle
 X|1012|Nokuthula Ndlovu|1|Idle
 X|1019|Melody|1|Idle
 X|1020|Tinyiko|1|Idle
 X|1021|Teboho|0|Offline
 X|1024|Asanda|0|Offline
-C|1129|Azola|Queue call|314
+C|1129|Azola|Queue call|386
 H|129|Sihle|46|34|1473|1798527491|1798542322|36|3|3|8:3;9:15;10:15;11:10;12:1;13:2|9:15;10:10;11:7;13:2
 H|1001|Tumelo Choma|1|1|164|1798538742|1798538742|0||0|12:1|12:1
 H|1012|Nokuthula Ndlovu|11|5|32|1798524043|1798536321|99|4.9|0|8:3;9:2;10:2;11:4|8:2;9:1;10:2

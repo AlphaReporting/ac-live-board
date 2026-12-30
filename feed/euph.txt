@@ -1,5 +1,5 @@
-E|1798630812|120|2798|120|1798608575
-X|1022|Baetseba|1|Idle
+E|1798630901|120|2798|120|1798608575
+X|1022|Baetseba|1|In Use
 X|1023|Mehleketo Letlhake|1|Idle
 X|1129|Azola|1|Idle
 X|129|Sihle|0|Offline

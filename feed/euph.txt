@@ -1,8 +1,7 @@
-E|1798611477|8|35|8|1798608575
+E|1798611566|8|35|8|1798608575
 X|1022|Baetseba|1|Idle
 X|1023|Mehleketo Letlhake|1|Idle
 X|1129|Azola|1|Idle
-X|129|Sihle|1|Idle
 X|1012|Nokuthula Ndlovu|1|Idle
 X|1024|Asanda|1|Idle
 H|1012|Nokuthula Ndlovu|1|0|0|1798611258|1798611258|0||1|8:1|

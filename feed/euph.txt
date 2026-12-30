@@ -1,5 +1,5 @@
-E|1798609205|2|14|2|1798608575
+E|1798609265|2|14|2|1798608575
 X|1023|Mehleketo Letlhake|1|Idle
 X|1129|Azola|1|Idle
-X|1012|Nokuthula Ndlovu|1|Ringing
+X|1012|Nokuthula Ndlovu|1|Idle
 H|1023|Mehleketo Letlhake|2|1|14|1798608575|1798608827|0|4.2|2|7:2|7:1

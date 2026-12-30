@@ -1,7 +1,7 @@
-M|1798612513|19|19|1|10
-A|37|Asanda|OFFLINE|SOL Paid Last 12 Months (21 Dec)|1798612486|1798612432|4|0|0|0|0|7.1|1798611178|1798612432||4|1|0|0|0|0|0|Sol Plaatjie Municipality:4|8:4||
-A|68|Azola Ludidi|AVAILABLE|SOL Paid Last 12 Months (21 Dec)|1798612511||0|0|0|0||||||0|0|0|0|0|0|0||||
-A|42|Baatseba|BREAK|SOL Paid Last 12 Months (21 Dec)|1798612477||0|0|0|0||||||0|0|0|0|0|0|0||||
+M|1798612585|19|19|1|4
+A|37|Asanda|OFFLINE|SOL Paid Last 12 Months (21 Dec)|1798612575|1798612432|4|0|0|0|0|7.1|1798611178|1798612432||4|1|0|0|0|0|0|Sol Plaatjie Municipality:4|8:4||
+A|68|Azola Ludidi|AVAILABLE|SOL Paid Last 12 Months (21 Dec)|1798612571||0|0|0|0||||||0|0|0|0|0|0|0||||
+A|42|Baatseba|BREAK|SOL Paid Last 12 Months (21 Dec)|1798612539||0|0|0|0||||||0|0|0|0|0|0|0||||
 A|36|Bongumenzi Mtshali|AVAILABLE|SOL Paid Last 12 Months (21 Dec)|1798456916||0|0|0|0||||||0|0|0|0|0|0|0||||
 A|71|Lucky Makgatho|ON_CALL|SOL Paid Last 12 Months (21 Dec)|1798612365||0|0|0|0||||||0|0|0|0|0|0|0||||
 A|69|Mehleketo Letlhake|AVAILABLE|Sol Plaatje Mixed Matter Campaign|1795681664||7|0|0|0|0|7.1|1798608550|1798611707|VOICEMAIL|5|0|0|0|0|0|0|MADIBENG MUNI:7|7:3;8:4||

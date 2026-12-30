@@ -178,7 +178,9 @@
   async function tick() {
     if (st.busy || !localStorage.getItem(KEY) || !inHours()) { draw(); return; }
     st.busy = true;
-    try { const t = await read(); if (!t || t.length < 50) throw new Error('nothing read – is the tab still logged in?'); await put(t); st.sent++; st.last = new Date().toLocaleTimeString('en-GB', { timeZone: 'Africa/Johannesburg' }); st.err = null; }
+    // Watchdog: a run that hangs (a page or upload that never answers) is abandoned after 2 minutes so the next minute's run can start.
+    const limit = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('run took too long – retrying next minute')), ms))]);
+    try { const t = await limit(read(), 120000); if (!t || t.length < 50) throw new Error('nothing read – is the tab still logged in?'); await limit(put(t), 60000); st.sent++; st.last = new Date().toLocaleTimeString('en-GB', { timeZone: 'Africa/Johannesburg' }); st.err = null; }
     catch (e) { st.err = String(e.message || e).slice(0, 120);
       // Self-heal: an Euphoria inner page that wandered off to another address blocks reading; reload it.
       if (/Blocked a frame|cross-origin|named property 'document'/i.test(st.err)) {

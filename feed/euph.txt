@@ -1,4 +1,4 @@
-E|1798617524|55|1387|55|1798608575
+E|1798617603|55|1387|55|1798608575
 X|1022|Baetseba|1|Idle
 X|1023|Mehleketo Letlhake|1|Idle
 X|1128|Lucky|1|Idle
@@ -6,7 +6,7 @@ X|1129|Azola|1|Idle
 X|129|Sihle|1|In Use
 X|1012|Nokuthula Ndlovu|0|Offline
 X|1024|Asanda|1|Idle
-C|129|Sihle|Calling|190
+C|129|Sihle|Calling|269
 H|129|Sihle|27|16|912|1798612451|1798617247|0|1.8|19|8:8;9:19|8:6;9:10
 H|1012|Nokuthula Ndlovu|1|0|0|1798611258|1798611258|0||0|8:1|
 H|1023|Mehleketo Letlhake|18|9|210|1798608575|1798617174|16|4.2|11|7:3;8:4;9:11|7:1;8:3;9:5

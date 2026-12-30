@@ -1,10 +1,10 @@
-E|1798628442|117|2784|117|1798608575
+E|1798628533|117|2784|117|1798608575
 X|1022|Baetseba|0|Offline
 X|1023|Mehleketo Letlhake|1|Idle
 X|1128|Lucky|1|Idle
 X|1129|Azola|1|Idle
 X|129|Sihle|0|Offline
-X|1012|Nokuthula Ndlovu|1|Idle
+X|1012|Nokuthula Ndlovu|0|Offline
 X|1024|Asanda|0|Offline
 H|129|Sihle|65|37|1570|1798612451|1798624391|0|1.8|0|8:8;9:20;10:11;11:26|8:6;9:11;10:5;11:15
 H|1012|Nokuthula Ndlovu|1|0|0|1798611258|1798611258|0||0|8:1|

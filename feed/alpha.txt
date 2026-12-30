@@ -1,12 +1,12 @@
-M|1798615833|31|31|1|5
-A|37|Asanda|OFFLINE|SOL Paid Last 12 Months (21 Dec)|1798615817|1798612654|5|0|0|0|0|5.4|1798611178|1798612654||2|2|0|0|0|0|0|Sol Plaatjie Municipality:5|8:5||
-A|68|Azola Ludidi|BREAK|SOL Paid Last 12 Months (21 Dec)|1798615824||4|0|0|0|0|11.1|1798612620|1798614550|VOICEMAIL|4|0|0|0|0|0|0|Sol Plaatjie Municipality:4|8:3;9:1||
-A|42|Baatseba|BREAK|SOL Paid Last 12 Months (21 Dec)|1798615782||0|0|0|0||||||0|0|0|0|0|0|0||||
+M|1798615899|31|31|1|4
+A|37|Asanda|OFFLINE|SOL Paid Last 12 Months (21 Dec)|1798615871|1798612654|5|0|0|0|0|5.4|1798611178|1798612654||2|2|0|0|0|0|0|Sol Plaatjie Municipality:5|8:5||
+A|68|Azola Ludidi|BREAK|SOL Paid Last 12 Months (21 Dec)|1798615884||4|0|0|0|0|11.1|1798612620|1798614550|VOICEMAIL|4|0|0|0|0|0|0|Sol Plaatjie Municipality:4|8:3;9:1||
+A|42|Baatseba|BREAK|SOL Paid Last 12 Months (21 Dec)|1798615897||0|0|0|0||||||0|0|0|0|0|0|0||||
 A|36|Bongumenzi Mtshali|AVAILABLE|SOL Paid Last 12 Months (21 Dec)|1798456916||0|0|0|0||||||0|0|0|0|0|0|0||||
-A|71|Lucky Makgatho|ON_CALL|SOL Paid Last 12 Months (21 Dec)|1798615830||0|0|0|0||||||0|0|0|0|0|0|0||||
-A|69|Mehleketo Letlhake|AVAILABLE|Sol Plaatje Mixed Matter Campaign|1795681664|1798615813|14|1|0|0|2|4|1798608550|1798615813||7|1|0|0|1|1|1|MADIBENG MUNI:14|7:3;8:4;9:7|9:1|
+A|71|Lucky Makgatho|ON_CALL|SOL Paid Last 12 Months (21 Dec)|1798615890||0|0|0|0||||||0|0|0|0|0|0|0||||
+A|69|Mehleketo Letlhake|AVAILABLE|Sol Plaatje Mixed Matter Campaign|1795681664||14|1|0|0|2|4|1798608550|1798615813|INVALID_NUMBER|7|0|0|0|1|1|1|MADIBENG MUNI:14|7:3;8:4;9:7|9:1|
 A|39|Melody Legodi|AVAILABLE|PLK Paid Last 12 Months (21 Dec)|1798549311||0|0|0|0||||||0|0|0|0|0|0|0||||
-A|48|Nokuthula|AVAILABLE|PLK Paid Last 12 Months (21 Dec)|1798615781||8|0|0|0|0|2.7|1798608843|1798610060|VOICEMAIL|0|0|0|0|0|0|0|Polokwane Municipality:8|7:8||
+A|48|Nokuthula|AVAILABLE|PLK Paid Last 12 Months (21 Dec)|1798615899||8|0|0|0|0|2.7|1798608843|1798610060|VOICEMAIL|0|0|0|0|0|0|0|Polokwane Municipality:8|7:8||
 A|47|Prudence|AVAILABLE|PLK Paid Last 12 Months (21 Dec)|1797949436||0|0|0|0||||||0|0|0|0|0|0|0||||
 A|50|Sanele Mlambo|AVAILABLE|PLK Not Worked 14+ Days - Tier 4-5 (15 Dec)|1797601435||0|0|0|0||||||0|0|0|0|0|0|0||||
 A|35|Sharon|OFFLINE|Review|1789540420||0|0|0|0||||||0|0|0|0|0|0|0||||

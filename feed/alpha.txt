@@ -1,10 +1,10 @@
-M|1798619784|46|46|1|4
-A|37|Asanda|OFFLINE|SOL Paid Last 12 Months (21 Dec)|1798619741|1798617857|7|0|0|0|24|9.2|1798611178|1798618809|NO_ANSWER|2|3|0|0|0|0|0|Sol Plaatjie Municipality:7|8:5;10:2||
-A|68|Azola Ludidi|BREAK|SOL Paid Last 12 Months (21 Dec)|1798619756|1798617815|6|0|0|0|0|11.1|1798612620|1798617815||2|2|0|0|0|0|0|Sol Plaatjie Municipality:6|8:3;9:1;10:2||
-A|42|Baatseba|BREAK|SOL Paid Last 12 Months (21 Dec)|1798619738|1798617887|1|0|0|0|0||1798617887|1798617887||1|1|0|0|0|0|0|Sol Plaatjie Municipality:1|10:1||
+M|1798619850|47|47|1|3
+A|37|Asanda|OFFLINE|SOL Paid Last 12 Months (21 Dec)|1798619801|1798617857|7|0|0|0|24|9.2|1798611178|1798618809|NO_ANSWER|2|3|0|0|0|0|0|Sol Plaatjie Municipality:7|8:5;10:2||
+A|68|Azola Ludidi|BREAK|SOL Paid Last 12 Months (21 Dec)|1798619847|1798617815|6|0|0|0|0|11.1|1798612620|1798617815||2|2|0|0|0|0|0|Sol Plaatjie Municipality:6|8:3;9:1;10:2||
+A|42|Baatseba|BREAK|SOL Paid Last 12 Months (21 Dec)|1798619798|1798617887|1|0|0|0|0||1798617887|1798617887||1|1|0|0|0|0|0|Sol Plaatjie Municipality:1|10:1||
 A|36|Bongumenzi Mtshali|AVAILABLE|SOL Paid Last 12 Months (21 Dec)|1798456916||0|0|0|0||||||0|0|0|0|0|0|0||||
-A|71|Lucky Makgatho|ON_CALL|SOL Paid Last 12 Months (21 Dec)|1798619745||0|0|0|0||||||0|0|0|0|0|0|0||||
-A|69|Mehleketo Letlhake|AVAILABLE|Sol Plaatje Mixed Matter Campaign|1795681664||24|1|0|0|52|3.7|1798608550|1798619739||9|1|0|0|1|1|1|MADIBENG MUNI:24|7:3;8:4;9:11;10:6|9:1|
+A|71|Lucky Makgatho|ON_CALL|SOL Paid Last 12 Months (21 Dec)|1798619805||0|0|0|0||||||0|0|0|0|0|0|0||||
+A|69|Mehleketo Letlhake|AVAILABLE|Sol Plaatje Mixed Matter Campaign|1795681664|1798619846|25|1|0|0|52|3.6|1798608550|1798619846||10|1|0|0|1|1|1|MADIBENG MUNI:25|7:3;8:4;9:11;10:7|9:1|
 A|39|Melody Legodi|AVAILABLE|PLK Paid Last 12 Months (21 Dec)|1798549311||0|0|0|0||||||0|0|0|0|0|0|0||||
 A|48|Nokuthula|AVAILABLE|PLK Paid Last 12 Months (21 Dec)|1798619615||8|0|0|0|0|2.7|1798608843|1798610060|VOICEMAIL|0|0|0|0|0|0|0|Polokwane Municipality:8|7:8||
 A|47|Prudence|AVAILABLE|PLK Paid Last 12 Months (21 Dec)|1797949436||0|0|0|0||||||0|0|0|0|0|0|0||||

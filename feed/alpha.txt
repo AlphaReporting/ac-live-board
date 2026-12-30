@@ -1,12 +1,12 @@
-M|1798613771|21|21|1|15
+M|1798613853|22|22|1|15
 A|37|Asanda|OFFLINE|SOL Paid Last 12 Months (21 Dec)|1798613745|1798612654|5|0|0|0|0|5.4|1798611178|1798612654||5|2|0|0|0|0|0|Sol Plaatjie Municipality:5|8:5||
-A|68|Azola Ludidi|BREAK|SOL Paid Last 12 Months (21 Dec)|1798613752||1|0|0|0|0||1798612620|1798612620|NO_ANSWER|1|0|0|0|0|0|0|Sol Plaatjie Municipality:1|8:1||
-A|42|Baatseba|BREAK|SOL Paid Last 12 Months (21 Dec)|1798613770||0|0|0|0||||||0|0|0|0|0|0|0||||
+A|68|Azola Ludidi|BREAK|SOL Paid Last 12 Months (21 Dec)|1798613841||2|0|0|0|0|19.8|1798612620|1798613809||2|1|0|0|0|0|0|Sol Plaatjie Municipality:2|8:2||
+A|42|Baatseba|BREAK|SOL Paid Last 12 Months (21 Dec)|1798613831||0|0|0|0||||||0|0|0|0|0|0|0||||
 A|36|Bongumenzi Mtshali|AVAILABLE|SOL Paid Last 12 Months (21 Dec)|1798456916||0|0|0|0||||||0|0|0|0|0|0|0||||
-A|71|Lucky Makgatho|ON_CALL|SOL Paid Last 12 Months (21 Dec)|1798613760||0|0|0|0||||||0|0|0|0|0|0|0||||
+A|71|Lucky Makgatho|ON_CALL|SOL Paid Last 12 Months (21 Dec)|1798613850||0|0|0|0||||||0|0|0|0|0|0|0||||
 A|69|Mehleketo Letlhake|AVAILABLE|Sol Plaatje Mixed Matter Campaign|1795681664||7|0|0|0|0|7.1|1798608550|1798611707|VOICEMAIL|4|0|0|0|0|0|0|MADIBENG MUNI:7|7:3;8:4||
 A|39|Melody Legodi|AVAILABLE|PLK Paid Last 12 Months (21 Dec)|1798549311||0|0|0|0||||||0|0|0|0|0|0|0||||
-A|48|Nokuthula|AVAILABLE|PLK Paid Last 12 Months (21 Dec)|1798613740||8|0|0|0|0|2.7|1798608843|1798610060|VOICEMAIL|0|0|0|0|0|0|0|Polokwane Municipality:8|7:8||
+A|48|Nokuthula|AVAILABLE|PLK Paid Last 12 Months (21 Dec)|1798613800||8|0|0|0|0|2.7|1798608843|1798610060|VOICEMAIL|0|0|0|0|0|0|0|Polokwane Municipality:8|7:8||
 A|47|Prudence|AVAILABLE|PLK Paid Last 12 Months (21 Dec)|1797949436||0|0|0|0||||||0|0|0|0|0|0|0||||
 A|50|Sanele Mlambo|AVAILABLE|PLK Not Worked 14+ Days - Tier 4-5 (15 Dec)|1797601435||0|0|0|0||||||0|0|0|0|0|0|0||||
 A|35|Sharon|OFFLINE|Review|1789540420||0|0|0|0||||||0|0|0|0|0|0|0||||

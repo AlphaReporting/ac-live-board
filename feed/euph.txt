@@ -1,7 +1,6 @@
-E|1798609532|2|14|2|1798608575
+E|1798609608|3|14|3|1798608575
 X|1022|Baetseba|1|Idle
-X|1023|Mehleketo Letlhake|1|In Use
+X|1023|Mehleketo Letlhake|1|Idle
 X|1129|Azola|1|Idle
 X|1012|Nokuthula Ndlovu|1|Idle
-X|1024|Asanda|1|Idle
-H|1023|Mehleketo Letlhake|2|1|14|1798608575|1798608827|0|4.2|2|7:2|7:1
+H|1023|Mehleketo Letlhake|3|1|14|1798608575|1798609583|0|8.4|3|7:3|7:1

@@ -1,3 +1,4 @@
-E|1798695346|0|0|0|
-X|1012|Nokuthula Ndlovu|1|Idle
+E|1798695425|0|0|0|
+X|1012|Nokuthula Ndlovu|1|In Use
 X|1021|Teboho|1|Idle
+C|1012|Nokuthula Ndlovu|Queue call|40

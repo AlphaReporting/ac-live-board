@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Solar Runner – Control Panel</title>
-<meta name="claude:search" content="A private runbook dashboard for the Solar payment reader (the GitHub runner) used on the Sol Plaatje book. Shows how the runner works, copy-and-paste Command Prompt commands to start it and send progress, and a symptom-to-fix table for common problems. Tabs: How it works, Start, Fix it, Files.">
+<meta name="claude:search" content="Private runbook for the unattended Solar payment reader that runs on a Windows PC (supervisor, automatic VPN reconnect, continuous cycles). Tabs: How it works, Start and check, Fix it, Files. Includes a symptom-to-fix table.">
 <style>
 :root{--bg:#f4f6f9;--card:#fff;--ink:#16202c;--mute:#5b6878;--line:#dde3ea;--acc:#0b5cab;--ok:#13795b;--warn:#b45309;--bad:#b42318;--code:#0f1b2a;--codeink:#d7e6f7}
 @media(prefers-color-scheme:dark){:root{--bg:#0e141b;--card:#161f29;--ink:#e6edf5;--mute:#9aa8b8;--line:#263341;--acc:#5aa7f0;--ok:#4cc9a0;--warn:#f0b35a;--bad:#ff8a7d;--code:#0a1017;--codeink:#cfe2f7}}
@@ -31,72 +31,89 @@ input[type=search]{width:100%;padding:9px 12px;border:1px solid var(--line);bord
 </style>
 </head>
 <body>
-<header><h1>Solar Runner – Control Panel</h1><p>Private runbook for the payment reader that runs on your Windows computer. Contains no passwords.</p></header>
+<header><h1>Solar Runner – Control Panel</h1><p>Runbook for the unattended payment reader on your Windows computer. It runs by itself, reconnects the VPN, and never needs a password typed. Contains no passwords.</p></header>
 <nav role="tablist" id="tabs"></nav>
 <main>
 
-<section id="how"><div class="card"><h2>What the runner does</h2>
-<p>It signs in to Solar like you would, opens BO080 and reads each account's receipts for the Sol Plaatje payers, one account after another. It saves what it finds to files on your computer. When you push those files to GitHub, Claude ingests them and updates the tracker.</p>
+<section id="how"><div class="card"><h2>What the runner does now</h2>
+<p>It runs on its own on the always-on Windows PC. It keeps the VPN connected, signs in to Solar, reads every payer's receipts through BO080, saves them, and when the list is finished starts again. Nobody needs to watch it.</p>
 <div class="flow">
-<div class="step"><b>1 Portal</b>Signs in at the Solar portal with the username and password you type.</div>
-<div class="step"><b>2 Open Solar</b>My Applications → SOLAR mSCOA Production → clicks <i>Yes</i> on the confirmation.</div>
-<div class="step"><b>3 BO080</b>Opens B: Consolidated Billing → BO: Enquiries → BO080 and loads the reader.</div>
-<div class="step"><b>4 Read</b>Reads about 4 accounts a minute (about 250 an hour), saving every 20 seconds.</div>
-<div class="step"><b>5 Recover</b>If Solar kicks the page back, it reloads, signs in again and carries on. Failed accounts are retried up to 3 times.</div>
+<div class="step"><b>1 Supervisor</b>A Windows scheduled task (<code>SolarReader</code>) that starts when you sign in to Windows. Checks Solar every 30 seconds.</div>
+<div class="step"><b>2 VPN</b>If Solar can't be reached it clicks <i>Connect</i> in FortiClient (FortiClient uses its own saved VPN password).</div>
+<div class="step"><b>3 Sign in</b>Signs in at the Solar portal with the sign-in saved <u>encrypted</u> on this PC, opens My Applications → SOLAR mSCOA Production → Yes.</div>
+<div class="step"><b>4 Read</b>Opens BO080 and reads about 6 accounts a minute (about 350 an hour), saving every 20 seconds.</div>
+<div class="step"><b>5 Recover</b>If Solar kicks the page back it reloads and signs in again. A failed account is retried up to 3 times.</div>
+<div class="step"><b>6 Cycle &amp; push</b>When the list is done it starts the next cycle. Every 15 minutes the data is pushed to GitHub for Claude to collect.</div>
 </div></div>
-<div class="card"><h2>Status as at 29 Dec 2026, 14:13</h2>
-<div class="kpi"><div><b>2,002</b>accounts in the queue</div><div><b>~250/h</b>measured pace</div><div><b>~8 h</b>to finish the queue</div><div><b>330 min</b>longest single session</div></div>
-<p class="mute">The first 10-minute test read 43 accounts. The queue is 2,002 because 16 accounts that errored were put back. The queue shrinks as it runs. Check <code>data\queue.json</code> for the live number.</p></div>
-<div class="card"><h2>What you must always do</h2>
-<p>① Be connected to the VPN. ② Keep the computer awake and the window open. ③ Type the password yourself when asked (it stays in memory only; it is never saved). ④ Push progress when you want Claude to update the tracker.</p></div></section>
+<div class="card"><h2>Key numbers</h2>
+<div class="kpi"><div><b>2,390</b>payers in the full list</div><div><b>~6/min</b>normal pace</div><div><b>~7 h</b>for one full cycle</div><div><b>15 min</b>between pushes to GitHub</div><div><b>30 s</b>Solar / VPN check</div></div>
+<p class="mute">The pace drops to 2–3 a minute when Solar is slow. That is normal.</p></div>
+<div class="card"><h2>What it needs from you</h2>
+<p>① The PC stays <b>on and signed in to Windows</b> (screen may turn off). ② <b>Do not lock it</b> (Win+L) or let it sleep: the VPN click needs an unlocked session. ③ FortiClient installed with <b>Save Password</b> ticked. ④ If your VPN ever asks for a code or token, enter it yourself: the script can't.</p>
+<p class="mute">Auto Connect and Always Up aren't available on the free FortiClient, so the script's click on Connect is the only automatic VPN reconnect.</p></div>
+<div class="card"><h2>Safety built in</h2>
+<p>It only reads; it never changes anything in Solar. If the portal refuses the sign-in twice in a row it <b>stops for 30 minutes</b> instead of retrying, so the account is not locked. The Solar sign-in is never in the repo or on GitHub.</p></div></section>
 
-<section id="start"><div class="card"><h2>Start a session</h2>
-<p>Open Command Prompt, connect the VPN, and paste this single line. It updates the runner, asks for your username and password, then runs for up to 330 minutes (5½ hours).</p>
-<div class="cmd" data-c>cd /d %USERPROFILE%\solar-reader && git add data & git -c user.name=reader -c user.email=reader@users.noreply.github.com commit -m progress & git pull --rebase && set /p SOLAR_USER=Solar username: && set /p SOLAR_PASS=Solar password: && set MAX_MINUTES=330 && node runner.mjs</div>
-<h3>Short test run (10 minutes)</h3>
-<div class="cmd" data-c>cd /d %USERPROFILE%\solar-reader && git add data & git -c user.name=reader -c user.email=reader@users.noreply.github.com commit -m progress & git pull --rebase && set /p SOLAR_USER=Solar username: && set /p SOLAR_PASS=Solar password: && set MAX_MINUTES=10 && node runner.mjs</div>
-<p class="mute">The first words it prints should be <code>runner v4</code>. If you do not see that, the update did not download: run <code>git pull --rebase</code> and look for errors.</p><p class="mute">Good signs: <code>app opened:</code>, then quiet for a long time. It ends with <code>remaining &lt;number&gt;</code>.</p></div>
-<div class="card"><h2>Send progress to Claude</h2>
-<p>Safe to run while the runner is still going (open a second Command Prompt window).</p>
-<div class="cmd" data-c>cd /d %USERPROFILE%\solar-reader && git add data && git -c user.name=reader -c user.email=reader@users.noreply.github.com commit -m progress && git pull --rebase && git push</div>
-<p>Then tell Claude "pushed". Claude ingests the receipts and republishes the tracker.</p></div>
-<div class="card"><h2>Stop, or pick up again</h2>
-<p><b>Stop:</b> press <code>Ctrl + C</code> in the window. Nothing is lost: progress is saved every 20 seconds.</p>
-<p><b>Pick up:</b> run the start line again. It continues from the saved queue.</p>
-<p><b>Send debug screenshots</b> (when something fails):</p>
-<div class="cmd" data-c>cd /d %USERPROFILE%\solar-reader && git add data && git -c user.name=reader -c user.email=reader@users.noreply.github.com commit -m debug && git pull --rebase && git push</div></div></section>
+<section id="start"><div class="card"><h2>Check it (one minute)</h2>
+<p>Open PowerShell in the <code>solar-reader</code> folder (File Explorer → open the folder → click the address bar → type <code>powershell</code> → Enter) and run:</p>
+<div class="cmd" data-c>Get-Content data\status.json; Get-Content data\supervisor.log -Tail 15</div>
+<table><thead><tr><th>Look at</th><th>Healthy</th><th>Not healthy</th></tr></thead><tbody>
+<tr><td><code>t</code> (UTC, South Africa is +2 h)</td><td>within the last 2 minutes</td><td>older than 10 minutes: see "Nothing is moving" in Fix it</td></tr>
+<tr><td><code>state</code></td><td><span class="tag t-ok">RUNNING</span> or <span class="tag t-ok">NEW_CYCLE</span></td><td><span class="tag t-w">VPN_DOWN</span> for more than 10 minutes, or <span class="tag t-b">SIGNIN_FAILED</span></td></tr>
+<tr><td><code>left</code></td><td>number keeps falling</td><td>stuck on the same number for 30 minutes</td></tr>
+<tr><td><code>cycle</code></td><td>goes up by 1 after each full pass</td><td>—</td></tr></tbody></table></div>
+<div class="card"><h2>Start, stop, restart</h2>
+<p><b>Start</b> (it also starts by itself every time you sign in to Windows):</p>
+<div class="cmd" data-c>Start-ScheduledTask -TaskName SolarReader</div>
+<p><b>Stop</b>:</p>
+<div class="cmd" data-c>Stop-ScheduledTask -TaskName SolarReader; Get-Process node -ErrorAction SilentlyContinue | Stop-Process</div>
+<p><b>Restart</b> (stop, then start):</p>
+<div class="cmd" data-c>Stop-ScheduledTask -TaskName SolarReader; Get-Process node -ErrorAction SilentlyContinue | Stop-Process; Start-ScheduledTask -TaskName SolarReader</div>
+<p><b>Start a fresh full pass now</b>:</p>
+<div class="cmd" data-c>Stop-ScheduledTask -TaskName SolarReader; Get-Process node -ErrorAction SilentlyContinue | Stop-Process; Copy-Item data\master_list.json data\queue.json -Force; Start-ScheduledTask -TaskName SolarReader</div></div>
+<div class="card"><h2>Send the data to Claude</h2>
+<p>If it was installed with <code>-Push</code> this happens by itself every 15 minutes: just tell Claude "pushed" (or ask Claude to collect). To push right now:</p>
+<div class="cmd" data-c>git add data; git -c user.name=reader -c user.email=reader@users.noreply.github.com commit -m progress; git pull --rebase; git push</div>
+<p class="mute">Without <code>-Push</code> the data stays in <code>data\results.ndjson</code> on the PC; the command above sends it manually.</p></div>
+<div class="card"><h2>First-time setup (only once)</h2>
+<div class="cmd" data-c>cd $HOME\Documents; git clone https://github.com/AlphaReporting/solar-reader; cd solar-reader; Set-ExecutionPolicy -Scope Process Bypass; .\install.ps1 -Push</div>
+<p>It asks for the Solar portal username and password once and saves them encrypted for this Windows user. Then test the VPN click with the VPN disconnected: <code>powershell -File vpn-connect.ps1</code>.</p></div></section>
 
 <section id="fix"><div class="card"><h2>Fix it</h2>
-<input type="search" id="q" placeholder="Search a symptom, e.g. VPN, password, noform">
+<input type="search" id="q" placeholder="Search a symptom, e.g. VPN, password, asleep, push, stuck">
 <table id="ft"><thead><tr><th>You see</th><th>What it means</th><th>What to do</th></tr></thead><tbody>
-<tr><td><code>Portal still shows the login after submit</code></td><td>The portal rejected the sign-in. Usually a mistyped password (you can't see it as you type), or the portal was slow.</td><td>Run the start line again and type the password slowly. If it repeats, sign in once by hand at the portal and Sign Out, then retry. Don't keep retrying many times: the account can lock. If still stuck, push the debug files and tell Claude.</td></tr>
-<tr><td><code>VPN_DOWN: Solar unreachable, retrying in 60s</code></td><td>Solar isn't answering. Either the VPN dropped or Solar is just slow.</td><td>Check the VPN shows Connected; click Connect if not. The runner waits up to 60 minutes and retries by itself.</td></tr>
-<tr><td><code>halt bad:ERR_noform reloading</code></td><td>Solar threw the page back to its start page.</td><td><span class="tag t-ok">Automatic</span> It reloads, signs in again and continues. Only act if it repeats for 20 rounds.</td></tr>
-<tr><td><code>Direct Solar page still asks for SSO login</code></td><td>The portal step didn't open the Solar application.</td><td>Push the debug files and tell Claude. Look at <code>data\debug\after_app_click.png</code>: it shows what the portal showed.</td></tr>
-<tr><td><code>app menu step: …</code></td><td>The "My Applications" menu or the "Yes" box didn't appear.</td><td>Push the debug files. The portal layout may have changed; Claude adjusts the selectors.</td></tr>
-<tr><td><code>open failed: …</code></td><td>One sign-in attempt failed. The runner waits 60 s and tries again (up to 20 times).</td><td>Usually nothing. If it keeps failing, see the rows above.</td></tr>
-<tr><td>Window closed, computer slept or restarted</td><td>The session stopped. Progress up to the last 20 seconds is saved.</td><td>Start again with the start line. Set power options so the computer doesn't sleep.</td></tr>
-<tr><td><code>'https:' is not recognized as an internal or external command</code></td><td>A URL was pasted as a command.</td><td>Harmless. Ignore.</td></tr>
-<tr><td><code>npm</code> or <code>playwright</code> not found, or <code>Executable doesn't exist</code></td><td>The browser helper isn't installed on this machine.</td><td>Run: <code>cd /d %USERPROFILE%\solar-reader &amp;&amp; npm i playwright &amp;&amp; npx playwright install chromium</code></td></tr>
-<tr><td><code>git push</code> says rejected or "non-fast-forward"</td><td>GitHub has newer files than your copy.</td><td>Run <code>git pull --rebase</code> and then <code>git push</code> again.</td></tr>
-<tr><td>GitHub asks you to sign in</td><td>This machine isn't signed in to GitHub.</td><td>Complete the browser sign-in with the AlphaReporting account.</td></tr>
-<tr><td>An account keeps failing</td><td>After 3 tries the runner gives up on it and writes it to <code>data\failed.txt</code>.</td><td>Check those accounts in Solar by hand, or ask Claude. To give them another go, delete <code>data\retries.json</code> and add them back to the queue.</td></tr>
-<tr><td>Password changed or exposed (screenshot, chat)</td><td>Nothing saves it, but screenshots can show it.</td><td>Change it in Solar when convenient. Never put it in a file or a chat.</td></tr>
+<tr><td>Status time is old / nothing is moving</td><td>The PC slept, was locked, was signed out or restarted, so the supervisor isn't running.</td><td>Wake the PC and sign in. Run <code>Start-ScheduledTask -TaskName SolarReader</code>. Prevent it: Windows Settings → System → Power → Sleep = Never (plugged in), and don't press Win+L.</td></tr>
+<tr><td><code>VPN_DOWN</code> for more than 10 minutes, or log says <code>VPN still down</code></td><td>The automatic Connect click isn't working: FortiClient window closed, resized or showing a code prompt.</td><td>Click Connect in FortiClient yourself; the reader carries on within a minute. Then retest: disconnect the VPN, run <code>powershell -File vpn-connect.ps1</code>. If it clicks the wrong spot, send Claude a screenshot of FortiClient to retune the position.</td></tr>
+<tr><td><code>vpn: FortiClient window not found</code></td><td>FortiClient isn't open and couldn't be started.</td><td>Open FortiClient once by hand. If it is installed in a different folder, tell Claude.</td></tr>
+<tr><td><span class="tag t-b">SIGNIN_FAILED</span> or <code>Portal still shows the login after submit</code></td><td>The portal refused the saved sign-in twice (most likely the password changed). The reader paused 30 minutes so the account isn't locked.</td><td>Check you can sign in by hand. Save the new sign-in: <code>.\install.ps1 -SetCredentials</code>. Then restart (see Start, stop, restart).</td></tr>
+<tr><td><code>halt bad:ERR_noform reloading</code></td><td>Solar threw the page back to its start page.</td><td><span class="tag t-ok">Automatic</span> It reloads, signs in again and continues. Only act if <code>left</code> stops moving for 30 minutes.</td></tr>
+<tr><td>Lots of errors / slow pace</td><td>Solar is lagging.</td><td>Nothing to do: it waits longer, reloads after 8 errors in a row, and re-reads those accounts later.</td></tr>
+<tr><td><code>Direct Solar page still asks for SSO login</code> or <code>app menu step: …</code></td><td>The portal layout or the "My Applications → Yes" step changed.</td><td>Push the data (it includes <code>data\debug</code> screenshots) and tell Claude; the selectors need adjusting.</td></tr>
+<tr><td>Data isn't reaching GitHub</td><td>Installed without <code>-Push</code>, or git isn't signed in.</td><td>Run the manual push command (Start tab). If it asks for a GitHub sign-in, complete it with the AlphaReporting account. If it says rejected, run <code>git pull --rebase</code> then <code>git push</code>.</td></tr>
+<tr><td>An account keeps failing</td><td>After 3 tries it's written to <code>data\failed.txt</code> (often an account number that doesn't exist in Solar).</td><td>Send the file to Claude, or check those accounts in BO080 by hand.</td></tr>
+<tr><td><code>node</code>, <code>npm</code> or <code>playwright</code> not found / <code>Executable doesn't exist</code></td><td>Node.js or the browser helper isn't installed (or you need a new PowerShell window after installing).</td><td>Install Node.js LTS from nodejs.org, open a new PowerShell, then run <code>cd $HOME\Documents\solar-reader; npm install playwright; npx playwright install chromium</code>.</td></tr>
+<tr><td>You want the newest version</td><td>—</td><td>Stop it, then <code>git pull</code>, then start it again.</td></tr>
+<tr><td>Password changed or shown in a screenshot or chat</td><td>The saved sign-in is encrypted and never uploaded, but screenshots can show it.</td><td>Change it in Solar when convenient, then <code>.\install.ps1 -SetCredentials</code>. Never put it in a file or a chat.</td></tr>
+<tr><td>Remove it completely</td><td>—</td><td><code>Stop-ScheduledTask -TaskName SolarReader; Unregister-ScheduledTask -TaskName SolarReader -Confirm:$false</code></td></tr>
 </tbody></table></div></section>
 
 <section id="files"><div class="card"><h2>Where things are</h2>
-<table><thead><tr><th>File (in <code>%USERPROFILE%\solar-reader</code>)</th><th>What it holds</th></tr></thead><tbody>
-<tr><td><code>runner.mjs</code></td><td>The runner: sign-in, navigation, reading loop and retries.</td></tr>
-<tr><td><code>reader8.js</code></td><td>The in-page reader that fills in BO080 and collects the receipts.</td></tr>
-<tr><td><code>data\queue.json</code></td><td>Accounts still to read (and retries at the end). Rewritten every 20 seconds.</td></tr>
-<tr><td><code>data\results.ndjson</code></td><td>Receipts read so far, one line per 20-second batch. This is what Claude ingests.</td></tr>
-<tr><td><code>data\done.txt</code></td><td>Accounts finished without error.</td></tr>
-<tr><td><code>data\retries.json</code>, <code>data\failed.txt</code></td><td>How many times each failing account was tried; accounts that gave up after 3.</td></tr>
+<table><thead><tr><th>File (in <code>solar-reader</code>)</th><th>What it holds</th></tr></thead><tbody>
+<tr><td><code>supervisor.ps1</code></td><td>The watchdog: checks Solar, reconnects the VPN, restarts the reader, pushes the data.</td></tr>
+<tr><td><code>vpn-connect.ps1</code></td><td>Detects the VPN tunnel and clicks Connect in FortiClient. <code>-Test</code> clicks nothing and lists the network adapters.</td></tr>
+<tr><td><code>runner.mjs</code>, <code>reader9.js</code></td><td>The reader: portal sign-in, BO080, in-page reading, retries and cycles.</td></tr>
+<tr><td><code>install.ps1</code></td><td>One-time setup: saves the sign-in (encrypted), installs the browser helper, creates the startup task.</td></tr>
+<tr><td><code>data\results.ndjson</code></td><td>Receipts read, one line per batch, with time and cycle number. <b>This is what Claude collects.</b></td></tr>
+<tr><td><code>data\status.json</code></td><td>Live state, updated every 20 seconds.</td></tr>
+<tr><td><code>data\queue.json</code>, <code>data\master_list.json</code></td><td>Accounts left in this cycle; the full list of 2,390 payers used to start each cycle.</td></tr>
+<tr><td><code>data\done.txt</code>, <code>data\failed.txt</code>, <code>data\retries.json</code></td><td>Finished accounts; accounts that gave up after 3 tries; try counts.</td></tr>
+<tr><td><code>data\supervisor.log</code>, <code>runner.log</code>, <code>runner.err</code></td><td>What the supervisor and the reader did and any errors.</td></tr>
 <tr><td><code>data\debug\*.png / *.txt</code></td><td>Screenshots and page text saved at the moment a step failed.</td></tr>
+<tr><td><code>%LOCALAPPDATA%\solar-reader\solar.cred.xml</code></td><td>The saved Solar sign-in, encrypted, readable only by this Windows user on this PC. Not in the repo.</td></tr>
 </tbody></table>
-<p class="mute">Repo: github.com/AlphaReporting/solar-reader (private). This page is private to you, unlike the management tracker.</p></div>
+<p class="mute">Repo: github.com/AlphaReporting/solar-reader (private). This page contains no live data and no credentials.</p></div>
 <div class="card"><h2>Not handled by the runner</h2>
-<p>The B/F (balance brought forward) reads for the 60 priority accounts, and the paused meter re-read, still need Claude's Chrome connection or an extension of this runner. Ask Claude when you want them added.</p></div></section>
+<p>The B/F (balance brought forward) reads and the paused meter re-read still need Claude's Chrome connection or an extension of this runner. Ask Claude when you want them added. The runner can't enter a VPN code or token, and can't run while the PC is off, asleep or locked.</p></div></section>
 
 </main>
 <script>

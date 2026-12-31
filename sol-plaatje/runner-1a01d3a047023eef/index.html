@@ -75,6 +75,20 @@ input[type=search]{width:100%;padding:9px 12px;border:1px solid var(--line);bord
 <p>If it was installed with <code>-Push</code> this happens by itself every 15 minutes: just tell Claude "pushed" (or ask Claude to collect). To push right now:</p>
 <div class="cmd" data-c>git add data; git -c user.name=reader -c user.email=reader@users.noreply.github.com commit -m progress; git pull --rebase; git push</div>
 <p class="mute">Without <code>-Push</code> the data stays in <code>data\results.ndjson</code> on the PC; the command above sends it manually.</p></div>
+<div class="card"><h2>How do I know it has pushed?</h2>
+<p>With <code>-Push</code> the data is pushed about every 15 minutes, and again whenever the reader stops. Each push is a commit called <code>data</code> plus a time. Check either way:</p>
+<p><b>1. On GitHub:</b> open <code>github.com/AlphaReporting/solar-reader/commits/main</code>. The newest "data" commit should be less than 20 minutes old.</p>
+<p><b>2. On the PC:</b></p>
+<div class="cmd" data-c>git log -3 --format="%h %ci %s"</div>
+<p><b>Is something stuck?</b> Run these one at a time and read the last line of each:</p>
+<div class="cmd" data-c>git status</div>
+<div class="cmd" data-c>git push</div>
+<table><thead><tr><th><code>git push</code> says</th><th>Do</th></tr></thead><tbody>
+<tr><td><code>Everything up-to-date</code></td><td>Nothing is stuck: the last push already has everything.</td></tr>
+<tr><td>A GitHub sign-in window or "could not read Username"</td><td>Sign in with the AlphaReporting account once, then run <code>git push</code> again. Windows remembers it.</td></tr>
+<tr><td><code>rejected</code> or <code>non-fast-forward</code></td><td><code>git pull --rebase</code>, then <code>git push</code>.</td></tr>
+<tr><td><code>You have unstaged changes</code> / merge conflict on <code>data</code></td><td>Send Claude a screenshot. Don't delete the data folder.</td></tr></tbody></table>
+<p class="mute">Even if pushing is stuck, nothing is lost: every receipt is also in <code>data\results.ndjson</code> on the PC.</p></div>
 <div class="card"><h2>First-time setup (only once)</h2>
 <div class="cmd" data-c>cd $HOME\Documents; git clone https://github.com/AlphaReporting/solar-reader; cd solar-reader; Set-ExecutionPolicy -Scope Process Bypass; .\install.ps1 -Push</div>
 <p>It asks for the Solar portal username and password once and saves them encrypted for this Windows user. Then test the VPN click with the VPN disconnected: <code>powershell -File vpn-connect.ps1</code>.</p></div></section>
@@ -89,7 +103,7 @@ input[type=search]{width:100%;padding:9px 12px;border:1px solid var(--line);bord
 <tr><td><code>halt bad:ERR_noform reloading</code></td><td>Solar threw the page back to its start page.</td><td><span class="tag t-ok">Automatic</span> It reloads, signs in again and continues. Only act if <code>left</code> stops moving for 30 minutes.</td></tr>
 <tr><td>Lots of errors / slow pace</td><td>Solar is lagging.</td><td>Nothing to do: it waits longer, reloads after 8 errors in a row, and re-reads those accounts later.</td></tr>
 <tr><td><code>Direct Solar page still asks for SSO login</code> or <code>app menu step: …</code></td><td>The portal layout or the "My Applications → Yes" step changed.</td><td>Push the data (it includes <code>data\debug</code> screenshots) and tell Claude; the selectors need adjusting.</td></tr>
-<tr><td>Data isn't reaching GitHub</td><td>Installed without <code>-Push</code>, or git isn't signed in.</td><td>Run the manual push command (Start tab). If it asks for a GitHub sign-in, complete it with the AlphaReporting account. If it says rejected, run <code>git pull --rebase</code> then <code>git push</code>.</td></tr>
+<tr><td>Data isn't reaching GitHub</td><td>Installed without <code>-Push</code>, or git isn't signed in.</td><td>Open the "How do I know it has pushed?" card on the Start tab. Run <code>git status</code> then <code>git push</code> and follow the table there. If it asks for a GitHub sign-in, complete it with the AlphaReporting account. If it says rejected, run <code>git pull --rebase</code> then <code>git push</code>.</td></tr>
 <tr><td>An account keeps failing</td><td>After 3 tries it's written to <code>data\failed.txt</code> (often an account number that doesn't exist in Solar).</td><td>Send the file to Claude, or check those accounts in BO080 by hand.</td></tr>
 <tr><td><code>node</code>, <code>npm</code> or <code>playwright</code> not found / <code>Executable doesn't exist</code></td><td>Node.js or the browser helper isn't installed (or you need a new PowerShell window after installing).</td><td>Install Node.js LTS from nodejs.org, open a new PowerShell, then run <code>cd $HOME\Documents\solar-reader; npm install playwright; npx playwright install chromium</code>.</td></tr>
 <tr><td>You want the newest version</td><td>—</td><td>Stop it, then <code>git pull</code>, then start it again.</td></tr>

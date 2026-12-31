@@ -35,6 +35,13 @@ input[type=search]{width:100%;padding:9px 12px;border:1px solid var(--line);bord
 <nav role="tablist" id="tabs"></nav>
 <main>
 
+<section id="prog"><div class="card"><h2>Progress <span class="mute" id="pgen"></span></h2>
+<p class="mute" id="pnote"></p><div class="kpi" id="pk"></div>
+<h3>Accounts remaining over time</h3><div id="pc"></div></div>
+<div class="card"><h2>Hourly reports</h2>
+<table><thead><tr><th>Time (SAST)</th><th>Remaining</th><th>Done this run</th><th>Pace / hour</th><th>Est. finish</th><th>Status</th><th>Failed</th></tr></thead><tbody id="pr"></tbody></table>
+<p class="mute">A new row is added every hour by Claude. "Done this run" counts accounts read since the supervisor last started. Times are South Africa time. The estimate uses the pace of the last hour, so it moves when Solar speeds up or slows down.</p></div></section>
+
 <section id="how"><div class="card"><h2>What the runner does now</h2>
 <p>It runs on its own on the always-on Windows PC. It keeps the VPN connected, signs in to Solar, reads every payer's receipts through BO080, saves them, and when the list is finished starts again. Nobody needs to watch it.</p>
 <div class="flow">
@@ -131,13 +138,31 @@ input[type=search]{width:100%;padding:9px 12px;border:1px solid var(--line);bord
 
 </main>
 <script>
-const tabs=[['how','How it works'],['start','Start & send'],['fix','Fix it'],['files','Files']];
+const P={"generated":"31 Dec 2026 10:23","state":"RUNNING","cycle":1,"status_age_min":9,"remaining":1389,"list_total":2002,"done_run":613,"run_since":"08:25","pace_min":6.8,"pace_hour":409,"pace_run_hour":313,"eta":"13:46","eta_slow":"14:49","eta_hours":3.4,"failed":0,"vpn_clicks":1,"last_push":"10:14","push_age_min":9,"hist":[["08:41",1896],["08:56",1841],["09:43",1603],["09:59",1510],["10:14",1389]],"reports":[{"ts":1798705402,"t":"31 Dec 2026 10:23","remaining":1389,"done_run":613,"pace_hour":409,"eta":"13:46","state":"RUNNING","failed":0,"vpn":1}]};
+
+const tabs=[['prog','Progress'],['how','How it works'],['start','Start & send'],['fix','Fix it'],['files','Files']];
 const nav=document.getElementById('tabs');
 function show(id){tabs.forEach(([k])=>{document.getElementById(k).classList.toggle('on',k===id);});[...nav.children].forEach(b=>b.setAttribute('aria-selected',b.dataset.k===id));try{history.replaceState(null,'','#'+id)}catch(e){}}
 tabs.forEach(([k,l])=>{const b=document.createElement('button');b.textContent=l;b.dataset.k=k;b.setAttribute('role','tab');b.onclick=()=>show(k);nav.appendChild(b)});
 document.querySelectorAll('[data-c]').forEach(d=>{const t=d.textContent.trim();d.textContent=t;const b=document.createElement('button');b.textContent='Copy';b.onclick=async()=>{try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents(d.firstChild);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Select + Ctrl+C'}setTimeout(()=>b.textContent='Copy',2000)};d.appendChild(b)});
 document.getElementById('q').addEventListener('input',e=>{const v=e.target.value.toLowerCase();document.querySelectorAll('#ft tbody tr').forEach(r=>r.style.display=r.textContent.toLowerCase().includes(v)?'':'none')});
-const h=(location.hash||'').slice(1);show(tabs.some(([k])=>k===h)?h:'how');
+
+function fm(n){return n==null?'–':Number(n).toLocaleString('en-ZA')}
+(function(){if(typeof P==='undefined')return;
+document.getElementById('pgen').textContent='updated '+P.generated+' (SAST)';
+const bad=P.push_age_min!=null&&P.push_age_min>35;
+document.getElementById('pnote').innerHTML='State: <b>'+(P.state||'unknown')+'</b> · cycle '+fm(P.cycle)+' · runner started '+(P.run_since||'–')+' · last data push '+(P.last_push||'–')+(bad?' <span class="tag t-b">pushes look stuck</span>':' <span class="tag t-ok">pushing normally</span>');
+const k=[[fm(P.remaining),'accounts remaining'],[fm(P.done_run),'done this run'],[(P.pace_min!=null?P.pace_min:'–')+'/min','pace now ('+fm(P.pace_hour)+'/hour)'],[fm(P.pace_run_hour)+'/h','average since start'],[P.eta||'–','estimated finish'+(P.eta_hours?' (in ~'+P.eta_hours+' h)':'')],[fm(P.failed),'accounts that failed 3 times'],[fm(P.vpn_clicks),'automatic VPN reconnects']];
+document.getElementById('pk').innerHTML=k.map(x=>'<div><b>'+x[0]+'</b>'+x[1]+'</div>').join('');
+const h=P.hist||[];if(h.length>1){const W=900,H=200,m=34,mx=Math.max(...h.map(x=>x[1])),n=h.length;
+const X=i=>m+i*(W-m-8)/(n-1),Y=v=>8+(H-30)*(1-v/mx);
+let d=h.map((x,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(x[1]).toFixed(1)).join(' ');
+let lab=h.map((x,i)=>(i%Math.ceil(n/6)===0||i===n-1)?'<text x="'+X(i).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle" font-size="11" fill="currentColor" opacity=".65">'+x[0]+'</text>':'').join('');
+document.getElementById('pc').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Accounts remaining over time"><line x1="'+m+'" y1="'+Y(0)+'" x2="'+(W-8)+'" y2="'+Y(0)+'" stroke="currentColor" opacity=".2"/><text x="4" y="'+(Y(mx)+4)+'" font-size="11" fill="currentColor" opacity=".65">'+fm(mx)+'</text><path d="'+d+'" fill="none" stroke="var(--acc)" stroke-width="2.5"/>'+h.map((x,i)=>'<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(x[1]).toFixed(1)+'" r="2.6" fill="var(--acc)"/>').join('')+lab+'</svg>'}
+else document.getElementById('pc').textContent='Not enough data points yet.';
+document.getElementById('pr').innerHTML=(P.reports||[]).slice().reverse().map(r=>'<tr><td>'+r.t+'</td><td>'+fm(r.remaining)+'</td><td>'+fm(r.done_run)+'</td><td>'+fm(r.pace_hour)+'</td><td>'+(r.eta||'–')+'</td><td>'+(r.state||'')+'</td><td>'+fm(r.failed)+'</td></tr>').join('')||'<tr><td colspan="7">No reports yet.</td></tr>';
+})();
+const h=(location.hash||'').slice(1);show(tabs.some(([k])=>k===h)?h:'prog');
 </script>
 </body>
 </html>

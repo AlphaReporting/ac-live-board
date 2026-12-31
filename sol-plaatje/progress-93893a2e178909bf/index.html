@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Solar Runner – Progress</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#16202c;--mute:#5b6878;--line:#dde3ea;--acc:#0b5cab;--ok:#13795b;--warn:#b45309;--bad:#b42318;--code:#0f1b2a;--codeink:#d7e6f7}
+@media(prefers-color-scheme:dark){:root{--bg:#0e141b;--card:#161f29;--ink:#e6edf5;--mute:#9aa8b8;--line:#263341;--acc:#5aa7f0;--ok:#4cc9a0;--warn:#f0b35a;--bad:#ff8a7d;--code:#0a1017;--codeink:#cfe2f7}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
+header{padding:22px 20px 8px;max-width:980px;margin:auto}h1{margin:0;font-size:22px}header p{margin:4px 0 0;color:var(--mute)}
+nav{max-width:980px;margin:12px auto 0;padding:0 20px;display:flex;gap:6px;flex-wrap:wrap}
+nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:8px;font:inherit;cursor:pointer}
+nav button[aria-selected=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+main{max-width:980px;margin:14px auto 40px;padding:0 20px}section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+h2{font-size:17px;margin:0 0 8px}h3{font-size:15px;margin:14px 0 4px}p{margin:6px 0}.mute{color:var(--mute)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:8px 0}
+.step{flex:1 1 150px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg)}
+.step b{display:block;color:var(--acc);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.cmd{position:relative;background:var(--code);color:var(--codeink);border-radius:10px;padding:12px 78px 12px 14px;font:13px/1.5 Consolas,Menlo,monospace;white-space:pre-wrap;word-break:break-all;margin:8px 0}
+.cmd button{position:absolute;right:8px;top:8px;border:0;background:#2b4766;color:#fff;border-radius:6px;padding:5px 10px;font:12px system-ui;cursor:pointer}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 8px;border-top:1px solid var(--line);vertical-align:top}th{font-size:12px;text-transform:uppercase;color:var(--mute);border-top:0}
+code{font:13px Consolas,Menlo,monospace;background:var(--bg);padding:1px 5px;border-radius:5px}
+.tag{display:inline-block;font-size:12px;border-radius:99px;padding:1px 9px;border:1px solid}.t-ok{color:var(--ok)}.t-w{color:var(--warn)}.t-b{color:var(--bad)}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.kpi div{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg)}.kpi b{display:block;font-size:20px}
+input[type=search]{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;margin-bottom:8px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+section{display:block}
+</style></head><body>
+<header><h1>Solar Runner – Progress</h1><p>Hourly progress of the unattended payment reader. Contains no passwords.</p></header>
+<main>
+<section class="on" id="prog"><div class="card"><h2>Progress <span class="mute" id="pgen"></span></h2>
+<p class="mute" id="pnote">Loading…</p><div class="kpi" id="pk"></div>
+<h3>Accounts remaining over time</h3><div id="pc"></div></div>
+<div class="card"><h2>Hourly reports</h2>
+<table><thead><tr><th>Time (SAST)</th><th>Remaining</th><th>Done this run</th><th>Pace / hour</th><th>Est. finish</th><th>Status</th><th>Failed</th></tr></thead><tbody id="pr"></tbody></table>
+<p class="mute">A new row is added every hour. "Done this run" counts accounts read since the runner first started today. Times are South Africa time. The estimate uses the pace of the last hour, so it moves when Solar speeds up or slows down. This page refreshes itself every 5 minutes; the figures themselves update hourly.</p></div></section>
+</main>
+<script>
+function fm(n){return n==null?'–':Number(n).toLocaleString('en-ZA')}
+function draw(P){
+document.getElementById('pgen').textContent='updated '+P.generated+' (SAST)';
+const bad=P.push_age_min!=null&&P.push_age_min>35;
+document.getElementById('pnote').innerHTML='State: <b>'+(P.state||'unknown')+'</b> · cycle '+fm(P.cycle)+' · runner started '+(P.run_since||'–')+' · last data push '+(P.last_push||'–')+(bad?' <span class="tag t-b">pushes look stuck</span>':' <span class="tag t-ok">pushing normally</span>');
+const k=[[fm(P.remaining),'accounts remaining'],[fm(P.done_run),'done this run'],[(P.pace_min!=null?P.pace_min:'–')+'/min','pace now ('+fm(P.pace_hour)+'/hour)'],[fm(P.pace_run_hour)+'/h','average since start'],[P.eta||'–','estimated finish'+(P.eta_hours?' (in ~'+P.eta_hours+' h)':'')],[fm(P.failed),'accounts that failed 3 times'],[fm(P.vpn_clicks),'automatic VPN reconnects']];
+document.getElementById('pk').innerHTML=k.map(x=>'<div><b>'+x[0]+'</b>'+x[1]+'</div>').join('');
+const h=P.hist||[];if(h.length>1){const W=900,H=200,m=34,mx=Math.max(...h.map(x=>x[1])),n=h.length;
+const X=i=>m+i*(W-m-8)/(n-1),Y=v=>8+(H-30)*(1-v/mx);
+let d=h.map((x,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(x[1]).toFixed(1)).join(' ');
+let lab=h.map((x,i)=>(i%Math.ceil(n/6)===0||i===n-1)?'<text x="'+X(i).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle" font-size="11" fill="currentColor" opacity=".65">'+x[0]+'</text>':'').join('');
+document.getElementById('pc').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Accounts remaining over time"><line x1="'+m+'" y1="'+Y(0)+'" x2="'+(W-8)+'" y2="'+Y(0)+'" stroke="currentColor" opacity=".2"/><text x="4" y="'+(Y(mx)+4)+'" font-size="11" fill="currentColor" opacity=".65">'+fm(mx)+'</text><path d="'+d+'" fill="none" stroke="var(--acc)" stroke-width="2.5"/>'+h.map((x,i)=>'<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(x[1]).toFixed(1)+'" r="2.6" fill="var(--acc)"/>').join('')+lab+'</svg>'}
+else document.getElementById('pc').textContent='Not enough data points yet.';
+document.getElementById('pr').innerHTML=(P.reports||[]).slice().reverse().map(r=>'<tr><td>'+r.t+'</td><td>'+fm(r.remaining)+'</td><td>'+fm(r.done_run)+'</td><td>'+fm(r.pace_hour)+'</td><td>'+(r.eta||'–')+'</td><td>'+(r.state||'')+'</td><td>'+fm(r.failed)+'</td></tr>').join('')||'<tr><td colspan="7">No reports yet.</td></tr>';
+}
+function load(){fetch('progress.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(draw).catch(()=>{document.getElementById('pnote').textContent='Could not load the progress data. Try again in a minute.'})}
+load();setInterval(load,300000);
+</script></body></html>

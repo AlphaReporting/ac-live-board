@@ -117,9 +117,9 @@ details.note[open] summary{margin-bottom:2px}
 </script></div>
 <div class="card"><h2>More controls (same way: press, then Commit changes on GitHub)</h2>
 <details class="note"><summary>More info</summary><p class="mute">The runner on the PC picks these up within about 5 minutes. Each one runs once. If the runner is paused, these also start it again.</p></details>
-<p><a class="btn" id="crestart" target="_blank" rel="noopener">Restart the reader</a><br><span class="mute">Stops the reader and starts it again (use when it is running but stuck).</span></p>
-<p><a class="btn" id="cfresh" target="_blank" rel="noopener">Start a fresh full pass</a><br><span class="mute">Refills the queue with the whole list (2,390 accounts) and starts over. The accounts still waiting in the current queue are dropped (their finished reads are kept).</span></p>
-<p><a class="btn" id="cupdate" target="_blank" rel="noopener">Update the PC's code</a><br><span class="mute">The PC pulls the newest code from GitHub. If the supervisor itself changed, it restarts itself (about a minute).</span></p>
+<p><a class="btn" id="crestart" target="_blank" rel="noopener">Restart the reader</a> <details class="note" style="display:inline-block;margin-left:6px"><summary>What does this do?</summary><span class="mute">Stops the reader and starts it again (use when it is running but stuck).</span></details></p>
+<p><a class="btn" id="cfresh" target="_blank" rel="noopener">Start a fresh full pass</a> <details class="note" style="display:inline-block;margin-left:6px"><summary>What does this do?</summary><span class="mute">Refills the queue with the whole list (2,390 accounts) and starts over. The accounts still waiting in the current queue are dropped (their finished reads are kept).</span></details></p>
+<p><a class="btn" id="cupdate" target="_blank" rel="noopener">Update the PC's code</a> <details class="note" style="display:inline-block;margin-left:6px"><summary>What does this do?</summary><span class="mute">The PC pulls the newest code from GitHub. If the supervisor itself changed, it restarts itself (about a minute).</span></details></p>
 <h3>Run a job</h3>
 <details class="note"><summary>More info</summary><p class="mute">A job reads extra data for a list of accounts between the normal payment reads. Pick a job; leave the box empty to use its own test accounts, or paste account numbers (one per line or separated by commas).</p></details>
 <p><select id="jsel"></select></p>

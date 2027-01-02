@@ -54,6 +54,9 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
 a{color:var(--acc)}
 @media(max-width:560px){h1{font-size:21px}.card{padding:16px}main,header,nav{padding-left:12px;padding-right:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+details.note{margin:6px 0}details.note summary{cursor:pointer;color:var(--acc);font-size:13px;font-weight:600;list-style:none;display:inline-block}
+details.note summary::-webkit-details-marker{display:none}details.note summary::before{content:"ⓘ ";}
+details.note[open] summary{margin-bottom:2px}
 </style>
 </head>
 <body>
@@ -66,7 +69,7 @@ a{color:var(--acc)}
 <p class="mute" id="livenote"></p>
 <h3>Last lines of the PC's log</h3><pre id="livelog" style="white-space:pre-wrap;font-size:12px;margin:0"></pre>
 <h3>VPN failure screenshot</h3>
-<p class="mute">When the VPN will not connect, the PC can save a picture of the FortiClient window (only that window) to your private GitHub repo, so you can read the actual error from your phone. Off by default.</p>
+<details class="note"><summary>More info</summary><p class="mute">When the VPN will not connect, the PC can save a picture of the FortiClient window (only that window) to your private GitHub repo, so you can read the actual error from your phone. Off by default.</p></details>
 <p><a class="btn" id="shoton" target="_blank" rel="noopener">Turn screenshots ON</a> <a class="btn" id="shotoff" target="_blank" rel="noopener">Turn screenshots OFF</a> <a class="btn" id="shotview" target="_blank" rel="noopener">View latest screenshot</a></p>
 <p class="mute" id="shotnote"></p></div>
 <div class="card"><h2>Progress <span class="mute" id="pgen"></span></h2>
@@ -74,7 +77,7 @@ a{color:var(--acc)}
 <h3>Accounts remaining over time</h3><div id="pc"></div></div>
 <div class="card"><h2>Hourly reports</h2>
 <table><thead><tr><th>Time (SAST)</th><th>Remaining</th><th>Done this run</th><th>Pace / hour</th><th>Est. finish</th><th>Status</th><th>Failed</th></tr></thead><tbody id="pr"></tbody></table>
-<p class="mute">A new row is added every hour by Claude. "Done this run" counts accounts read since the supervisor last started. Times are South Africa time. The estimate uses the pace of the last hour, so it moves when Solar speeds up or slows down.</p></div></section>
+<details class="note"><summary>More info</summary><p class="mute">A new row is added every hour by Claude. "Done this run" counts accounts read since the supervisor last started. Times are South Africa time. The estimate uses the pace of the last hour, so it moves when Solar speeds up or slows down.</p></details></div></section>
 
 <section id="how"><div class="card"><h2>What the runner does now</h2>
 <p>It runs on its own on the always-on Windows PC. It keeps the VPN connected, signs in to Solar, reads every payer's receipts through BO080, saves them, and when the list is finished starts again. Nobody needs to watch it.</p>
@@ -88,10 +91,10 @@ a{color:var(--acc)}
 </div></div>
 <div class="card"><h2>Key numbers</h2>
 <div class="kpi"><div><b>2,390</b>payers in the full list</div><div><b>~6/min</b>normal pace</div><div><b>~7 h</b>for one full cycle</div><div><b>15 min</b>between pushes to GitHub</div><div><b>30 s</b>Solar / VPN check</div></div>
-<p class="mute">The pace drops to 2–3 a minute when Solar is slow. That is normal.</p></div>
+<details class="note"><summary>More info</summary><p class="mute">The pace drops to 2–3 a minute when Solar is slow. That is normal.</p></details></div>
 <div class="card"><h2>What it needs from you</h2>
 <p>① The PC stays <b>on and signed in to Windows</b> (screen may turn off). ② <b>Do not lock it</b> (Win+L) or let it sleep: the VPN click needs an unlocked session. ③ FortiClient installed with <b>Save Password</b> ticked. ④ If your VPN ever asks for a code or token, enter it yourself: the script can't.</p>
-<p class="mute">Auto Connect and Always Up aren't available on the free FortiClient, so the script's click on Connect is the only automatic VPN reconnect.</p></div>
+<details class="note"><summary>More info</summary><p class="mute">Auto Connect and Always Up aren't available on the free FortiClient, so the script's click on Connect is the only automatic VPN reconnect.</p></details></div>
 <div class="card"><h2>Safety built in</h2>
 <p>It only reads; it never changes anything in Solar. If the portal refuses the sign-in twice in a row it <b>stops for 30 minutes</b> instead of retrying, so the account is not locked. The Solar sign-in is never in the repo or on GitHub.</p></div></section>
 
@@ -99,7 +102,7 @@ a{color:var(--acc)}
 <p>Press a button. GitHub opens a page with the instruction already filled in &mdash; just press the green <b>Commit changes</b> button (you must be signed in to GitHub). Within about 5 minutes the runner on your PC reads it and stops (or starts) itself. It is a pause: the runner program stays alive but idle.</p>
 <p><a class="btn" id="bstop" target="_blank" rel="noopener">Stop runner</a> &nbsp; <a class="btn" id="bstart" target="_blank" rel="noopener">Start runner</a></p>
 <p class="mute" id="cstate"></p>
-<p class="mute">Needs the updated <code>supervisor.ps1</code> on the PC (pull once, then restart the task). If the scheduled task is disabled, enable it once: <code>Enable-ScheduledTask -TaskName SolarReader; Start-ScheduledTask -TaskName SolarReader</code>. It will start paused until you press Start. You can check the current state in the Progress tab.</p>
+<details class="note"><summary>More info</summary><p class="mute">Needs the updated <code>supervisor.ps1</code> on the PC (pull once, then restart the task). If the scheduled task is disabled, enable it once: <code>Enable-ScheduledTask -TaskName SolarReader; Start-ScheduledTask -TaskName SolarReader</code>. It will start paused until you press Start. You can check the current state in the Progress tab.</p></details>
 <script>
 (function(){
  var base='https://github.com/AlphaReporting/solar-reader/new/main/control';
@@ -113,16 +116,16 @@ a{color:var(--acc)}
 })();
 </script></div>
 <div class="card"><h2>More controls (same way: press, then Commit changes on GitHub)</h2>
-<p class="mute">The runner on the PC picks these up within about 5 minutes. Each one runs once. If the runner is paused, these also start it again.</p>
+<details class="note"><summary>More info</summary><p class="mute">The runner on the PC picks these up within about 5 minutes. Each one runs once. If the runner is paused, these also start it again.</p></details>
 <p><a class="btn" id="crestart" target="_blank" rel="noopener">Restart the reader</a><br><span class="mute">Stops the reader and starts it again (use when it is running but stuck).</span></p>
 <p><a class="btn" id="cfresh" target="_blank" rel="noopener">Start a fresh full pass</a><br><span class="mute">Refills the queue with the whole list (2,390 accounts) and starts over. The accounts still waiting in the current queue are dropped (their finished reads are kept).</span></p>
 <p><a class="btn" id="cupdate" target="_blank" rel="noopener">Update the PC's code</a><br><span class="mute">The PC pulls the newest code from GitHub. If the supervisor itself changed, it restarts itself (about a minute).</span></p>
 <h3>Run a job</h3>
-<p class="mute">A job reads extra data for a list of accounts between the normal payment reads. Pick a job; leave the box empty to use its own test accounts, or paste account numbers (one per line or separated by commas).</p>
+<details class="note"><summary>More info</summary><p class="mute">A job reads extra data for a list of accounts between the normal payment reads. Pick a job; leave the box empty to use its own test accounts, or paste account numbers (one per line or separated by commas).</p></details>
 <p><select id="jsel"></select></p>
 <p><textarea id="jacc" rows="3" style="width:100%;max-width:420px" placeholder="optional: account numbers"></textarea></p>
 <p><a class="btn" id="cjob" target="_blank" rel="noopener">Run this job</a></p>
-<p class="mute">The balance-read and meter-read jobs will appear here once the probes have shown the screens. The job results are saved on the PC and pushed to GitHub with the normal data.</p>
+<details class="note"><summary>More info</summary><p class="mute">The balance-read and meter-read jobs will appear here once the probes have shown the screens. The job results are saved on the PC and pushed to GitHub with the normal data.</p></details>
 <script>
 (function(){
  var base='https://github.com/AlphaReporting/solar-reader/new/main/control';
@@ -167,7 +170,7 @@ a{color:var(--acc)}
 <div class="card"><h2>Send the data to Claude</h2>
 <p>If it was installed with <code>-Push</code> this happens by itself every 15 minutes: just tell Claude "pushed" (or ask Claude to collect). To push right now:</p>
 <div class="cmd" data-c>git add data; git -c user.name=reader -c user.email=reader@users.noreply.github.com commit -m progress; git pull --rebase; git push</div>
-<p class="mute">Without <code>-Push</code> the data stays in <code>data\results.ndjson</code> on the PC; the command above sends it manually.</p></div>
+<details class="note"><summary>More info</summary><p class="mute">Without <code>-Push</code> the data stays in <code>data\results.ndjson</code> on the PC; the command above sends it manually.</p></details></div>
 <div class="card"><h2>How do I know it has pushed?</h2>
 <p>With <code>-Push</code> the data is pushed about every 15 minutes, and again whenever the reader stops. Each push is a commit called <code>data</code> plus a time. Check either way:</p>
 <p><b>1. On GitHub:</b> open <code>github.com/AlphaReporting/solar-reader/commits/main</code>. The newest "data" commit should be less than 20 minutes old.</p>
@@ -181,7 +184,7 @@ a{color:var(--acc)}
 <tr><td>A GitHub sign-in window or "could not read Username"</td><td>Sign in with the AlphaReporting account once, then run <code>git push</code> again. Windows remembers it.</td></tr>
 <tr><td><code>rejected</code> or <code>non-fast-forward</code></td><td><code>git pull --rebase</code>, then <code>git push</code>.</td></tr>
 <tr><td><code>You have unstaged changes</code> / merge conflict on <code>data</code></td><td>Send Claude a screenshot. Don't delete the data folder.</td></tr></tbody></table>
-<p class="mute">Even if pushing is stuck, nothing is lost: every receipt is also in <code>data\results.ndjson</code> on the PC.</p></div>
+<details class="note"><summary>More info</summary><p class="mute">Even if pushing is stuck, nothing is lost: every receipt is also in <code>data\results.ndjson</code> on the PC.</p></details></div>
 <div class="card"><h2>First-time setup (only once)</h2>
 <div class="cmd" data-c>cd $HOME\Documents; git clone https://github.com/AlphaReporting/solar-reader; cd solar-reader; Set-ExecutionPolicy -Scope Process Bypass; .\install.ps1 -Push</div>
 <p>It asks for the Solar portal username and password once and saves them encrypted for this Windows user. Then test the VPN click with the VPN disconnected: <code>powershell -File vpn-connect.ps1</code>.</p></div></section>

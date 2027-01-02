@@ -99,7 +99,7 @@ details.note[open] summary{margin-bottom:2px}
 <p>It only reads; it never changes anything in Solar. If the portal refuses the sign-in twice in a row it <b>stops for 30 minutes</b> instead of retrying, so the account is not locked. The Solar sign-in is never in the repo or on GitHub.</p></div></section>
 
 <section id="start"><div class="card"><h2>Stop / start the runner from here</h2>
-<p>Press a button. GitHub opens a page with the instruction already filled in &mdash; just press the green <b>Commit changes</b> button (you must be signed in to GitHub). Within about 5 minutes the runner on your PC reads it and stops (or starts) itself. It is a pause: the runner program stays alive but idle.</p>
+<p>Press a button, then press <b>Commit changes</b> on the GitHub page that opens.</p><details class="note"><summary>More info</summary><span class="mute">You must be signed in to GitHub. Within about 5 minutes the runner on your PC reads the instruction and stops (or starts) itself. It is a pause: the runner program stays alive but idle.</span></details>
 <p><a class="btn" id="bstop" target="_blank" rel="noopener">Stop runner</a> &nbsp; <a class="btn" id="bstart" target="_blank" rel="noopener">Start runner</a></p>
 <p class="mute" id="cstate"></p>
 <details class="note"><summary>More info</summary><p class="mute">Needs the updated <code>supervisor.ps1</code> on the PC (pull once, then restart the task). If the scheduled task is disabled, enable it once: <code>Enable-ScheduledTask -TaskName SolarReader; Start-ScheduledTask -TaskName SolarReader</code>. It will start paused until you press Start. You can check the current state in the Progress tab.</p></details>

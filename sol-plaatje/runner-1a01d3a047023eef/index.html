@@ -37,24 +37,7 @@ input[type=search]{width:100%;padding:9px 12px;border:1px solid var(--line);bord
 <nav role="tablist" id="tabs"></nav>
 <main>
 
-<section id="prog"><div class="card"><h2>Stop / start the runner from here</h2>
-<p>Press a button. GitHub opens a page with the instruction already filled in &mdash; just press the green <b>Commit changes</b> button (you must be signed in to GitHub). Within about 5 minutes the runner on your PC reads it and stops (or starts) itself. It is a pause: the runner program stays alive but idle.</p>
-<p><a class="btn" id="bstop" target="_blank" rel="noopener">Stop runner</a> &nbsp; <a class="btn" id="bstart" target="_blank" rel="noopener">Start runner</a></p>
-<p class="mute" id="cstate"></p>
-<p class="mute">Needs the updated <code>supervisor.ps1</code> on the PC (pull once, then restart the task). If the scheduled task is disabled, enable it once: <code>Enable-ScheduledTask -TaskName SolarReader; Start-ScheduledTask -TaskName SolarReader</code>. It will start paused until you press Start. You can check the current state in the Progress card above.</p>
-<script>
-(function(){
- var base='https://github.com/AlphaReporting/solar-reader/new/main/control';
- function link(st){var d=new Date(),z=function(n){return String(n).padStart(2,'0')};
-  var ts=d.getUTCFullYear()+z(d.getUTCMonth()+1)+z(d.getUTCDate())+'-'+z(d.getUTCHours())+z(d.getUTCMinutes())+z(d.getUTCSeconds());
-  return base+'?filename='+ts+'-'+st+'.json&value='+encodeURIComponent('{"state":"'+st+'"}')+'&message='+encodeURIComponent('Control: '+st+' runner');}
- ['stop','start'].forEach(function(k){var a=document.getElementById('b'+k);a.onmouseenter=a.onfocus=a.onclick=function(){a.href=link(k==='start'?'run':'stop');};a.href=link(k==='start'?'run':'stop');});
- window.addEventListener('load',function(){
- try{var P2=window.P||null;if(typeof P!=='undefined'&&P.paused){document.getElementById('cstate').innerHTML='<b>Current state: PAUSED</b> (as of '+P.generated+')';}else if(typeof P!=='undefined'){document.getElementById('cstate').textContent='Current state: running or unknown (as of '+P.generated+')';}}catch(e){}
- });
-})();
-</script></div>
-<div class="card"><h2>Progress <span class="mute" id="pgen"></span></h2>
+<section id="prog"><div class="card"><h2>Progress <span class="mute" id="pgen"></span></h2>
 <p class="mute" id="pnote"></p><div class="kpi" id="pk"></div>
 <h3>Accounts remaining over time</h3><div id="pc"></div></div>
 <div class="card"><h2>Hourly reports</h2>
@@ -80,7 +63,24 @@ input[type=search]{width:100%;padding:9px 12px;border:1px solid var(--line);bord
 <div class="card"><h2>Safety built in</h2>
 <p>It only reads; it never changes anything in Solar. If the portal refuses the sign-in twice in a row it <b>stops for 30 minutes</b> instead of retrying, so the account is not locked. The Solar sign-in is never in the repo or on GitHub.</p></div></section>
 
-<section id="start"><div class="card"><h2>Check it (one minute)</h2>
+<section id="start"><div class="card"><h2>Stop / start the runner from here</h2>
+<p>Press a button. GitHub opens a page with the instruction already filled in &mdash; just press the green <b>Commit changes</b> button (you must be signed in to GitHub). Within about 5 minutes the runner on your PC reads it and stops (or starts) itself. It is a pause: the runner program stays alive but idle.</p>
+<p><a class="btn" id="bstop" target="_blank" rel="noopener">Stop runner</a> &nbsp; <a class="btn" id="bstart" target="_blank" rel="noopener">Start runner</a></p>
+<p class="mute" id="cstate"></p>
+<p class="mute">Needs the updated <code>supervisor.ps1</code> on the PC (pull once, then restart the task). If the scheduled task is disabled, enable it once: <code>Enable-ScheduledTask -TaskName SolarReader; Start-ScheduledTask -TaskName SolarReader</code>. It will start paused until you press Start. You can check the current state in the Progress tab.</p>
+<script>
+(function(){
+ var base='https://github.com/AlphaReporting/solar-reader/new/main/control';
+ function link(st){var d=new Date(),z=function(n){return String(n).padStart(2,'0')};
+  var ts=d.getUTCFullYear()+z(d.getUTCMonth()+1)+z(d.getUTCDate())+'-'+z(d.getUTCHours())+z(d.getUTCMinutes())+z(d.getUTCSeconds());
+  return base+'?filename='+ts+'-'+st+'.json&value='+encodeURIComponent('{"state":"'+st+'"}')+'&message='+encodeURIComponent('Control: '+st+' runner');}
+ ['stop','start'].forEach(function(k){var a=document.getElementById('b'+k);a.onmouseenter=a.onfocus=a.onclick=function(){a.href=link(k==='start'?'run':'stop');};a.href=link(k==='start'?'run':'stop');});
+ window.addEventListener('load',function(){
+ try{var P2=window.P||null;if(typeof P!=='undefined'&&P.paused){document.getElementById('cstate').innerHTML='<b>Current state: PAUSED</b> (as of '+P.generated+')';}else if(typeof P!=='undefined'){document.getElementById('cstate').textContent='Current state: running or unknown (as of '+P.generated+')';}}catch(e){}
+ });
+})();
+</script></div>
+<div class="card"><h2>Check it (one minute)</h2>
 <p>Open PowerShell in the <code>solar-reader</code> folder (File Explorer → open the folder → click the address bar → type <code>powershell</code> → Enter) and run:</p>
 <div class="cmd" data-c>Get-Content data\status.json; Get-Content data\supervisor.log -Tail 15</div>
 <table><thead><tr><th>Look at</th><th>Healthy</th><th>Not healthy</th></tr></thead><tbody>

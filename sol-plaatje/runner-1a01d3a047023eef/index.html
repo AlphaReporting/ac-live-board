@@ -101,7 +101,7 @@ input[type=search]{width:100%;padding:9px 12px;border:1px solid var(--line);bord
  bind('crestart',function(){return link('restart',{cmd:'restart'})});
  bind('cfresh',function(){return link('fresh-pass',{cmd:'fresh-pass'})});
  bind('cupdate',function(){return link('update',{cmd:'update'})});
- var JOBS=[{label:'Non-payers: read every payment row (4,082 accounts, about 1 to 2 days of reading time shared with the main pass)',reader:'jobs/payments_all.js',chunk:200,queue_file:'data/nonpayers_queue.json'},
+ var JOBS=[{label:'Non-payers: read every payment row (4,082 accounts; at 5 to 10 accounts a minute that is 7 to 14 hours of reading, shared with the main pass)',reader:'jobs/payments_all.js',chunk:200,queue_file:'data/nonpayers_queue.json'},
  {label:'Meter probe (3 test accounts, photographs the meter screen)',reader:'jobs/probe_meters.js',chunk:3,queue:['62282028245','41688107779','100342109348']},
  {label:'Age A probe (3 test accounts, photographs the balance screen)',reader:'jobs/probe_agea2.js',chunk:3,queue:['62282028245','41688107779','100342109348']}];
  var sel=document.getElementById('jsel');JOBS.forEach(function(j,i){var o=document.createElement('option');o.value=i;o.textContent=j.label;sel.appendChild(o);});

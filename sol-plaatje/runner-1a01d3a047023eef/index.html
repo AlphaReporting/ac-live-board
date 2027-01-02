@@ -80,6 +80,33 @@ input[type=search]{width:100%;padding:9px 12px;border:1px solid var(--line);bord
  });
 })();
 </script></div>
+<div class="card"><h2>More controls (same way: press, then Commit changes on GitHub)</h2>
+<p class="mute">The runner on the PC picks these up within about 5 minutes. Each one runs once. If the runner is paused, these also start it again.</p>
+<p><a class="btn" id="crestart" target="_blank" rel="noopener">Restart the reader</a><br><span class="mute">Stops the reader and starts it again (use when it is running but stuck).</span></p>
+<p><a class="btn" id="cfresh" target="_blank" rel="noopener">Start a fresh full pass</a><br><span class="mute">Refills the queue with the whole list (2,390 accounts) and starts over. The accounts still waiting in the current queue are dropped (their finished reads are kept).</span></p>
+<p><a class="btn" id="cupdate" target="_blank" rel="noopener">Update the PC's code</a><br><span class="mute">The PC pulls the newest code from GitHub. If the supervisor itself changed, it restarts itself (about a minute).</span></p>
+<h3>Run a job</h3>
+<p class="mute">A job reads extra data for a list of accounts between the normal payment reads. Pick a job; leave the box empty to use its own test accounts, or paste account numbers (one per line or separated by commas).</p>
+<p><select id="jsel"></select></p>
+<p><textarea id="jacc" rows="3" style="width:100%;max-width:420px" placeholder="optional: account numbers"></textarea></p>
+<p><a class="btn" id="cjob" target="_blank" rel="noopener">Run this job</a></p>
+<p class="mute">The balance-read job will appear in the list once it is built. The job results are saved on the PC and pushed to GitHub with the normal data.</p>
+<script>
+(function(){
+ var base='https://github.com/AlphaReporting/solar-reader/new/main/control';
+ function z(n){return String(n).padStart(2,'0')}
+ function ts(){var d=new Date();return d.getUTCFullYear()+z(d.getUTCMonth()+1)+z(d.getUTCDate())+'-'+z(d.getUTCHours())+z(d.getUTCMinutes())+z(d.getUTCSeconds())}
+ function link(name,obj){var t=ts();obj.state='run';return base+'?filename='+t+'-'+name+'.json&value='+encodeURIComponent(JSON.stringify(obj))+'&message='+encodeURIComponent('Control: '+name);}
+ function bind(id,fn){var a=document.getElementById(id);var f=function(){a.href=fn();};a.onmouseenter=a.onfocus=a.onclick=f;f();}
+ bind('crestart',function(){return link('restart',{cmd:'restart'})});
+ bind('cfresh',function(){return link('fresh-pass',{cmd:'fresh-pass'})});
+ bind('cupdate',function(){return link('update',{cmd:'update'})});
+ var JOBS=[{label:'Age A probe (3 test accounts, photographs the balance screen)',reader:'jobs/probe_agea2.js',chunk:3,queue:['62282028245','41688107779','100342109348']}];
+ var sel=document.getElementById('jsel');JOBS.forEach(function(j,i){var o=document.createElement('option');o.value=i;o.textContent=j.label;sel.appendChild(o);});
+ bind('cjob',function(){var j=JOBS[+sel.value];var raw=document.getElementById('jacc').value;var acc=raw.split(/[\s,;]+/).filter(Boolean).filter(function(x){return /^[A-Za-z0-9]{1,30}$/.test(x)});
+  var q=acc.length?acc:j.queue;return link('job',{cmd:'job',job:{id:'web-'+ts(),reader:j.reader,chunk:j.chunk,queue:q}});});
+})();
+</script></div>
 <div class="card"><h2>Check it (one minute)</h2>
 <p>Open PowerShell in the <code>solar-reader</code> folder (File Explorer → open the folder → click the address bar → type <code>powershell</code> → Enter) and run:</p>
 <div class="cmd" data-c>Get-Content data\status.json; Get-Content data\supervisor.log -Tail 15</div>

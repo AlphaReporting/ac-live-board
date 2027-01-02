@@ -76,7 +76,7 @@ input[type=search]{width:100%;padding:9px 12px;border:1px solid var(--line);bord
   return base+'?filename='+ts+'-'+st+'.json&value='+encodeURIComponent('{"state":"'+st+'"}')+'&message='+encodeURIComponent('Control: '+st+' runner');}
  ['stop','start'].forEach(function(k){var a=document.getElementById('b'+k);a.onmouseenter=a.onfocus=a.onclick=function(){a.href=link(k==='start'?'run':'stop');};a.href=link(k==='start'?'run':'stop');});
  window.addEventListener('load',function(){
- try{var P2=window.P||null;if(typeof P!=='undefined'&&P.paused){document.getElementById('cstate').innerHTML='<b>Current state: PAUSED</b> (as of '+P.generated+')';}else if(typeof P!=='undefined'){document.getElementById('cstate').textContent='Current state: running or unknown (as of '+P.generated+')';}}catch(e){}
+ try{var P2=window.P||null;if(typeof P!=='undefined'&&P.paused){document.getElementById('cstate').innerHTML='<b>Current state: PAUSED</b>'+(P.paused_reason&&P.paused_reason!=='control panel'?' by the lockout guard ('+P.paused_reason+'). Press Start runner once the VPN or password is fixed.':'')+' (as of '+P.generated+')';}else if(typeof P!=='undefined'){document.getElementById('cstate').textContent='Current state: running or unknown (as of '+P.generated+')';}}catch(e){}
  });
 })();
 </script></div>

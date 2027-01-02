@@ -90,7 +90,7 @@ input[type=search]{width:100%;padding:9px 12px;border:1px solid var(--line);bord
 <p><select id="jsel"></select></p>
 <p><textarea id="jacc" rows="3" style="width:100%;max-width:420px" placeholder="optional: account numbers"></textarea></p>
 <p><a class="btn" id="cjob" target="_blank" rel="noopener">Run this job</a></p>
-<p class="mute">The balance-read job will appear in the list once it is built. The job results are saved on the PC and pushed to GitHub with the normal data.</p>
+<p class="mute">The balance-read and meter-read jobs will appear here once the probes have shown the screens. The job results are saved on the PC and pushed to GitHub with the normal data.</p>
 <script>
 (function(){
  var base='https://github.com/AlphaReporting/solar-reader/new/main/control';
@@ -101,10 +101,12 @@ input[type=search]{width:100%;padding:9px 12px;border:1px solid var(--line);bord
  bind('crestart',function(){return link('restart',{cmd:'restart'})});
  bind('cfresh',function(){return link('fresh-pass',{cmd:'fresh-pass'})});
  bind('cupdate',function(){return link('update',{cmd:'update'})});
- var JOBS=[{label:'Age A probe (3 test accounts, photographs the balance screen)',reader:'jobs/probe_agea2.js',chunk:3,queue:['62282028245','41688107779','100342109348']}];
+ var JOBS=[{label:'Non-payers: read every payment row (4,082 accounts, about 1 to 2 days of reading time shared with the main pass)',reader:'jobs/payments_all.js',chunk:200,queue_file:'data/nonpayers_queue.json'},
+ {label:'Meter probe (3 test accounts, photographs the meter screen)',reader:'jobs/probe_meters.js',chunk:3,queue:['62282028245','41688107779','100342109348']},
+ {label:'Age A probe (3 test accounts, photographs the balance screen)',reader:'jobs/probe_agea2.js',chunk:3,queue:['62282028245','41688107779','100342109348']}];
  var sel=document.getElementById('jsel');JOBS.forEach(function(j,i){var o=document.createElement('option');o.value=i;o.textContent=j.label;sel.appendChild(o);});
  bind('cjob',function(){var j=JOBS[+sel.value];var raw=document.getElementById('jacc').value;var acc=raw.split(/[\s,;]+/).filter(Boolean).filter(function(x){return /^[A-Za-z0-9]{1,30}$/.test(x)});
-  var q=acc.length?acc:j.queue;return link('job',{cmd:'job',job:{id:'web-'+ts(),reader:j.reader,chunk:j.chunk,queue:q}});});
+  var jb={id:'web-'+ts(),reader:j.reader,chunk:j.chunk};if(acc.length){jb.queue=acc}else if(j.queue_file){jb.queue_file=j.queue_file}else{jb.queue=j.queue}return link('job',{cmd:'job',job:jb});});
 })();
 </script></div>
 <div class="card"><h2>Check it (one minute)</h2>

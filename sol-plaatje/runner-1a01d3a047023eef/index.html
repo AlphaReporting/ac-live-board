@@ -80,7 +80,7 @@ details.note[open] summary{margin-bottom:2px}
 <details class="note"><summary>More info</summary><p class="mute">A new row is added every hour by Claude. "Done this run" counts accounts read since the supervisor last started. Times are South Africa time. The estimate uses the pace of the last hour, so it moves when Solar speeds up or slows down.</p></details></div></section>
 
 <section id="how"><div class="card"><h2>What the runner does now</h2>
-<p>It runs on its own on the always-on Windows PC. It keeps the VPN connected, signs in to Solar, reads every payer's receipts through BO080, saves them, and when the list is finished starts again. Nobody needs to watch it.</p>
+<details class="note"><summary>What does it do?</summary><span class="mute">It runs on its own on the always-on Windows PC. It keeps the VPN connected, signs in to Solar, reads every payer's receipts through BO080, saves them, and when the list is finished starts again. Nobody needs to watch it.</span></details>
 <div class="flow">
 <div class="step"><b>1 Supervisor</b>A Windows scheduled task (<code>SolarReader</code>) that starts when you sign in to Windows. Checks Solar every 30 seconds.</div>
 <div class="step"><b>2 VPN</b>If Solar can't be reached it clicks <i>Connect</i> in FortiClient (FortiClient uses its own saved VPN password).</div>
@@ -93,10 +93,10 @@ details.note[open] summary{margin-bottom:2px}
 <div class="kpi"><div><b>2,390</b>payers in the full list</div><div><b>~6/min</b>normal pace</div><div><b>~7 h</b>for one full cycle</div><div><b>15 min</b>between pushes to GitHub</div><div><b>30 s</b>Solar / VPN check</div></div>
 <details class="note"><summary>More info</summary><p class="mute">The pace drops to 2–3 a minute when Solar is slow. That is normal.</p></details></div>
 <div class="card"><h2>What it needs from you</h2>
-<p>① The PC stays <b>on and signed in to Windows</b> (screen may turn off). ② <b>Do not lock it</b> (Win+L) or let it sleep: the VPN click needs an unlocked session. ③ FortiClient installed with <b>Save Password</b> ticked. ④ If your VPN ever asks for a code or token, enter it yourself: the script can't.</p>
+<details class="note"><summary>What does it need from me?</summary><span class="mute">① The PC stays <b>on and signed in to Windows</b> (screen may turn off). ② <b>Do not lock it</b> (Win+L) or let it sleep: the VPN click needs an unlocked session. ③ FortiClient installed with <b>Save Password</b> ticked. ④ If your VPN ever asks for a code or token, enter it yourself: the script can't.</span></details>
 <details class="note"><summary>More info</summary><p class="mute">Auto Connect and Always Up aren't available on the free FortiClient, so the script's click on Connect is the only automatic VPN reconnect.</p></details></div>
 <div class="card"><h2>Safety built in</h2>
-<p>It only reads; it never changes anything in Solar. If the portal refuses the sign-in twice in a row it <b>stops for 30 minutes</b> instead of retrying, so the account is not locked. The Solar sign-in is never in the repo or on GitHub.</p></div></section>
+<details class="note"><summary>What safety is built in?</summary><span class="mute">It only reads; it never changes anything in Solar. If the portal refuses the sign-in twice in a row it <b>stops for 30 minutes</b> instead of retrying, so the account is not locked. The Solar sign-in is never in the repo or on GitHub.</span></details></div></section>
 
 <section id="start"><div class="card"><h2>Stop / start the runner from here</h2>
 <details class="note"><summary>How does this work?</summary><span class="mute">Press a button. GitHub opens a page with the instruction already filled in &mdash; just press the green <b>Commit changes</b> button (you must be signed in to GitHub). Within about 5 minutes the runner on your PC reads it and stops (or starts) itself. It is a pause: the runner program stays alive but idle.</span></details>
@@ -145,7 +145,7 @@ details.note[open] summary{margin-bottom:2px}
 })();
 </script></div>
 <div class="card"><h2>Check it (one minute)</h2>
-<p>Open PowerShell in the <code>solar-reader</code> folder (File Explorer → open the folder → click the address bar → type <code>powershell</code> → Enter) and run:</p>
+<details class="note"><summary>How do I open PowerShell?</summary><span class="mute">Open PowerShell in the <code>solar-reader</code> folder (File Explorer → open the folder → click the address bar → type <code>powershell</code> → Enter) and run:</span></details>
 <div class="cmd" data-c>Get-Content data\status.json; Get-Content data\supervisor.log -Tail 15</div>
 <table><thead><tr><th>Look at</th><th>Healthy</th><th>Not healthy</th></tr></thead><tbody>
 <tr><td><code>t</code> (UTC, South Africa is +2 h)</td><td>within the last 2 minutes</td><td>older than 10 minutes: see "Nothing is moving" in Fix it</td></tr>
@@ -168,11 +168,11 @@ details.note[open] summary{margin-bottom:2px}
 <p><b>Start a fresh full pass now</b>:</p>
 <div class="cmd" data-c>Stop-ScheduledTask -TaskName SolarReader; Get-Process node -ErrorAction SilentlyContinue | Stop-Process; Copy-Item data\master_list.json data\queue.json -Force; Start-ScheduledTask -TaskName SolarReader</div></div>
 <div class="card"><h2>Send the data to Claude</h2>
-<p>If it was installed with <code>-Push</code> this happens by itself every 15 minutes: just tell Claude "pushed" (or ask Claude to collect). To push right now:</p>
+<details class="note"><summary>When does this happen?</summary><span class="mute">If it was installed with <code>-Push</code> this happens by itself every 15 minutes: just tell Claude "pushed" (or ask Claude to collect). To push right now:</span></details>
 <div class="cmd" data-c>git add data; git -c user.name=reader -c user.email=reader@users.noreply.github.com commit -m progress; git pull --rebase; git push</div>
 <details class="note"><summary>More info</summary><p class="mute">Without <code>-Push</code> the data stays in <code>data\results.ndjson</code> on the PC; the command above sends it manually.</p></details></div>
 <div class="card"><h2>How do I know it has pushed?</h2>
-<p>With <code>-Push</code> the data is pushed about every 15 minutes, and again whenever the reader stops. Each push is a commit called <code>data</code> plus a time. Check either way:</p>
+<details class="note"><summary>How does it push?</summary><span class="mute">With <code>-Push</code> the data is pushed about every 15 minutes, and again whenever the reader stops. Each push is a commit called <code>data</code> plus a time. Check either way:</span></details>
 <p><b>1. On GitHub:</b> open <code>github.com/AlphaReporting/solar-reader/commits/main</code>. The newest "data" commit should be less than 20 minutes old.</p>
 <p><b>2. On the PC:</b></p>
 <div class="cmd" data-c>git log -3 --format="%h %ci %s"</div>
@@ -187,7 +187,7 @@ details.note[open] summary{margin-bottom:2px}
 <details class="note"><summary>More info</summary><p class="mute">Even if pushing is stuck, nothing is lost: every receipt is also in <code>data\results.ndjson</code> on the PC.</p></details></div>
 <div class="card"><h2>First-time setup (only once)</h2>
 <div class="cmd" data-c>cd $HOME\Documents; git clone https://github.com/AlphaReporting/solar-reader; cd solar-reader; Set-ExecutionPolicy -Scope Process Bypass; .\install.ps1 -Push</div>
-<p>It asks for the Solar portal username and password once and saves them encrypted for this Windows user. Then test the VPN click with the VPN disconnected: <code>powershell -File vpn-connect.ps1</code>.</p></div></section>
+<details class="note"><summary>What happens at setup?</summary><span class="mute">It asks for the Solar portal username and password once and saves them encrypted for this Windows user. Then test the VPN click with the VPN disconnected: <code>powershell -File vpn-connect.ps1</code>.</span></details></div></section>
 
 <section id="fix"><div class="card"><h2>Fix it</h2>
 <input type="search" id="q" placeholder="Search a symptom, e.g. VPN, password, asleep, push, stuck">
@@ -224,7 +224,7 @@ details.note[open] summary{margin-bottom:2px}
 </tbody></table>
 <p class="mute">Repo: github.com/AlphaReporting/solar-reader (private). This page contains no live data and no credentials.</p></div>
 <div class="card"><h2>Not handled by the runner</h2>
-<p>The B/F (balance brought forward) reads and the paused meter re-read still need Claude's Chrome connection or an extension of this runner. Ask Claude when you want them added. The runner can't enter a VPN code or token, and can't run while the PC is off, asleep or locked.</p></div></section>
+<details class="note"><summary>What is not handled?</summary><span class="mute">The B/F (balance brought forward) reads and the paused meter re-read still need Claude's Chrome connection or an extension of this runner. Ask Claude when you want them added. The runner can't enter a VPN code or token, and can't run while the PC is off, asleep or locked.</span></details></div></section>
 
 </main>
 <script>

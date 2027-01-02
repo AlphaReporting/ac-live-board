@@ -74,6 +74,12 @@ input[type=search]{width:100%;padding:9px 12px;border:1px solid var(--line);bord
 <div class="cmd" data-c>Start-ScheduledTask -TaskName SolarReader</div>
 <p><b>Stop</b>:</p>
 <div class="cmd" data-c>Stop-ScheduledTask -TaskName SolarReader; Get-Process node -ErrorAction SilentlyContinue | Stop-Process</div>
+<p><b>Stop and keep it stopped</b> (it will not restart when you sign in to Windows or reboot; used on 2 Jan 2027):</p>
+<div class="cmd" data-c>Disable-ScheduledTask -TaskName SolarReader; Stop-ScheduledTask -TaskName SolarReader; Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*supervisor.ps1*' -or $_.CommandLine -like '*runner.mjs*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }</div>
+<p>Check it is stopped (State should say Disabled, and no node processes):</p>
+<div class="cmd" data-c>Get-ScheduledTask -TaskName SolarReader | Select TaskName, State; Get-Process node -ErrorAction SilentlyContinue</div>
+<p><b>Turn it back on</b> after a keep-stopped (Start alone does nothing while it is disabled):</p>
+<div class="cmd" data-c>Enable-ScheduledTask -TaskName SolarReader; Start-ScheduledTask -TaskName SolarReader</div>
 <p><b>Restart</b> (stop, then start):</p>
 <div class="cmd" data-c>Stop-ScheduledTask -TaskName SolarReader; Get-Process node -ErrorAction SilentlyContinue | Stop-Process; Start-ScheduledTask -TaskName SolarReader</div>
 <p><b>Start a fresh full pass now</b>:</p>
